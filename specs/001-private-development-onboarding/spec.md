@@ -1,0 +1,317 @@
+# Feature Specification: Private Development Registration and Structure
+
+**Feature Branch**: feature/TK-003-private-development-onboarding
+
+**Created**: 2026-12-22
+
+**Status**: Draft
+
+**Input**: User description: "As the first feature of Calzada App, the platform operator registers a new private development or apartment building with its basic details, and the first administrator registers the streets or floors that make up its structure. This is the foundation of the Administration core."
+
+## Context and boundaries
+
+This feature establishes the first usable slice of the Administration core of Calzada App
+for one private development. Everything else described in the constitution for the
+Administration core (amenities, charge concepts, expense concepts, committee roles,
+the residents' by-laws, the delinquency switch, expense receipt rules, folios, receipt
+branding, and the permissions granted to the committee) is explicitly out of scope and
+belongs to later features.
+
+The user interface of this feature is in Mexican Spanish, as required by the
+constitution. This specification, the code, and the identifiers are in English.
+
+## User Scenarios & Testing *(mandatory)*
+
+### User Story 1 - Register a new private development (Priority: P1)
+
+The platform operator signs in to Calzada App and registers a private development so
+that it can start operating on the platform. The operator enters the name of the
+private development or apartment building, its postal code, its address, and states
+whether the structure is made of streets (a private development) or of floors (an
+apartment building). On submission, the private development is created, the first
+administrator account is created for the address the operator provides, and that
+administrator is granted the administrator role for that private development.
+
+**Why this priority**: Nothing else in the product can exist without a private
+development. This is the smallest slice that produces real value: one private
+development exists and one person can administer it.
+
+**Independent Test**: Can be fully tested by registering one private development from
+a clean platform and confirming that the named administrator can sign in and see that
+private development, and delivering no other value on its own.
+
+**Acceptance Scenarios**:
+
+1. **Given** a platform operator is signed in and no private development exists yet,
+   **When** the operator registers a private development named Privada del Roble with
+   postal code 06700, address Avenida Roble 120, and structure type Private
+   development, **Then** the private development is created and appears in the list of
+   private developments.
+2. **Given** a registered private development, **When** the operator provides the email
+   address of the first administrator, **Then** an administrator account is created for
+   that email address with the administrator role for that private development, and no
+   other private development.
+3. **Given** a private development already registered, **When** the operator tries to
+   register another one with the same name and postal code, **Then** the system
+   refuses it and explains in plain language that a private development with that name
+   and postal code already exists.
+4. **Given** the operator is entering a postal code, **When** the postal code does not
+   have exactly five digits, **Then** the system refuses to save and explains that the
+   postal code must have five digits.
+5. **Given** the operator is registering a private development, **When** the operator
+   confirms the form, **Then** the operator sees the registered private development
+   with its name, address, and structure type.
+
+---
+
+### User Story 2 - Register the streets of a private development (Priority: P2)
+
+The administrator of a private development signs in and registers the streets of the
+private development, so that residents can later be located by their street and the
+committee can refer to specific streets when recording collections.
+
+**Why this priority**: This is the second half of the structure of a private
+development. It is useful on its own, but the private development must exist first.
+
+**Independent Test**: Can be fully tested by signing in as the administrator of a
+registered private development, registering one street, and confirming that the street
+is listed and can be renamed or removed.
+
+**Acceptance Scenarios**:
+
+1. **Given** an administrator is signed in to a private development whose structure is
+   made of streets, **When** the administrator registers the street Avenida Roble,
+   **Then** the street appears in the list of streets of that private development.
+2. **Given** a private development that already has the street Avenida Roble,
+   **When** the administrator registers Avenida Roble again, **Then** the system
+   refuses it and explains that a street with that name already exists in this private
+   development.
+3. **Given** a private development whose structure is made of floors, **When** the
+   administrator opens the structure section, **Then** the street option is not
+   available and the floors option is shown instead.
+4. **Given** a registered street, **When** the administrator renames it to Avenida
+   Cedro, **Then** the new name is shown everywhere the street appears.
+5. **Given** a private development with no streets registered yet, **When** the
+   administrator opens the private development, **Then** the system states plainly
+   that no streets have been registered yet and offers the option to register the
+   first one.
+
+---
+
+### User Story 3 - Register the floors of an apartment building (Priority: P2)
+
+The administrator of an apartment building signs in and registers the floors of the
+building, so that residents can later be located by their floor and unit.
+
+**Why this priority**: Same value as the streets, for the apartment building case. It
+is independent of the streets case and can be delivered separately.
+
+**Independent Test**: Can be fully tested by registering an apartment building,
+registering two floors, and confirming that both floors are listed with their number
+and label.
+
+**Acceptance Scenarios**:
+
+1. **Given** an administrator is signed in to an apartment building whose structure is
+   made of floors, **When** the administrator registers floor 4 with the label Cuarto
+   piso, **Then** the floor appears in the list of floors with number 4.
+2. **Given** an apartment building that already has floor 4, **When** the administrator
+   registers floor 4 again, **Then** the system refuses it and explains that a floor
+   with that number already exists in this building.
+3. **Given** a registered floor, **When** the administrator changes its label, **Then**
+   the new label is shown and the floor number is never changed by a label change.
+
+---
+
+### User Story 4 - Review and correct the registered information (Priority: P3)
+
+The administrator of a private development reviews the information that was registered
+and corrects what is wrong, so that the address, the structure, and the contact
+details stay accurate over time.
+
+**Why this priority**: Corrections are needed but the private development is usable
+without them. They are also a natural part of maintenance.
+
+**Independent Test**: Can be fully tested by changing the address of a registered
+private development and confirming that the new address is shown and that the change
+is recorded.
+
+**Acceptance Scenarios**:
+
+1. **Given** a registered private development, **When** the administrator changes the
+   address, **Then** the new address is saved and shown, and the change is recorded
+   with the moment it happened and who made it.
+2. **Given** a private development that already has streets, **When** the administrator
+   tries to change the structure type from streets to floors, **Then** the system
+   refuses the change and explains that the structure type cannot be changed once the
+   private development has been registered.
+3. **Given** a registered street that no longer exists, **When** the administrator
+   removes it, **Then** the street is no longer offered for selection and the removal
+   is recorded.
+
+### Edge Cases
+
+- What happens when the operator registers a private development whose name differs
+  only in accents or capitalization from an existing one in the same postal code? The
+  system treats them as different and allows the registration, because two different
+  private developments may legitimately share a name.
+- What happens when the administrator registers the first street of a private
+  development and the name has leading or trailing spaces? The spaces are removed and
+  the street is stored with its name as written.
+- What happens when the structure type is streets and the administrator removes the
+  last street? The private development remains valid and shows that it has no streets
+  registered yet.
+- How does the system handle an email address that is already used by an account
+  belonging to another private development? The account is not duplicated; the existing
+  account is offered for assignment to the new private development with the
+  administrator role, and the existing private development keeps its own permissions.
+- How does the system handle a first administrator whose email address is already an
+  administrator of another private development? That person simply gains the
+  administrator role in the second private development as well, and can switch between
+  them with the role toggle.
+- What happens when the operator submits the registration form twice by accident? Only
+  one private development is created, and the operator is taken to that private
+  development rather than to a duplicate.
+
+## Requirements *(mandatory)*
+
+### Functional Requirements
+
+- **FR-001**: The platform MUST allow an authorized platform operator to register a new
+  private development.
+- **FR-002**: The registration MUST capture the name of the private development, its
+  postal code, its address, and its structure type.
+- **FR-003**: The structure type MUST be exactly one of: private development made of
+  streets, or apartment building made of floors.
+- **FR-004**: The postal code MUST be validated as exactly five digits before the
+  private development is saved.
+- **FR-005**: The name of the private development MUST NOT be empty and MUST NOT
+  exceed 120 characters.
+- **FR-006**: The system MUST refuse to register two private developments with the
+  same name and the same postal code, and MUST state this in plain language.
+- **FR-007**: The system MUST create the first administrator account for the email
+  address provided at registration, with the administrator role limited to that private
+  development.
+- **FR-008**: An email address that already belongs to an account MUST NOT be
+  duplicated; the existing account MUST gain the administrator role for the new private
+  development.
+- **FR-009**: The platform MUST keep every piece of information about a private
+  development inaccessible to any account that does not belong to it, and MUST verify
+  this with automated tests.
+- **FR-010**: The administrator MUST be able to register a street in a private
+  development whose structure type is streets.
+- **FR-011**: A street name MUST NOT be empty and MUST NOT exceed 80 characters, and
+  MUST NOT repeat within the same private development.
+- **FR-012**: The administrator MUST be able to rename or remove a street of their
+  private development, and the removal MUST NOT delete any historical record that
+  already refers to that street.
+- **FR-013**: The administrator MUST be able to register a floor in an apartment
+  building, identified by its number and an optional label.
+- **FR-014**: A floor number MUST be a positive integer and MUST NOT repeat within the
+  same apartment building, and the label MUST NOT exceed 40 characters.
+- **FR-015**: The system MUST refuse to change the structure type of a private
+  development once the private development has been registered, and MUST explain this in
+  plain language.
+- **FR-016**: The administrator MUST be able to view and update the address and the
+  name of their private development, and every such change MUST be recorded with the
+  moment it happened and who made it.
+- **FR-017**: The administrator MUST be able to see, at any time, whether their private
+  development has any streets or floors registered yet, in plain language.
+- **FR-018**: Every change to the information of a private development MUST be recorded
+  in an audit trail that the administrator can consult and that no administrator can
+  modify or erase.
+- **FR-019**: Every screen of this feature MUST be fully operable with the keyboard
+  alone, MUST label every field and every error, and MUST pass the automated
+  accessibility check with no serious or critical violations.
+- **FR-020**: Every message shown to a person MUST be written in Mexican Spanish, and
+  every error MUST state what happened and what the person can do about it.
+- **FR-021**: The system MUST show an empty state with a clear call to action when a
+  private development has no streets or no floors registered yet.
+- **FR-022**: No screen of this feature MUST expose information belonging to another
+  private development, whether through a list, a search, an error message, or a direct
+  request.
+
+### Key Entities
+
+- **Private development (Privada)**: The tenant. Holds the name, postal code, address,
+  structure type, and the moment it was registered. It owns streets, floors, amenities,
+  concepts, and people, in later features.
+- **Address**: Postal code, street, number, interior, colony, municipality, and state,
+  belonging to exactly one private development.
+- **Structure element**: A street (in a private development) or a floor (in an apartment
+  building). Belongs to exactly one private development. Carries a name for streets, a
+  number and an optional label for floors.
+- **Person (account)**: The person who signs in. May hold the administrator role in
+  more than one private development.
+- **Role assignment**: The link between a person and a private development, carrying
+  the role: administrator, committee administrator, committee member, or resident.
+- **Audit record**: What changed, when, and who changed it, for the information of a
+  private development.
+
+## Out of Scope
+
+The following belong to later features and MUST NOT be built as part of this one:
+
+- Amenities, charge concepts, expense concepts, and the committee role catalogue.
+- Invitations to residents and to committee members.
+- The residents' by-laws (reglamento vecinal).
+- The delinquency (morosidad) switch and the delinquency rules.
+- Expense receipt capture rules, folio configuration, and receipt branding.
+- The permissions that allow the committee to create concepts or modify quota values.
+- Payments, expenses, surveys, announcements, projects, amenities rental, complaints,
+  monthly reports, and anything reserved to the committee or resident cores.
+
+## Success Criteria *(mandatory)*
+
+### Measurable Outcomes
+
+- **SC-001**: A platform operator completes the registration of a private development,
+  including the first administrator, in under 3 minutes without external help.
+- **SC-002**: The first administrator can sign in and see the name, address, and
+  structure of their private development within 60 seconds of the registration.
+- **SC-003**: 100% of attempts to register a duplicate street name or duplicate floor
+  number within the same private development are refused with a message that names the
+  conflicting element.
+- **SC-004**: 100% of automated cross-private-development access attempts are rejected,
+  with no information about the other private development present in the response.
+- **SC-005**: Every screen passes the automated accessibility check with zero serious
+  and zero critical violations, and every flow is completable with the keyboard alone.
+- **SC-006**: 100% of changes to the information of a private development appear in the
+  audit trail with the moment and the person who made the change.
+- **SC-007**: In a private development with 200 streets or floors, a person finds the
+  element they need within 3 seconds.
+- **SC-008**: No screen of this feature shows an empty state without an explanation of
+  what is missing and how to add it.
+
+### Quality gates inherited from the constitution
+
+- The change is reviewed against the OWASP Top 10 and every applicable control is in
+  place.
+- Tenant isolation is enforced by construction and covered by automated tests.
+- The unit, end-to-end, and regression scenarios defined for this feature are written
+  before implementation and pass before the feature is considered done.
+- Every interface text is Mexican Spanish; every identifier and comment is English.
+- The performance budgets of the constitution are met, with Lighthouse run for the
+  interface changes.
+
+## Assumptions
+
+- The platform operator is a person of the company operating Calzada App, with
+  authority to create private developments. Self-registration by the public is not
+  part of this feature.
+- The first administrator is identified by email address. Delivering the invitation
+  message and the acceptance flow is part of the next feature; this feature creates the
+  account and the role assignment so that the flow can be built on it.
+- The identity of the person signing in is provided by the platform's sign-in
+  mechanism, which is decided together with the technology stack.
+- A private development always has exactly one structure type, chosen at registration
+  and never changed afterwards.
+- Streets and floors are optional at registration: a private development may exist
+  before its structure is complete.
+- Postal codes are Mexican five-digit codes and are stored as five characters.
+- Addresses are captured with the fields a Mexican address needs: street, number,
+  interior, colony, municipality, and state, of which the postal code, street, number,
+  colony, municipality, and state are required.
+- The next features will reuse the private development, structure element, role
+  assignment, and audit record concepts defined here, and the wording of these
+  entities is not to be renegotiated later.

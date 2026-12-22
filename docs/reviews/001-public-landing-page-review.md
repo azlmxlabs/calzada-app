@@ -14,31 +14,31 @@ documentation of the feature.
 
 ## The gates of the constitution, one by one
 
-| Gate                                  | Evidence                                                                          | Result |
-| ------------------------------------- | ---------------------------------------------------------------------------------- | ------ |
-| Principle I — Simplicity First         | One Next.js application, no ORM, no CMS, no i18n, one backend, one public route      | Pass  |
-| Principle III — Security First         | The OWASP review of this record                                                     | Pass  |
-| Principle IV — Code Quality Rules     | `npm run lint` clean, `npm run typecheck` clean                                      | Pass  |
-| Principle V — Tests Before Code        | 15 unit scenarios and 32 end-to-end scenarios, written before the code               | Pass  |
-| Principle VI — Accessibility           | The automated scan reports zero serious and zero critical violations, in both themes | Pass  |
-| Design system rules                    | Every colour, radius, spacing and duration comes from the tokens of DESIGN.md        | Pass  |
-| Performance budgets                    | The Lighthouse measurement of this record                                            | Pass  |
-| Localization                           | The interface is Spanish (Mexico); the language scenario checks it automatically      | Pass  |
-| Observability                          | `lib/observability/logger.ts` is the only way the application writes                  | Pass  |
-| Version control and branch strategy    | The change enters through a pull request with a squash merge into a protected `main`  | Pass  |
+| Gate                                | Evidence                                                                             | Result |
+| ----------------------------------- | ------------------------------------------------------------------------------------ | ------ |
+| Principle I — Simplicity First      | One Next.js application, no ORM, no CMS, no i18n, one backend, one public route      | Pass   |
+| Principle III — Security First      | The OWASP review of this record                                                      | Pass   |
+| Principle IV — Code Quality Rules   | `npm run lint` clean, `npm run typecheck` clean                                      | Pass   |
+| Principle V — Tests Before Code     | 15 unit scenarios and 32 end-to-end scenarios, written before the code               | Pass   |
+| Principle VI — Accessibility        | The automated scan reports zero serious and zero critical violations, in both themes | Pass   |
+| Design system rules                 | Every colour, radius, spacing and duration comes from the tokens of DESIGN.md        | Pass   |
+| Performance budgets                 | The Lighthouse measurement of this record                                            | Pass   |
+| Localization                        | The interface is Spanish (Mexico); the language scenario checks it automatically     | Pass   |
+| Observability                       | `lib/observability/logger.ts` is the only way the application writes                 | Pass   |
+| Version control and branch strategy | The change enters through a pull request with a squash merge into a protected `main` | Pass   |
 
 ## The automated checks, and their numbers
 
-| Check                      | Command                  | Result                            |
-| -------------------------- | ------------------------ | --------------------------------- |
-| Types                      | `npm run typecheck`      | Clean                             |
-| Lint                       | `npm run lint`           | Clean                             |
-| Format                     | `npm run format:check`   | Clean                             |
-| Unit scenarios             | `npm run test`           | 15 of 15 in 5 files               |
-| End-to-end scenarios       | `npm run test:e2e`       | 32 of 32 (16 Chromium, 16 mobile) |
-| Accessibility scan         | `npm run test:a11y`      | 0 serious, 0 critical             |
-| Dependency audit           | `npm run audit:deps`     | 0 vulnerabilities                 |
-| Performance budget         | `npm run lighthouse`     | Inside every budget               |
+| Check                | Command                | Result                            |
+| -------------------- | ---------------------- | --------------------------------- |
+| Types                | `npm run typecheck`    | Clean                             |
+| Lint                 | `npm run lint`         | Clean                             |
+| Format               | `npm run format:check` | Clean                             |
+| Unit scenarios       | `npm run test`         | 15 of 15 in 5 files               |
+| End-to-end scenarios | `npm run test:e2e`     | 32 of 32 (16 Chromium, 16 mobile) |
+| Accessibility scan   | `npm run test:a11y`    | 0 serious, 0 critical             |
+| Dependency audit     | `npm run audit:deps`   | 0 vulnerabilities                 |
+| Performance budget   | `npm run lighthouse`   | Inside every budget               |
 
 The end-to-end suite covers the four user stories of the specification: the visitor
 understands the product, sees the features, finds the two actions, and reads the page
@@ -51,15 +51,15 @@ simulated mobile throttling, three runs, and the median of the three is the numb
 the table. The budgets are the ones the constitution fixes and they live in
 `lighthouse.config.js`, so the gate and the constitution state the same numbers.
 
-| Measurement                  | Budget      | Measured | Verdict |
-| ---------------------------- | ----------- | -------- | ------- |
-| Lighthouse Performance       | ≥ 90        | 100      | Pass    |
-| Lighthouse Accessibility     | = 100       | 100      | Pass    |
-| Lighthouse Best Practices    | ≥ 90        | 100      | Pass    |
-| Lighthouse SEO               | ≥ 90        | 100      | Pass    |
-| Largest Contentful Paint     | ≤ 2500 ms   | 755 ms   | Pass    |
-| Total Blocking Time          | ≤ 200 ms    | 20 ms    | Pass    |
-| Cumulative Layout Shift      | ≤ 0.1       | 0        | Pass    |
+| Measurement               | Budget    | Measured | Verdict |
+| ------------------------- | --------- | -------- | ------- |
+| Lighthouse Performance    | ≥ 90      | 100      | Pass    |
+| Lighthouse Accessibility  | = 100     | 100      | Pass    |
+| Lighthouse Best Practices | ≥ 90      | 100      | Pass    |
+| Lighthouse SEO            | ≥ 90      | 100      | Pass    |
+| Largest Contentful Paint  | ≤ 2500 ms | 755 ms   | Pass    |
+| Total Blocking Time       | ≤ 200 ms  | 20 ms    | Pass    |
+| Cumulative Layout Shift   | ≤ 0.1     | 0        | Pass    |
 
 **Before and after**: the first measurement of the page reported a Best Practices score
 of 96, because the browser asked for `/favicon.ico` and the server answered with a 404.
@@ -115,18 +115,18 @@ The revision that governs this review is the current published revision of the O
 Top 10, with the ten categories and the names the constitution uses in its control
 mapping.
 
-| Category                                  | Applies | Control in this change |
-| ----------------------------------------- | ------- | ---------------------- |
-| Broken Access Control                     | No      | The page is public, has no account, no session and no data. There is nothing to access and no identifier to guess. |
-| Cryptographic Failures                    | No      | No credential, no personal data and no stored secret are involved. The only request the page makes is the one for its own resources. |
-| Injection                                 | Yes     | No input is accepted anywhere. The page renders a typed module that is compiled at build time; no value comes from the visitor, no query is built and no markup is assembled from user input. |
-| Insecure Design                           | Yes     | The design was reviewed before the code was written, in Stitch, and the result is in `docs/reviews/001-public-landing-page-design-review.md`. The specification went through four clarification runs and the analysis recorded thirteen findings. |
-| Security Misconfiguration                 | Yes     | `next.config.ts` answers every route with `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy` and a Content Security Policy that allows only `'self'`. `poweredByHeader` is off, the configuration is validated at startup, and no secret is exposed to the browser. |
-| Vulnerable and Outdated Components        | Yes     | The versions are the ones the constitution fixes, and `npm audit --audit-level=high` reports 0 vulnerabilities in the pipeline, on every pull request. |
-| Identification and Authentication Failures | Yes     | No authentication exists yet. The two actions are buttons that lead nowhere and ask for nothing, so no credential is ever requested nor transmitted. When the sign-in screen is built, it will need the session control of the constitution. |
-| Software and Data Integrity Failures     | Yes     | Every change enters through a pull request against a protected `main`, the pipeline runs the linter, the formatter, the types, the unit scenarios, the end-to-end scenarios, the dependency audit and the performance budget, and the merge is a squash. |
-| Security Logging and Monitoring Failures  | Yes     | The structured logger (`lib/observability/logger.ts`) is the only way the application writes. The page loads no third-party script, no analytics, no pixel and no cookie, so there is no visitor data to leak to a third party. |
-| Server-Side Request Forgery               | No      | The page makes no outbound request to a destination that the visitor can influence. The clip and the poster are its own resources. |
+| Category                                   | Applies | Control in this change                                                                                                                                                                                                                                                                                |
+| ------------------------------------------ | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Broken Access Control                      | No      | The page is public, has no account, no session and no data. There is nothing to access and no identifier to guess.                                                                                                                                                                                    |
+| Cryptographic Failures                     | No      | No credential, no personal data and no stored secret are involved. The only request the page makes is the one for its own resources.                                                                                                                                                                  |
+| Injection                                  | Yes     | No input is accepted anywhere. The page renders a typed module that is compiled at build time; no value comes from the visitor, no query is built and no markup is assembled from user input.                                                                                                         |
+| Insecure Design                            | Yes     | The design was reviewed before the code was written, in Stitch, and the result is in `docs/reviews/001-public-landing-page-design-review.md`. The specification went through four clarification runs and the analysis recorded thirteen findings.                                                     |
+| Security Misconfiguration                  | Yes     | `next.config.ts` answers every route with `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy` and a Content Security Policy that allows only `'self'`. `poweredByHeader` is off, the configuration is validated at startup, and no secret is exposed to the browser. |
+| Vulnerable and Outdated Components         | Yes     | The versions are the ones the constitution fixes, and `npm audit --audit-level=high` reports 0 vulnerabilities in the pipeline, on every pull request.                                                                                                                                                |
+| Identification and Authentication Failures | Yes     | No authentication exists yet. The two actions are buttons that lead nowhere and ask for nothing, so no credential is ever requested nor transmitted. When the sign-in screen is built, it will need the session control of the constitution.                                                          |
+| Software and Data Integrity Failures       | Yes     | Every change enters through a pull request against a protected `main`, the pipeline runs the linter, the formatter, the types, the unit scenarios, the end-to-end scenarios, the dependency audit and the performance budget, and the merge is a squash.                                              |
+| Security Logging and Monitoring Failures   | Yes     | The structured logger (`lib/observability/logger.ts`) is the only way the application writes. The page loads no third-party script, no analytics, no pixel and no cookie, so there is no visitor data to leak to a third party.                                                                       |
+| Server-Side Request Forgery                | No      | The page makes no outbound request to a destination that the visitor can influence. The clip and the poster are its own resources.                                                                                                                                                                    |
 
 **Correction to the research**: decision 9 of `research.md` named "A11" for the
 category of software and data integrity failures. The current published revision has no

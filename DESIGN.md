@@ -178,16 +178,16 @@ tokens of this document. States listed here are mandatory for each of them.
 
 ### Product components built on the primitives
 
-| Component                    | Purpose                                                               |
-| ---------------------------- | --------------------------------------------------------------------- |
-| Status badge                 | Shows a delinquency, complaint or payment status with text and colour |
-| Money display                | Shows an amount in Mexican pesos with tabular figures                 |
-| Empty state                  | Explains what is missing and offers the action that fills the gap     |
-| Private development switcher | Moves between the private developments of the person                  |
-| Role toggle                  | Moves between the roles of the person, with the active role visible   |
-| Section header               | Title, description and the primary action of a page section           |
-| Data table with filters      | Lists streets, floors and future collections                          |
-| Theme switch                 | Moves between the light and the dark theme, and announces the theme it applies |
+| Component                    | Purpose                                                                                           |
+| ---------------------------- | ------------------------------------------------------------------------------------------------- |
+| Status badge                 | Shows a delinquency, complaint or payment status with text and colour                             |
+| Money display                | Shows an amount in Mexican pesos with tabular figures                                             |
+| Empty state                  | Explains what is missing and offers the action that fills the gap                                 |
+| Private development switcher | Moves between the private developments of the person                                              |
+| Role toggle                  | Moves between the roles of the person, with the active role visible                               |
+| Section header               | Title, description and the primary action of a page section                                       |
+| Data table with filters      | Lists streets, floors and future collections                                                      |
+| Theme switch                 | Moves between the light and the dark theme, and announces the theme it applies                    |
 | Brand icon                   | The mark of the product in the tab of the browser, drawn with the primary colour of this document |
 
 ## Accessibility rules

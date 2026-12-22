@@ -36,6 +36,11 @@ that moment on:
 - A clarification run that finds no open decision is still a valid run, and it is
   recorded like any other.
 
+The flow is consumed one specification at a time. A specification runs from
+`/speckit-specify` to `/speckit-converge`, and the next specification does not begin
+until the current one has finished. Two specifications are never worked on at the same
+time, because the decisions of one would shape the assumptions of the other.
+
 Three more things follow from the order:
 
 - The constitution is the only step that is not per feature. It runs once when the

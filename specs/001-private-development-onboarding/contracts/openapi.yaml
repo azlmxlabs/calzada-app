@@ -18,8 +18,10 @@ paths:
       summary: Register a private development and its first administrator
       description: |
         Available only to the platform operator. Creates the private development,
-        grants the administrator role to the first administrator, and records the
-        change in the audit trail.
+        creates the account of the first administrator with the given password,
+        grants the administrator role, and records the change in the audit trail.
+        The password is write only: it is handed to the authentication service and is
+        never returned, logged, or stored by the product.
       operationId: createPrivateDevelopment
       requestBody:
         required: true
@@ -42,6 +44,14 @@ paths:
                 $ref: '#/components/schemas/Error'
         '409':
           description: A private development with that name and postal code already exists
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: |
+            The information of the first administrator is not valid, for example the two
+            passwords do not match.
           content:
             application/json:
               schema:
@@ -308,7 +318,15 @@ components:
           examples: ['Roma Norte']
     CreatePrivateDevelopmentRequest:
       type: object
-      required: [name, postalCode, location, structureType, firstAdministratorEmail]
+      required:
+        - name
+        - postalCode
+        - location
+        - structureType
+        - firstAdministratorFullName
+        - firstAdministratorEmail
+        - firstAdministratorPassword
+        - firstAdministratorPasswordConfirmation
       properties:
         name:
           type: string
@@ -317,7 +335,7 @@ components:
           examples: ['Privada del Roble']
         postalCode:
           type: string
-          pattern: '^[0-9]{5}$',
+          pattern: '^[0-9]{5}$'
           examples: ['06700']
         location:
           $ref: '#/components/schemas/Location'
@@ -325,10 +343,37 @@ components:
           type: string
           enum: [private_development, apartment_building]
           examples: ['private_development']
+        firstAdministratorFullName:
+          type: string
+          minLength: 1
+          maxLength: 120
+          description: The full name of the first administrator.
+          examples: ['María Fernanda López']
         firstAdministratorEmail:
           type: string
           format: email
+          description: |
+            The email address of the first administrator. When it already belongs to an
+            account, that account is used and its password is not changed.
           examples: ['admin@privadadelroble.mx']
+        firstAdministratorPassword:
+          type: string
+          format: password
+          writeOnly: true
+          minLength: 8
+          description: |
+            The password of the first administrator, at least eight characters. It is
+            write only and is never returned.
+          examples: ['Privada2026']
+        firstAdministratorPasswordConfirmation:
+          type: string
+          format: password
+          writeOnly: true
+          minLength: 8
+          description: |
+            The same password, written again. When the two entries do not match, the
+            registration is refused. The field is write only and is never returned.
+          examples: ['Privada2026']
     UpdatePrivateDevelopmentRequest:
       type: object
       description: |

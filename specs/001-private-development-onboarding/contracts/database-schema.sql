@@ -272,14 +272,37 @@ create trigger floors_audit
 -- The audit trail itself is never modified by anybody.
 revoke update, delete on public.audit_records from authenticated;
 
--- The platform operator creates the first administrator. The role assignment is
--- written by the server, never by the browser.
+-- The full name of the people the platform registers. The account itself lives in the
+-- authentication service, which holds the email address and the password in protected
+-- form; the password never reaches these tables.
+create table public.profiles (
+  user_id uuid primary key references auth.users (id) on delete cascade,
+  full_name text not null,
+  created_at timestamptz not null default now(),
+  constraint profiles_full_name_length check (char_length(btrim(full_name)) between 1 and 120)
+);
+
+alter table public.profiles enable row level security;
+
+create policy profiles_select_self on public.profiles
+  for select to authenticated
+  using (user_id = auth.uid());
+
+create policy profiles_select_operator on public.profiles
+  for select to authenticated
+  using (public.is_platform_operator());
+
+-- The platform operator registers the private development and its first administrator.
+-- The account is created by the server through the authentication service, and only the
+-- identifier of that account reaches this function. The role assignment is written by
+-- the server, never by the browser.
 create or replace function public.create_private_development (
   private_development_name text,
   private_development_postal_code text,
   private_development_address jsonb,
   private_development_structure_type public.structure_type,
-  first_administrator_email text
+  first_administrator_user_id uuid,
+  first_administrator_full_name text
 )
 returns public.private_developments
 language plpgsql
@@ -288,7 +311,6 @@ set search_path = public
 as $$
 declare
   created public.private_developments;
-  administrator_id uuid;
 begin
   if not public.is_platform_operator() then
     raise exception 'not_authorized' using errcode = 'insufficient_privilege';
@@ -305,17 +327,15 @@ begin
   )
   returning * into created;
 
-  select id into administrator_id
-  from auth.users
-  where email = lower(btrim(first_administrator_email))
-  limit 1;
+  -- FR-027: the full name is recorded with the account of the administrator.
+  insert into public.profiles (user_id, full_name)
+  values (first_administrator_user_id, btrim(first_administrator_full_name))
+  on conflict (user_id) do update set full_name = excluded.full_name;
 
-  if administrator_id is null then
-    raise exception 'administrator_not_found' using errcode = 'no_data_found';
-  end if;
-
+  -- FR-007: the administrator role is granted in the same moment the private
+  -- development is registered.
   insert into public.role_assignments (private_development_id, user_id, role)
-  values (created.id, administrator_id, 'administrator')
+  values (created.id, first_administrator_user_id, 'administrator')
   on conflict do nothing;
 
   return created;

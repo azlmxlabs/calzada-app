@@ -60,5 +60,6 @@ Findings and how they were resolved:
 - Items marked incomplete require spec updates before /speckit-clarify or /speckit-plan
 - The technology stack is still undecided by design; it is resolved in the planning
   phase and recorded in the constitution by amendment, not assumed here.
-- The next feature in sequence is the invitation flow, which consumes the account and
-  role assignment defined in this specification.
+- The next feature in sequence is the invitation flow for residents and committee
+  members, which consumes the account and role assignment defined in this
+  specification.

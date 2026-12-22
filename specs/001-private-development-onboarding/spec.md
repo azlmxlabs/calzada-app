@@ -20,6 +20,12 @@ belongs to later features.
 The user interface of this feature is in Mexican Spanish, as required by the
 constitution. This specification, the code, and the identifiers are in English.
 
+## Clarifications
+
+### Session 2026-12-22
+
+- Q: How does the administrator designated at registration access the product for the first time? → A: The operator registers the administrator's account directly, in the same form: the full name, the email address and the password with its confirmation are asked for. The account is ready to sign in as soon as the registration is saved, and no invitation email is sent for this feature.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Register a new private development (Priority: P1)
@@ -30,9 +36,10 @@ private development or apartment building, its postal code, its municipality and
 state, and states whether the structure is made of streets (a private development) or of
 floors (an apartment building). The street address is not asked for at this step; the
 first administrator completes it later from the private development. On submission, the
-private development is created, the first administrator account is created for the email
-address the operator provides, and that administrator is granted the administrator role
-for that private development.
+private development is created, the account of the first administrator is created with
+the full name, the email address and the password the operator provides, and that
+person receives the administrator role for that private development and can sign in
+right away.
 
 **Why this priority**: Nothing else in the product can exist without a private
 development. This is the smallest slice that produces real value: one private
@@ -51,21 +58,27 @@ private development, and delivering no other value on its own.
    the list of private developments.
 2. **Given** a platform operator is registering a private development, **When** the
    operator reaches the form, **Then** the form asks only for the name, the postal code,
-   the municipality, the state, the structure type and the email address of the first
-   administrator, and it does not ask for the street, the number, the interior or the
+   the municipality, the state, the structure type, the full name of the first
+   administrator, the email address of that person, the password and the confirmation of
+   the password, and it does not ask for the street, the number, the interior or the
    colony.
-3. **Given** a registered private development, **When** the operator provides the email
-   address of the first administrator, **Then** an administrator account is created for
-   that email address with the administrator role for that private development, and no
-   other private development.
-4. **Given** a private development already registered, **When** the operator tries to
+3. **Given** a platform operator is registering a private development, **When** the
+   operator provides the full name, the email address and the password of the first
+   administrator, **Then** the account of that person is created and the administrator
+   role for that private development is granted to that person, and to no other private
+   development.
+4. **Given** a private development that was registered with its first administrator,
+   **When** that person signs in with the email address and the password that were
+   registered, **Then** the person sees the private development with the administrator
+   role and no other private development.
+5. **Given** a private development already registered, **When** the operator tries to
    register another one with the same name and postal code, **Then** the system
    refuses it and explains in plain language that a private development with that name
    and postal code already exists.
-5. **Given** the operator is entering a postal code, **When** the postal code does not
+6. **Given** the operator is entering a postal code, **When** the postal code does not
    have exactly five digits, **Then** the system refuses to save and explains that the
    postal code must have five digits.
-6. **Given** the operator is registering a private development, **When** the operator
+7. **Given** the operator is registering a private development, **When** the operator
    confirms the form, **Then** the operator sees the registered private development
    with its name, postal code, municipality, state, and structure type.
 
@@ -169,9 +182,9 @@ recorded.
   last street? The private development remains valid and shows that it has no streets
   registered yet.
 - How does the system handle an email address that is already used by an account
-  belonging to another private development? The account is not duplicated; the existing
-  account is offered for assignment to the new private development with the
-  administrator role, and the existing private development keeps its own permissions.
+  belonging to another private development? The account is not duplicated, its password
+  is not changed; the existing account gains the administrator role for the new private
+  development, and the existing private development keeps its own permissions.
 - How does the system handle a first administrator whose email address is already an
   administrator of another private development? That person simply gains the
   administrator role in the second private development as well, and can switch between
@@ -179,6 +192,14 @@ recorded.
 - What happens when the operator submits the registration form twice by accident? Only
   one private development is created, and the operator is taken to that private
   development rather than to a duplicate.
+- What happens when the two passwords written in the form do not match? The system
+  refuses to save, states that the passwords do not match, and asks the operator to
+  write them again.
+- What happens when the password is too short or too simple? The system refuses to save
+  and explains the minimum the password must meet, without repeating the password.
+- What happens when the operator writes a password in a field that is not the password
+  field? The system never stores it, and it never appears in the errors or in the
+  records of the change.
 - What happens when a private development has no street address yet? The system states
   plainly that the address is pending, and the administrator is offered the option to
   complete it from Editar datos.
@@ -190,8 +211,9 @@ recorded.
 - **FR-001**: The platform MUST allow an authorized platform operator to register a new
   private development.
 - **FR-002**: The registration MUST capture the name of the private development, its
-  postal code, its municipality, its state, and its structure type. It MUST NOT request
-  the street, the number, the interior or the colony at this step.
+  postal code, its municipality, its state, and its structure type, together with the
+  full name, the email address and the password of the first administrator. It MUST NOT
+  request the street, the number, the interior or the colony at this step.
 - **FR-003**: The structure type MUST be exactly one of: private development made of
   streets, or apartment building made of floors.
 - **FR-004**: The postal code MUST be validated as exactly five digits before the
@@ -200,12 +222,11 @@ recorded.
   exceed 120 characters.
 - **FR-006**: The system MUST refuse to register two private developments with the
   same name and the same postal code, and MUST state this in plain language.
-- **FR-007**: The system MUST create the first administrator account for the email
-  address provided at registration, with the administrator role limited to that private
-  development.
-- **FR-008**: An email address that already belongs to an account MUST NOT be
-  duplicated; the existing account MUST gain the administrator role for the new private
-  development.
+- **FR-007**: The registration MUST capture the full name, the email address and the
+  password of the first administrator, and MUST create the account of that person with
+  the administrator role for the private development being registered.
+- **FR-008**: The registration MUST ask for the password twice and MUST refuse to save
+  when the two entries do not match, explaining the mismatch in plain language.
 - **FR-009**: The platform MUST keep every piece of information about a private
   development inaccessible to any account that does not belong to it, and MUST verify
   this with automated tests.
@@ -241,7 +262,20 @@ recorded.
 - **FR-022**: No screen of this feature MUST expose information belonging to another
   private development, whether through a list, a search, an error message, or a direct
   request.
-
+- **FR-023**: The email address of the first administrator MUST be validated before the
+  registration is saved, and the account MUST be usable for signing in as soon as the
+  registration is saved, without any further step for that person.
+- **FR-024**: When the email address provided already belongs to an account, the
+  system MUST NOT create a duplicate account and MUST NOT change the password of the
+  existing account; it MUST grant the administrator role for the new private development
+  to that existing account and MUST explain the situation in plain language.
+- **FR-025**: The system MUST NOT write the password in any log, error message, record
+  of the change, or any place a person who is not the administrator can read it.
+- **FR-026**: The password MUST meet a minimum of eight characters and MUST NOT be
+  stored, written down or sent anywhere in plain text; it MUST be held only by the
+  sign-in service that protects it.
+- **FR-027**: The full name of the first administrator MUST NOT be empty and MUST NOT
+  exceed 120 characters, and MUST be recorded together with the account.
 ### Key Entities
 
 - **Private development (Privada)**: The tenant. Holds the name, postal code, address,
@@ -256,6 +290,10 @@ recorded.
   more than one private development.
 - **Role assignment**: The link between a person and a private development, carrying
   the role: administrator, committee administrator, committee member, or resident.
+- **Administrator account**: The account of the first administrator, holding the full
+  name, the email address and the password protected by the sign-in service. It is
+  created at the moment the private development is registered, and it carries the
+  administrator role for that private development from that moment.
 - **Audit record**: What changed, when, and who changed it, for the information of a
   private development.
 
@@ -278,8 +316,11 @@ The following belong to later features and MUST NOT be built as part of this one
 
 - **SC-001**: A platform operator completes the registration of a private development,
   including the first administrator, in under 3 minutes without external help.
-- **SC-002**: The first administrator can sign in and see the name, address, and
-  structure of their private development within 60 seconds of the registration.
+- **SC-002**: The first administrator can sign in with the email address and the
+  password given at registration, and see the name, location and structure of their
+  private development, within 60 seconds of the registration.
+- **SC-009**: 100% of the registrations whose two passwords do not match are refused
+  with a message that states the mismatch, and no account is created in those cases.
 - **SC-003**: 100% of attempts to register a duplicate street name or duplicate floor
   number within the same private development are refused with a message that names the
   conflicting element.
@@ -310,9 +351,15 @@ The following belong to later features and MUST NOT be built as part of this one
 - The platform operator is a person of the company operating Calzada App, with
   authority to create private developments. Self-registration by the public is not
   part of this feature.
-- The first administrator is identified by email address. Delivering the invitation
-  message and the acceptance flow is part of the next feature; this feature creates the
-  account and the role assignment so that the flow can be built on it.
+- The first administrator is identified by full name and email address, and the
+  platform operator chooses the initial password on their behalf at registration. This
+  feature creates the account, grants the administrator role at the same moment, and
+  does not send any email for that account.
+- The operator and the first administrator agree on the password outside the product.
+  The person may change it later, and the change of password belongs to a later
+  feature.
+- The sign-in service stores the password in protected form and never returns it, so
+  the product never keeps a copy of it in plain text.
 - The identity of the person signing in is provided by the platform's sign-in
   mechanism, which is decided together with the technology stack.
 - A private development always has exactly one structure type, chosen at registration

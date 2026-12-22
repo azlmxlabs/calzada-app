@@ -1,0 +1,265 @@
+---
+
+description: "Task list for the public landing page of Calzada App"
+---
+
+# Tasks: Public Landing Page
+
+**Input**: Design documents from `/specs/001-public-landing-page/`
+
+**Prerequisites**: plan.md, spec.md, research.md, data-model.md, contracts/interface-contract.md, quickstart.md
+
+**Tests**: The tests are included. The constitution (principle V) requires the scenarios
+to be defined and observed to fail before the implementation is written, so every story
+starts with its tests.
+
+**Organization**: The tasks are grouped by user story, so each story can be implemented
+and verified on its own.
+
+**Language**: Every task is written so that a person who does not write code can
+understand what it produces. The path at the end of each task is the technical
+appendix.
+
+## Format: `[ID] [P?] [Story] Description`
+
+- **[P]**: Can run in parallel (different files, no dependencies)
+- **[Story]**: Which user story this task belongs to (e.g., US1, US2, US3)
+- Include exact file paths in descriptions
+
+---
+
+## Phase 1: Setup (Shared Infrastructure)
+
+**Purpose**: The repository holds documentation only. This phase creates the
+application, its tools and its pipeline, and it is the infrastructure every story
+builds on.
+
+- [ ] T001 Create the application skeleton of the project, so that the page can be served: the package manifest, the TypeScript configuration in strict mode, the configuration of the framework and the folder of the application — `package.json`, `tsconfig.json`, `next.config.ts`, `src/app/`
+- [ ] T002 Install the stack that the constitution fixes, and nothing else: the framework, the styling, the server state, the forms, the validation, the dates with the Mexican locale and the icons — `package.json`
+- [ ] T003 [P] Write the theme file with the tokens of DESIGN.md, in the light theme and in the dark theme, so that no component ever writes a colour of its own — `src/styles/globals.css`
+- [ ] T004 [P] Configure the linter and the formatter, so that the format is never a matter of opinion — `eslint.config.mjs`, `.prettierrc.json`
+- [ ] T005 Configure the unit test runner with the testing library, so that the behaviour of the components can be checked — `vitest.config.ts`, `tests/unit/setup.ts`
+- [ ] T006 Configure the end-to-end runner with the automated accessibility scan, so that the page is measured, not judged — `playwright.config.ts`
+- [ ] T007 [P] Create the pipeline of the project with the checks the constitution requires as status checks of the protected branches: the linter, the formatter, the tests, the end-to-end tests, the audit of the dependencies and the accessibility scan — `.github/workflows/ci.yml`
+- [ ] T008 [P] Add the interface primitives the page uses, owned by the repository and aligned with the tokens, so that the next features reuse them and do not write their own — `src/components/ui/button.tsx`, `src/components/ui/card.tsx`, `src/components/ui/separator.tsx`
+- [ ] T009 [P] Set up the tool that produces the clip of the header, as a development dependency that never reaches the bundle of the application, with the command that renders it — `remotion/`, `package.json`
+- [ ] T010 Configure the security headers of the application, so that the public page answers with them from the first request — `next.config.ts`
+- [ ] T011 Configure the observation of the project, with the configuration validated at startup so that an invalid configuration fails visibly — `src/lib/observability/`, `src/lib/config.ts`
+
+**Checkpoint**: The application runs, the pipeline is green, and the tokens of
+DESIGN.md are the only source of visual style.
+
+---
+
+## Phase 2: Foundational (Blocking Prerequisites)
+
+**Purpose**: The parts of the page that every story shares: the content, the theme,
+the shell of the page, the two actions and the rules of the movement.
+
+**⚠️ CRITICAL**: No user story work can begin until this phase is complete.
+
+- [ ] T012 Write the content of the page in one place, in Mexican Spanish, with the headline, the supporting text, the two actions, the three groups and their features, the two promises of the page and the text alternative of the clip, typed so that a mistake is caught by the compiler — `src/features/landing/content.ts` (the shape is in `data-model.md`, section "Content model")
+- [ ] T013 Apply the theme before the first paint, reading the choice the visitor made and falling back to the preference of the operating system when there is none, so that the page never shows the wrong theme — `src/features/landing/theme/theme-script.tsx`, `src/app/layout.tsx` (the rule is in `data-model.md`, `ThemePreference`)
+- [ ] T014 [P] Build the switch of the theme, operable with the keyboard, that remembers the choice of the visitor in the browser — `src/features/landing/theme/theme-toggle.tsx`
+- [ ] T015 [P] Build the shell of the page: the header, the main region, the footer, the landmarks and the link that lets a keyboard user jump to the content — `src/features/landing/sections/page-shell.tsx`
+- [ ] T016 [P] Build the action of the page: a real button that can be pressed with the keyboard and that leads nowhere, asks for nothing and changes nothing, with a comment that explains that it is connected to the registration and the sign-in when those screens exist — `src/features/landing/actions/action-button.tsx` (the behaviour is in `contracts/interface-contract.md`, section 2)
+- [ ] T017 Write the rules of the movement of the page with the motion tokens, and the rule that reduces every duration and every transformation to zero when the operating system asks for it — `src/styles/globals.css`
+- [ ] T018 [P] Write the printed version of the page, with the content in a sensible order, without the clip and without the movement — `src/styles/print.css`
+- [ ] T019 Create the public route of the landing page as a static route, with the shell of the page and nothing else, so that the route is the front door of the product — `src/app/(public)/page.tsx`
+- [ ] T020 [P] Configure the automatic check that the page carries no string in English and that the words of the domain vocabulary are used exactly as the constitution writes them — `tests/unit/landing/language.test.ts`
+
+**Checkpoint**: The foundation is ready. The page is served, it has both themes, the
+movement honours the preference of the operating system, and the two actions are
+already there.
+
+---
+
+## Phase 3: User Story 1 - Understand what Calzada App is (Priority: P1) 🎯 MVP
+
+**Goal**: A person who opens the page understands, in the first seconds and without
+scrolling, what Calzada App is and who it serves.
+
+**Independent Test**: Show the first screen of the page to a person who has never
+heard of the product and ask them to say what the product does and who it is for,
+with the movement turned off.
+
+### Tests for User Story 1 ⚠️
+
+> **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
+
+- [ ] T021 [P] [US1] Write the failing end-to-end test: the first screen shows a headline that says what Calzada App is, a supporting text that says who it serves and a single primary action, without scrolling and with the movement turned off — `tests/e2e/landing-understanding.spec.ts`
+- [ ] T022 [P] [US1] Write the failing unit test of the content: the headline is not empty, the supporting text names the three groups the product serves, and the text alternative of the clip describes what the clip shows — `tests/unit/landing/content.test.ts`
+
+### Implementation for User Story 1
+
+- [ ] T023 [US1] Build the first section of the page, with the headline, the supporting text and the primary action, so that the visitor understands the product before scrolling — `src/features/landing/sections/hero-section.tsx`
+- [ ] T024 [US1] Build the composition of the clip of the header: an abstract animation that evokes the operation of a private development, with no screen of the product, no name and no amount of money of a person, made with the tokens of DESIGN.md — `remotion/composition/HeaderClip.tsx`
+- [ ] T025 [US1] Render the clip and its still image, and commit both, so that the clip is reproducible and the page always has a fallback — `public/media/landing-header-clip.mp4`, `public/media/landing-header-poster.png`
+- [ ] T026 [US1] Build the clip of the header: the still image first, the clip starting only after the first interaction of the visitor, silent, in loop, never when the motion is reduced, and with its text alternative — `src/features/landing/video/header-clip.tsx` (the contract is in `contracts/interface-contract.md`, section 4)
+- [ ] T027 [US1] Write the metadata of the page: the title, the description and the preview of the link, with no tracker of any kind — `src/app/(public)/page.tsx`
+- [ ] T028 [US1] Run the tests of the story and confirm that they pass, and record the result of the keyboard walk of the page in the task record — `tests/e2e/landing-understanding.spec.ts`
+
+**Checkpoint**: User Story 1 works on its own. A visitor understands the product in
+the first seconds, with the movement off and with the clip stopped.
+
+---
+
+## Phase 4: User Story 2 - See what the product offers (Priority: P1)
+
+**Goal**: A person sees the features of the product that matter to them, grouped by
+the three groups the product serves.
+
+**Independent Test**: Show the features section to a person who decides whether the
+product fits their private development and ask them to name one task the product
+would take off their plate.
+
+### Tests for User Story 2 ⚠️
+
+> **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
+
+- [ ] T029 [P] [US2] Write the failing end-to-end test: the page shows the three groups the product serves, a feature in each of them, the promise that every person sees only what belongs to their private development, and the statement that the product offers more than what it shows — `tests/e2e/landing-features.spec.ts`
+- [ ] T030 [P] [US2] Write the failing unit test of the content: the groups are exactly the administrator, the committee of neighbors and the resident, and each of them has at least one feature with a title and an explanation — `tests/unit/landing/content.test.ts`
+
+### Implementation for User Story 2
+
+- [ ] T031 [P] [US2] Build the section of the features, with the three groups in the order the visitor reads them and with the features of each group — `src/features/landing/sections/features-section.tsx`
+- [ ] T032 [P] [US2] Build the card of a group, with its title, its explanation and its features, each one with a title and a short explanation written for a person who does not know the product — `src/features/landing/sections/feature-group-card.tsx`
+- [ ] T033 [P] [US2] Build the promise of the page, with the two statements that every person sees only what belongs to their private development and that the product offers more than what the page shows, written as text and never carried by an icon alone — `src/features/landing/sections/promise-block.tsx`
+- [ ] T034 [US2] Put the section of the features and the promise of the page in the page, below the first section, so that the visitor finds them by scrolling down once — `src/app/(public)/page.tsx`
+- [ ] T035 [US2] Run the tests of the story and confirm that they pass — `tests/e2e/landing-features.spec.ts`
+
+**Checkpoint**: User Story 2 works on its own. The visitor names a task of the
+product and finds the group that concerns them.
+
+---
+
+## Phase 5: User Story 3 - Reach the next step (Priority: P2)
+
+**Goal**: A person who is convinced finds the two actions of the product in the same
+place in every part of the page, and pressing them does not take them anywhere.
+
+**Independent Test**: Show the page to a person who wants to use the product and
+confirm that they find the action to take, and that pressing it does not open a page
+that does not exist and does not ask them for anything.
+
+### Tests for User Story 3 ⚠️
+
+> **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
+
+- [ ] T036 [P] [US3] Write the failing end-to-end test: pressing the registration and the sign-in, with the mouse and with the keyboard, does not change the address, does not open a dialog, does not change the content of the page and does not send any request — `tests/e2e/landing-actions.spec.ts`
+- [ ] T037 [P] [US3] Write the failing unit test of the action: it is rendered as a button and not as a link, it carries its label, and it can be reached with the keyboard — `tests/unit/landing/action-button.test.tsx`
+
+### Implementation for User Story 3
+
+- [ ] T038 [P] [US3] Build the closing section of the page, with the closing statement and the two actions, so that the visitor finds the next step at the end of the page — `src/features/landing/sections/closing-section.tsx`
+- [ ] T039 [US3] Put the two actions in the first section and in the closing section, in the same place in every part of the page, so that the visitor never has to search for what to do next — `src/features/landing/sections/hero-section.tsx`, `src/app/(public)/page.tsx`
+- [ ] T040 [US3] Run the tests of the story and confirm that they pass — `tests/e2e/landing-actions.spec.ts`
+
+**Checkpoint**: User Story 3 works on its own. The visitor finds the two actions and
+presses them without anything happening.
+
+---
+
+## Phase 6: User Story 4 - Read the page on any device and with the motion turned off (Priority: P2)
+
+**Goal**: The page is readable and usable on a phone, at 200 percent zoom and at 320
+pixels wide, and it is complete when the movement is turned off.
+
+**Independent Test**: Show the page on a phone and at 200 percent zoom, with the
+movement turned off, and confirm that every content is there and every action can be
+used.
+
+### Tests for User Story 4 ⚠️
+
+> **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
+
+- [ ] T041 [P] [US4] Write the failing end-to-end test of the narrow screen: at 320 pixels wide the content does not scroll sideways and the two actions remain usable — `tests/e2e/landing-responsive.spec.ts`
+- [ ] T042 [P] [US4] Write the failing end-to-end test of the reduced motion: with the preference of reduced motion, the page shows the same content and the same actions in the same place, and the clip never starts — `tests/e2e/landing-reduced-motion.spec.ts`
+
+### Implementation for User Story 4
+
+- [ ] T043 [US4] Make the sections of the page fit the widths of the layout of DESIGN.md, from the single column of a phone to the wide screen, without stretching the text — `src/features/landing/sections/hero-section.tsx`, `src/features/landing/sections/features-section.tsx`, `src/features/landing/sections/closing-section.tsx`
+- [ ] T044 [US4] Make the whole page reduce its movement to zero when the operating system asks for it, including the transitions of the sections and the clip — `src/styles/globals.css`
+- [ ] T045 [US4] Run the tests of the story and confirm that they pass — `tests/e2e/landing-responsive.spec.ts`
+
+**Checkpoint**: User Story 4 works on its own. The page is usable on a phone, zoomed
+and without movement.
+
+---
+
+## Phase 7: Polish and cross-cutting concerns
+
+**Purpose**: The gates of the constitution that apply to the feature as a whole, and
+the cleanup that the feature leaves behind.
+
+- [ ] T046 Measure the page with the audit of the project on a production build under a throttled mobile connection, and fix whatever is outside the budget of the constitution, recording the numbers before and after — `lighthouse.config.js`
+- [ ] T047 Run the automated accessibility scan on the page in both themes and fix every serious and critical violation, so that the score of accessibility of the constitution is reached — `tests/e2e/accessibility.spec.ts`
+- [ ] T048 Walk the page with the keyboard alone, from the beginning to the end, and record what was checked and what was observed, in the task record — `tests/e2e/landing-actions.spec.ts`
+- [ ] T049 Remove the screens of the previous feature 001, which no longer belong to any specification, and correct the design documentation that still describes them, so that the repository carries no orphan artifact — `docs/design/screens/`, `docs/design/README.md`, `docs/design/screen-prompt-template.md`
+- [ ] T050 Update DESIGN.md in the same task if any token, component or rule was added while building the page, so that the source of truth and the code say the same thing — `DESIGN.md`
+- [ ] T051 Publish the page on the hosting of the project at the address the operating company decides, and record the address — `vercel.json`
+- [ ] T052 Write the review record of the pull request against every quality gate, stating that the author performed the review, as the rule of the single contributor requires — `docs/reviews/`
+
+---
+
+## Dependencies
+
+The stories in this order, and each one can be verified on its own:
+
+```text
+Setup (T001-T011)
+  -> Foundation (T012-T020)
+       -> US1 (T021-T028)   MVP: the visitor understands the product
+       -> US2 (T029-T035)
+       -> US3 (T036-T040)
+       -> US4 (T041-T045)
+            -> Polish (T046-T052)
+```
+
+- The foundation blocks every story: the content, the theme, the shell and the action
+  are shared.
+- US1 blocks nothing else, and it is the deliverable that can be shown on its own.
+- US2, US3 and US4 do not depend on each other; they add to the same page and can be
+  worked in any order once the foundation is complete.
+- The polish phase needs every story, because it measures and verifies the page as a
+  whole.
+
+## Parallel execution examples
+
+Phase 1, at the same time:
+
+```text
+T003 (the theme file), T004 (the linter), T008 (the primitives) and T009 (the clip tool)
+```
+
+Phase 2, at the same time:
+
+```text
+T014 (the switch of the theme), T015 (the shell), T016 (the action), T018 (the print styles) and T020 (the language check)
+```
+
+Phase 4, at the same time:
+
+```text
+T031 (the section of the features), T032 (the card of a group) and T033 (the promise)
+```
+
+Phase 5, at the same time:
+
+```text
+T036 (the end-to-end test of the actions) and T037 (the unit test of the action)
+```
+
+## Implementation strategy
+
+1. **Phase 1 and Phase 2 together**: the application, the tools, the content, the
+   theme and the shell. The page is served with both themes and with the two actions.
+2. **Phase 3 is the increment that can be shown**: the visitor understands the
+   product and the clip of the header works.
+3. **Phase 4, Phase 5 and Phase 6** add the features, the actions and the reach of
+   the page, one story at a time, each one verified on its own.
+4. **Phase 7** measures, verifies, cleans up the repository and publishes.
+
+Every task is done on its own branch, travels through a pull request with a squash
+merge, and the review record states that the author performed the review against
+every quality gate.

@@ -12,9 +12,10 @@ role that makes that person its first administrator, and the session that signs 
 in. It also creates the pending attempt itself, the record that waits for the
 confirmation of the email, and it counts the attempts that the limits of abuse need.
 
-Every one of these tables belongs to a schema that the isolation rules of the
-constitution govern: the policies of Row Level Security read the person and the
-tenant from the connection, and a query that forgets the filter returns nothing.
+Every one of these tables belongs to a schema of the application (`app`) inside the
+project of Supabase, and to the isolation rules of the constitution: the policies of
+Row Level Security read the person with `auth.uid()` and the tenant from the row of
+the session, and a query that forgets the filter returns nothing.
 
 ## The tables
 
@@ -37,16 +38,17 @@ which the home exists without the person who registered it (FR-004).
 
 | Column | Type | Rules |
 | --- | --- | --- |
-| `id` | `uuid` | Primary key, generated |
+| `id` | `uuid` | Primary key. It is the identifier of the account in Supabase Auth, so that the policies of the isolation can compare it with `auth.uid()` |
 | `name` | `text` | Not empty, at most 120 characters, the name of the person |
-| `email` | `text` | The address the person stated, as they wrote it |
+| `email` | `text` | The address the person stated, as they wrote it. The account of the platform keeps it too |
 | `email_normalized` | `text` | Unique. The address trimmed and in lower case; the uniqueness of the account is decided on this column |
-| `password_hash` | `text` | The result of `scrypt` with its salt and its parameters, in one string. Never the password |
 | `identity_confirmed_at` | `timestamptz` | The moment the code was confirmed. The person is created only at the confirmation, so the identity is confirmed by construction and this column says when |
 | `created_at` | `timestamptz` | The moment of the creation |
 
 The person exists only when the identity was confirmed. A pending attempt is not a
-person; it is a row of `registration`.
+person; it is a row of `registration`, and there is no account in the platform either.
+The password belongs to the account of the platform: the product validates the rule
+of the password and never stores the hash.
 
 ### `role_assignment` — the link between a person and a role
 
@@ -68,13 +70,13 @@ roles and can administer more than one home, as the constitution allows.
 | Column | Type | Rules |
 | --- | --- | --- |
 | `id` | `uuid` | Primary key, generated |
-| `person_id` | `uuid` | The person who is signed in |
+| `person_id` | `uuid` | The person who is signed in. It is the identifier of the account in the platform |
 | `private_development_id` | `uuid` | The home the session is scoped to. The switcher of the home, which the constitution names, will change it |
-| `token_hash` | `text` | Unique. The hash of the token of the cookie. The token itself is never stored |
+| `supabase_session_id` | `text` | The identifier of the session of the platform. The token of the cookie belongs to the platform and never touches this table |
 | `created_at` | `timestamptz` | The moment of the creation |
 | `last_seen_at` | `timestamptz` | The last moment the session was used, for the renewal |
 | `expires_at` | `timestamptz` | Thirty days after the creation, renewed while the person uses the product |
-| `revoked_at` | `timestamptz` | Null while the session stands. Signing out revokes the session |
+| `revoked_at` | `timestamptz` | Null while the session stands. Signing out revokes the session of the platform and revokes this row |
 | `ip_hash` | `text` | The hash of the origin of the session. The address is personal data and it does not stay in the clear |
 | `user_agent` | `text` | The agent of the browser, for the audit of the session |
 
@@ -90,6 +92,7 @@ roles and can administer more than one home, as the constitution allows.
 | `email` | `text` | The address the code was sent to. It lives here for the 24 hours of the attempt and it is deleted with the attempt |
 | `email_hash` | `text` | The hash of the address. It is the key of the limit of attempts, and it is what the confirmation looks up, so that the address never has to be compared in the clear |
 | `code_hash` | `text` | The hash of the six digits that were sent. The code itself is never stored |
+| `password_ciphertext` | `text` | The password stated in the form, encrypted with a key of the environment. It lives only while the attempt lives, and it is deleted with the attempt |
 | `code_expires_at` | `timestamptz` | Fifteen minutes after the attempt |
 | `attempts` | `int` | The number of times the code was tried. It is limited |
 | `origin_hash` | `text` | The hash of the origin of the attempt, the key of the other limit |
@@ -98,7 +101,9 @@ roles and can administer more than one home, as the constitution allows.
 
 The row is deleted when the code is confirmed and when the attempt expires, so the
 table never holds an attempt that is over. While the row exists, the email it states is
-not reserved: a second attempt with the same address is allowed (FR-007).
+not reserved: a second attempt with the same address is allowed (FR-007). The
+password it holds is encrypted, and it exists only because the account is created at
+the confirmation, when the platform needs the password in the clear.
 
 ### `rate_limit_counter` — the counting of the attempts
 

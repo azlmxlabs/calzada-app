@@ -63,6 +63,30 @@ specification, the code and the identifiers are in English.
 - Q: Where does the complete privacy notice live? → A: In a dialog that opens from the
   registration page, with the brief notice and the acceptance checkbox next to the
   form.
+- Q: Which platform holds the database and the identity of the person, and how is the
+  isolation enforced? → A: The platform of the product holds both. The account of the
+  person is created at the moment the code is confirmed, from the server, so that a
+  registration that nobody confirms never reserves the email. The isolation between
+  private developments is enforced by the database itself, so that a query of one
+  private development can never return the data of another.
+- Q: Which provider sends the confirmation code? → A: A transactional email provider,
+  called from the server with a single request, behind an interface of the product so
+  that the provider can be changed without touching the feature.
+- Q: What shows the dialog of the complete privacy notice while the company writes
+  the legal text? → A: A provisional notice, in the content module, marked as
+  provisional and in one place, ready to be replaced by the legal text of the
+  company.
+- Q: What happens when the account of the person is created in the platform but the
+  write of the private development fails? → A: The account is deleted and the page
+  says that the registration could not be completed and asks the person to try
+  again. Nothing is left behind and the email is not reserved.
+- Q: How is the password kept between the form and the confirmation? → A: In a
+  protected form, in the pending attempt only, and deleted when the code is confirmed
+  or when the attempt expires.
+- Q: How does the confirmation screen know which email to send the new code to? → A:
+  The product remembers the address of the attempt in a protected way, so the person
+  does not have to type it again and the address does not travel in the address of the
+  page.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -234,6 +258,10 @@ themes.
 - What happens when the person registers and later administers a second private
   development? That flow belongs to a later feature; this one creates only the first
   link.
+- What happens when the account of the person is created in the platform and the write
+  of the private development fails? The account is deleted, the page says that the
+  registration could not be completed and asks the person to try again, and nothing
+  is left behind: no private development, no account and no role.
 
 ## Requirements *(mandatory)*
 
@@ -293,7 +321,9 @@ themes.
 - **FR-019**: The page MUST reach the performance budgets of the project on a mobile
   connection with throttling, measured with the automated audit of the project.
 - **FR-020**: The page MUST load no third-party script, no tracker and no pixel, and
-  MUST set no cookie before the person is signed in.
+  MUST set no session cookie before the person is signed in. The only cookie it MAY set
+  before the sign-in is the one that remembers the address of the attempt, which
+  carries no access and no session.
 - **FR-021**: The platform MUST limit how many registration attempts a single origin
   and a single email can make in a period, and MUST NOT disclose in its answers whether
   an email exists. The protection against abuse MUST NOT rely on a challenge of a third
@@ -307,7 +337,9 @@ themes.
   payments, projects or any other record of the cores of the product.
 - **FR-025**: The platform MUST show a confirmation screen after the form is sent,
   which states that the email must be confirmed before signing in and which offers a
-  way to return to the home.
+  way to return to the home. The screen MUST be able to send the code again without
+  asking for the address of the attempt again, and that address MUST NOT travel in the
+  address of the page.
 - **FR-026**: A registration that is not confirmed within 24 hours MUST expire and MUST
   be deleted, and the email it stated MUST NOT stay reserved.
 
@@ -325,7 +357,8 @@ themes.
   development they registered.
 - **Registration**: the attempt of a person to register a private development, from
   the moment the form is sent until the identity is confirmed or the attempt is
-  abandoned.
+  abandoned. While it lives, it holds the password of the person in a protected form,
+  never in the clear, and it is deleted with the attempt.
 - **Confirmation code**: the one-time code that proves the person controls the email
   they stated. It expires, and a new one invalidates the previous.
 
@@ -375,6 +408,9 @@ themes.
   this feature.
 - The session of the person is a server-side session that the platform can revoke,
   as the constitution requires of every session.
+- The identity of the person is held by the authentication service of the platform, and
+  the account is created at the moment the code is confirmed, so that a registration
+  that nobody confirms never reserves the email (FR-007).
 - The terms and conditions and the complete legal pages are not part of this feature;
   the privacy notice of the registration is, because the registration asks for
   personal data.

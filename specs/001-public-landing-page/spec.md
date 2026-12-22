@@ -12,7 +12,7 @@
 
 This feature delivers the public face of Calzada App: the page a person reaches before
 they have an account. It explains what the product is, who it is for, and what it
-offers, and it invites the visitor to take the next step.
+offers, and it invites the visitor to register their private development.
 
 The page belongs to no private development and shows no information of any private
 development. It is written for a person who does not know the product yet, so it
@@ -26,9 +26,12 @@ constitution. This specification, the code, and the identifiers are in English.
 ### Session 2026-12-22
 
 - Q: Who is the visitor of the landing page, and what are they expected to do? → A: The visitor is the administrator of a private development or an apartment building who is looking for a way to organize the operation of their home. The page ends in a clear invitation to register the private development. The visitor is not a resident and not a committee member: they arrive before any of them exist in the product.
+- Q: How does the visitor who is not ready to register reach the company? → A: There is no way to contact the company from the page. The page has a single action, the registration, and the visitor who is not ready yet keeps the page and comes back later. The registration of private developments and apartment buildings is a separate specification that is still to be written, and the page depends on it.
 - Q: What does the visitor do at the end of the page? → A: The visitor registers the private development by themselves, and that person becomes its first administrator. The page says so plainly, so that nobody expects to be signed up for a service that only the operating company can provide. The page is published together with the screen of the public registration, so that its primary action always leads somewhere.
+- Q: In which theme is the page published? → A: In both, light and dark. The page follows the preference of the operating system of the visitor, and it offers a switch to choose the other theme. Both themes use the tokens of the design system, and the page is reviewed in both before it is published.
+- Q: How complete is the list of features the page presents? → A: Curated. The page presents the features that matter to a person deciding whether the product fits their private development, grouped by the three groups the product serves: what the administrator does, what the committee of neighbors does, and what the resident sees. Every feature the page presents is a real capability of the product, and the page says that the product has more than what it shows.
 - Q: How is the motion of the page decided? → A: The movement is decoration. It never carries information that the text does not already carry, it never blocks the reading of the page, and the page stays completely usable and complete when the movement is not shown.
-- Q: What is the video in the header? → A: A short, silent, looping clip that shows the product without sound, with a still image as its fallback. It is decoration and it is never the only way to understand the page.
+- Q: What is the video in the header? → A: A short, silent, looping clip with an abstract animation that evokes the operation of a private development: cards settling into place, a quota being recorded, a status changing. It shows no screen of the product and no data of any person, it has no sound, and it has a still image as its fallback. It is decoration and it is never the only way to understand the page.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -58,20 +61,20 @@ does and who it is for.
    motion and the video turned off, **Then** the headline, the supporting text and the
    primary action are all present and readable.
 3. **Given** a person who reads the whole page, **When** they reach the end, **Then**
-   they find a clear invitation to register their private development, and a way to
-   get in touch if they have a question.
+   they find a clear invitation to register their private development, and the way
+   to do it.
 
 ---
 
 ### User Story 2 - See what the product offers (Priority: P1)
 
 A person who wants to know whether the product fits their private development reads
-the features the page presents, and finds the ones that matter to them: the
-collection of quotas and the receipts, the expenses, the delinquency status, the
-surveys and announcements, the projects, the amenity rentals, the complaints, the
-monthly report, the by-laws, and the separation between the administrator, the
-committee and the residents. The person recognizes at least one thing that they
-already do by hand, and sees that the product does it for them.
+the features the page presents, and finds the ones that matter to them. The features
+are grouped by the three groups the product serves: what the administrator does, what
+the committee of neighbors does, and what the resident sees. Each one has a title
+and a short explanation of what it does for the person. The person recognizes at
+least one thing that they already do by hand, and sees that the product does it for
+them.
 
 **Why this priority**: A visitor comparing Calzada App with what they do today is
 deciding whether to keep reading. The features are the substance of that decision.
@@ -83,8 +86,9 @@ would take off their plate.
 **Acceptance Scenarios**:
 
 1. **Given** a person reading the features, **When** they reach that section, **Then**
-   they find the features of the product, each with a title in Mexican Spanish and a
-   short explanation of what it does for the person.
+   they find a curated list of the features of the product, each with a title in
+   Mexican Spanish and a short explanation of what it does for the person, and the
+   list is grouped by the three groups the product serves.
 2. **Given** a person reading the features, **When** they look for the operation of
    the committee and of the residents, **Then** they find a section that explains the
    three groups the product serves: the administrator, the committee of neighbors and
@@ -98,9 +102,9 @@ would take off their plate.
 ### User Story 3 - Reach the next step (Priority: P2)
 
 A person who is convinced wants to start. The page offers them a clear way forward:
-register their private development, and in doing so become its first administrator. A
-person who is not ready yet finds, in the same place, a way to ask a question. The
-person never has to search the page for what to do next.
+register their private development, and in doing so become its first administrator.
+The page has one action, and it is the same in every part of the page, so the person
+never has to search for what to do next.
 
 **Why this priority**: The page has one purpose beyond informing: it starts the
 relationship. It matters, but it only matters once the visitor understands the
@@ -114,21 +118,21 @@ happens after they take it.
 
 1. **Given** a person on the page, **When** they activate the primary action, **Then**
    they are taken to the place where they register their private development.
-2. **Given** a person who is not ready to register, **When** they look for a way to
-   ask a question, **Then** they find a way to get in touch, in the same place as the
-   primary action, and they know what to expect from it.
-3. **Given** a person who comes from a link to a specific part of the page, **When**
+2. **Given** a person who comes from a link to a specific part of the page, **When**
    the page opens, **Then** they arrive at that part and the rest of the page is
    available to them.
+3. **Given** a person who is not ready to register, **When** they read the page to the
+   end, **Then** they find the same action to register, and nothing that asks them
+   for personal data before they decide to start.
 
 ---
 
 ### User Story 4 - Read the page on any device and with the motion turned off (Priority: P2)
 
-A person reads the page on a phone, on a tablet or on a computer, and a person whose
-system asks for less movement reads it without the movement. In every case, the page
-is complete, legible and usable, and the video and the movement never stand between
-the person and the content.
+A person reads the page on a phone, on a tablet or on a computer, in the light theme
+or in the dark theme, and a person whose system asks for less movement reads it
+without the movement. In every case, the page is complete, legible and usable, and
+the video and the movement never stand between the person and the content.
 
 **Why this priority**: Many of the people who administer a private development read
 from a phone, and some of them get motion sick or simply prefer less movement. It is
@@ -148,12 +152,20 @@ that nothing is lost in any of the three.
 3. **Given** a person who navigates with the keyboard alone, **When** they move
    through the page, **Then** they can reach every link and every action, and they can
    always see where they are.
+4. **Given** a person whose system asks for the dark theme, **When** the page opens,
+   **Then** the page is shown in the dark theme, with the same content and the same
+   actions, and the person can switch to the light theme if they want to.
+5. **Given** a person who chose a theme, **When** they come back to the page later,
+   **Then** the page opens in the theme they chose.
 
 ### Edge Cases
 
 - What happens when the video cannot be played, because the connection is slow or the
   device does not support the format? The still image stays in its place, the layout
   does not move, and the person reads the same content.
+- What happens when the clip shows a card, a quota or a status? The clip shows shapes
+  and movements that evoke that operation; it never shows the screen of the product,
+  never shows a name, and never shows an amount of money of a person.
 - What happens when the person reaches the page with the motion turned off? Nothing
   is missing: the movement never carried content of its own.
 - What happens when the page is printed? The person gets a readable document with the
@@ -175,22 +187,26 @@ that nothing is lost in any of the three.
 - **FR-003**: The page MUST state who the product serves: the administrator, the
   committee of neighbors and the residents of a private development or an apartment
   building.
-- **FR-004**: The page MUST present the features of the product, each with a title
-  and a short explanation written for a person who does not know the product.
+- **FR-004**: The page MUST present a curated list of the features of the product,
+  each with a title and a short explanation written for a person who does not know
+  the product, and the list MUST be grouped by the three groups the product serves.
 - **FR-005**: The page MUST explain that each person sees only what belongs to their
   private development, and that the data of one private development is never shown to
   another.
 - **FR-006**: The page MUST offer one primary action that takes the visitor to the
   place where a private development is registered, and MUST state that the person who
   registers it becomes its first administrator.
-- **FR-007**: The page MUST offer a way to get in touch for a visitor who is not ready
-  to register, and MUST state what to expect from it.
+- **FR-007**: The page MUST NOT offer any way to contact the company, and MUST NOT
+  ask the visitor for any personal data before they decide to register. The only
+  action of the page is the registration.
 - **FR-008**: The page MUST be complete and usable when the movement is not shown, and
   MUST NOT hide content behind the movement.
 - **FR-009**: The movement of the page MUST respect the preference of the operating
   system of the person, MUST NOT move more than 5 seconds without the person being
   able to stop it, and MUST NOT flash.
-- **FR-010**: The video of the header MUST be silent, MUST NOT be the only way to
+- **FR-010**: The video of the header MUST be silent, MUST show an abstract animation
+  that evokes the operation of a private development without showing any screen of the
+  product, any name or any amount of money of a person, MUST NOT be the only way to
   understand the page, and MUST show a still image while it is not playing or when it
   cannot be played.
 - **FR-011**: The video MUST NOT start playing on its own before the person has
@@ -213,6 +229,15 @@ that nothing is lost in any of the three.
   who arrives through a link to a specific part of the page.
 - **FR-019**: The page MUST have a printed version that keeps the content in a
   sensible order, without the video and without the movement.
+- **FR-020**: Every feature the page presents MUST be a real capability of the
+  product, and the page MUST state that the product offers more than what it shows.
+- **FR-021**: The page MUST be published in the light theme and in the dark theme, it
+  MUST follow the preference of the operating system of the visitor when the visitor
+  has not chosen, and it MUST offer a way to switch between the two. Both themes MUST
+  use the tokens of the design system, and neither theme may be the only one that is
+  readable.
+- **FR-022**: The choice of theme MUST be remembered by the page, so that a person who
+  chose one theme does not have to choose it again on the next visit.
 
 ### Key Entities
 
@@ -221,12 +246,13 @@ that nothing is lost in any of the three.
   states what it wants the visitor to understand.
 - **Feature of the product**: A capability that the page presents, with the title and
   the short explanation that are shown, and the group of the product it belongs to.
-- **Call to action**: An action that the page offers, with the text that describes it
-  and where it takes the visitor.
+- **Call to action**: The action that the page offers, with the text that describes it
+  and where it takes the visitor. The page has one, and it is the registration.
 - **Motion**: A decoration that the page shows to guide the eye, with its duration and
   its condition of being shown. It never carries information of its own.
-- **Header clip**: The short silent video of the header, with its still image as the
-  fallback.
+- **Header clip**: The short silent video of the header, an abstract animation that
+  evokes the operation of a private development without showing any screen of the
+  product, with its still image as the fallback.
 
 ## Out of Scope
 
@@ -238,8 +264,8 @@ The following belong to later features and MUST NOT be built as part of this one
 - The screens of the administration, committee and resident cores.
 - A public blog, a news section, a page of frequently asked questions, and a page of
   terms and conditions.
-- A contact form that stores messages: the page only offers the way to get in touch
-  that the operating company decides.
+- Any way to contact the company from the page, and any form that stores messages or
+  personal data of a visitor.
 - The pricing of the product and any plan comparison.
 - Any translation of the page into a language other than Mexican Spanish.
 - Tracking of the visitor's behavior.
@@ -254,8 +280,10 @@ The following belong to later features and MUST NOT be built as part of this one
   the product would take off their plate.
 - **SC-003**: 100% of the people who activate the primary action reach the
   registration of a private development.
-- **SC-004**: The page presents every feature of the product that the constitution
-  describes, without omitting any and without presenting one that does not exist.
+- **SC-004**: Every feature the page presents is a real capability of the product,
+  and the three groups the product serves are all covered, so that a person who
+  administers a private development and a person who lives in one both find what
+  concerns them.
 - **SC-005**: The page passes the automated accessibility check with zero serious and
   zero critical violations, and every flow is completable with the keyboard alone.
 - **SC-006**: The page keeps the content readable at 200 percent zoom and at a
@@ -294,8 +322,10 @@ The following belong to later features and MUST NOT be built as part of this one
   development. The registration screen, the sign-in screen and the session belong to
   separate features, and the page is published together with the registration screen
   so that its primary action never leads to a page that does not exist.
-- The way to get in touch is decided by the operating company, and the page states it
-  plainly.
+- The page has no way to contact the company. The registration of private
+  developments and apartment buildings is a separate specification that is still to be
+  written, and the page is published together with it, so that its only action always
+  leads somewhere.
 - The movement and the video are built with the capabilities the project already has,
   and the tools that produce them are part of the implementation phase of this
   feature.

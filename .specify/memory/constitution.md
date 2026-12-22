@@ -522,12 +522,15 @@ Rules:
 - The main branch MUST remain releasable at all times and MUST be protected: direct
   pushes are prohibited, and merging MUST require an approved pull request, at least
   one approving review, and a green continuous integration pipeline.
-- While the project is maintained by a single contributor, the required approval MUST
-  be given by the author of the pull request, who MUST record the review explicitly
-  against the quality gates. The setting that requires an approval from someone other
-  than the last pusher MUST remain disabled until a second contributor with write
-  access joins the repository, and MUST be enabled in the same task that adds that
-  contributor.
+- While the project is maintained by a single contributor, the required count of
+  approving reviews MUST be set to zero, because the platform does not permit an
+  author to approve their own pull request. The author MUST still perform and record a
+  review of the change against every quality gate before merging, and the review record
+  MUST state that it was carried out by the author. As soon as a second contributor
+  with write access joins the repository, the required count of approving reviews MUST
+  be set to one, the setting that requires an approval from someone other than the last
+  pusher MUST be enabled, and both changes MUST be made in the same task that adds
+  that contributor.
 - All work MUST be performed on a branch other than main. The main branch and release
   branches MUST NOT be edited directly, and MUST NOT be reset, force-pushed, or
   rewritten.
@@ -824,12 +827,15 @@ requirement.
 - The pull request requirement, the linear history requirement, the prohibition on
   force pushes, the prohibition on branch deletion, and the conversation resolution
   requirement all remain in force.
-- The approving review MUST be given by the author of the pull request, and the
-  setting that requires an approval from someone other than the last pusher MUST
-  remain disabled.
+- The required count of approving reviews MUST be zero, and the setting that requires
+  an approval from someone other than the last pusher MUST remain disabled, because the
+  platform does not permit an author to approve their own pull request.
 - The author MUST perform and record the review described in the code review standard
   against every quality gate, including the additional pass required for financial,
   authorization, and tenant-scoped changes.
+- The pull request MUST carry a review record stating that the review was carried out
+  by the author against every quality gate, so that the history shows what was actually
+  verified.
 - The review record MUST state that the review was carried out by the author, so that
   the history is never ambiguous about what happened.
 - A pull request MUST NOT be opened and merged in the same session as its
@@ -1138,10 +1144,11 @@ acceptance criteria MUST be written in the plain-language form.
 
 - Every change MUST be reviewed against the review standard before it is merged. While
   the project is maintained by a single contributor, the author performs this review
-  and MUST record the result explicitly against each quality gate. A self-review MUST
-  NOT be skipped, abbreviated, or performed from memory. Once a second contributor with
-  write access exists, the review MUST be performed by a person other than the author,
-  and the author MUST NOT approve their own pull request.
+  and MUST record the result explicitly against each quality gate, because the platform
+  does not count a self-review as an approving review. A self-review MUST NOT be
+  skipped, abbreviated, or performed from memory. Once a second contributor with write
+  access exists, the review MUST be performed by a person other than the author, and the
+  author MUST NOT approve their own pull request.
 - Changes that touch payments, delinquency calculation, permissions, tenant scoping,
   or financial reporting MUST receive an additional, qualified review. While the project
   is single-contributor, the author MUST complete this additional review as a second

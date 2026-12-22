@@ -12,17 +12,17 @@ rules; this document states the procedure.
 The work follows this flow and no other. Each command runs in the order shown, and a
 step does not begin before the previous one has closed.
 
-| Step | Command | What it does |
-|---|---|---|
-| 1 | `/speckit-constitution` | Creates the constitution of the project. Run once per project, and again to amend it. |
-| 2 | `/speckit-specify` | Writes the specification of the feature and its quality checklist. It is run once for each specification. |
-| 3 | `/speckit-clarify` | Settles the decisions the specification leaves open, writes the answers into it, and confirms that the specification is closed. It runs after the specification is written, and again after every update to it. |
-| 4 | `/speckit-plan` | Produces the plan, the research, the data model, the quickstart and the contracts. |
-| 5 | `/speckit-checklist` | Produces the checklists that act as unit tests for the requirements, one per domain of the feature. |
-| 6 | `/speckit-tasks` | Writes the tasks, in the order they are done, each one with its own scenarios. |
-| 7 | `/speckit-analyze` | Checks the specification, the plan and the tasks against each other, and reports what does not line up. |
-| 8 | `/speckit-implement` | Implements the tasks, in the order the tasks define. |
-| 9 | `/speckit-converge` | Compares what was built against the specification, the plan and the tasks, and appends the work that is still missing. |
+| Step | Command                 | What it does                                                                                                                                                                                                    |
+| ---- | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1    | `/speckit-constitution` | Creates the constitution of the project. Run once per project, and again to amend it.                                                                                                                           |
+| 2    | `/speckit-specify`      | Writes the specification of the feature and its quality checklist. It is run once for each specification.                                                                                                       |
+| 3    | `/speckit-clarify`      | Settles the decisions the specification leaves open, writes the answers into it, and confirms that the specification is closed. It runs after the specification is written, and again after every update to it. |
+| 4    | `/speckit-plan`         | Produces the plan, the research, the data model, the quickstart and the contracts.                                                                                                                              |
+| 5    | `/speckit-checklist`    | Produces the checklists that act as unit tests for the requirements, one per domain of the feature.                                                                                                             |
+| 6    | `/speckit-tasks`        | Writes the tasks, in the order they are done, each one with its own scenarios.                                                                                                                                  |
+| 7    | `/speckit-analyze`      | Checks the specification, the plan and the tasks against each other, and reports what does not line up.                                                                                                         |
+| 8    | `/speckit-implement`    | Implements the tasks, in the order the tasks define.                                                                                                                                                            |
+| 9    | `/speckit-converge`     | Compares what was built against the specification, the plan and the tasks, and appends the work that is still missing.                                                                                          |
 
 The specification is written once, and the clarification is what confirms it from
 that moment on:
@@ -127,10 +127,10 @@ it delivers.
 
 The flow produces two different checklists, and they are not interchangeable.
 
-| Checklist | Produced by | What it validates |
-|---|---|---|
-| The specification quality checklist | `/speckit-specify` | The quality of the requirements themselves. It is the record of the confirmation runs. |
-| The domain checklists | `/speckit-checklist` | The completeness of the requirements in one domain of the feature. They are unit tests for the writing of the requirements, not tests of the software. |
+| Checklist                           | Produced by          | What it validates                                                                                                                                      |
+| ----------------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| The specification quality checklist | `/speckit-specify`   | The quality of the requirements themselves. It is the record of the confirmation runs.                                                                 |
+| The domain checklists               | `/speckit-checklist` | The completeness of the requirements in one domain of the feature. They are unit tests for the writing of the requirements, not tests of the software. |
 
 ## The artifacts of a feature
 

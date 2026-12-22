@@ -1,0 +1,38 @@
+/*
+ * The printed version of the page (FR-019).
+ *
+ * The content keeps a sensible order, the clip and the movement are gone, and the
+ * actions stay as text, because a printed page cannot be pressed.
+ */
+@media print {
+  @page {
+    margin: 16mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  [data-print="hidden"] {
+    display: none !important;
+  }
+
+  [data-print="block"] {
+    display: block !important;
+  }
+
+  main {
+    padding: 0 !important;
+  }
+
+  section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  a[href]::after {
+    content: "";
+  }
+}

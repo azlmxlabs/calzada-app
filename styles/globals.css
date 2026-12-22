@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+/*
+ * The theme file of the application.
+ *
+ * Every value here comes from DESIGN.md. A component never writes a colour, a spacing
+ * or a radius of its own: it uses the token that carries it. The light theme is the
+ * default and the dark theme replaces the semantic tokens when the attribute
+ * data-theme is set on the document.
+ */
+
+:root {
+  /* Palette */
+  --calzada-primary-50: #f0fdfa;
+  --calzada-primary-100: #ccfbf1;
+  --calzada-primary-500: #14b8a6;
+  --calzada-primary-600: #0d9488;
+  --calzada-primary-700: #0f766e;
+  --calzada-primary-900: #134e4a;
+  --calzada-surface: #ffffff;
+  --calzada-surface-muted: #f8fafc;
+  --calzada-surface-raised: #ffffff;
+  --calzada-border: #e2e8f0;
+  --calzada-border-strong: #cbd5e1;
+  --calzada-foreground: #0f172a;
+  --calzada-foreground-muted: #475569;
+  --calzada-foreground-subtle: #64748b;
+  --calzada-destructive: #b91c1c;
+  --calzada-destructive-foreground: #ffffff;
+
+  /* Semantic tokens */
+  --calzada-background: var(--calzada-surface);
+  --calzada-foreground-token: var(--calzada-foreground);
+  --calzada-card: var(--calzada-surface-raised);
+  --calzada-card-foreground: var(--calzada-foreground);
+  --calzada-primary: var(--calzada-primary-700);
+  --calzada-primary-foreground: #ffffff;
+  --calzada-secondary: var(--calzada-surface-muted);
+  --calzada-secondary-foreground: var(--calzada-foreground);
+  --calzada-muted: var(--calzada-surface-muted);
+  --calzada-muted-foreground: var(--calzada-foreground-muted);
+  --calzada-accent: var(--calzada-primary-50);
+  --calzada-accent-foreground: var(--calzada-primary-900);
+  --calzada-border-token: var(--calzada-border);
+  --calzada-input: var(--calzada-border);
+  --calzada-ring: var(--calzada-primary-600);
+}
+
+[data-theme="dark"] {
+  --calzada-primary-50: #042f2e;
+  --calzada-primary-100: #134e4a;
+  --calzada-primary-500: #2dd4bf;
+  --calzada-primary-600: #14b8a6;
+  --calzada-primary-700: #0d9488;
+  --calzada-primary-900: #ccfbf1;
+  --calzada-surface: #0b1220;
+  --calzada-surface-muted: #111c2e;
+  --calzada-surface-raised: #16233a;
+  --calzada-border: #24334d;
+  --calzada-border-strong: #33455f;
+  --calzada-foreground: #e2e8f0;
+  --calzada-foreground-muted: #a8b6c8;
+  --calzada-foreground-subtle: #8fa0b5;
+  --calzada-destructive: #f87171;
+  --calzada-destructive-foreground: #450a0a;
+
+  --calzada-background: var(--calzada-surface);
+  --calzada-foreground-token: var(--calzada-foreground);
+  --calzada-card: var(--calzada-surface-raised);
+  --calzada-card-foreground: var(--calzada-foreground);
+  --calzada-primary: var(--calzada-primary-600);
+  --calzada-primary-foreground: #042f2e;
+  --calzada-secondary: var(--calzada-surface-raised);
+  --calzada-secondary-foreground: var(--calzada-foreground);
+  --calzada-muted: var(--calzada-surface-muted);
+  --calzada-muted-foreground: var(--calzada-foreground-muted);
+  --calzada-accent: #134e4a;
+  --calzada-accent-foreground: #ccfbf1;
+  --calzada-border-token: var(--calzada-border);
+  --calzada-input: var(--calzada-border);
+  --calzada-ring: var(--calzada-primary-500);
+}
+
+@theme inline {
+  --color-background: var(--calzada-background);
+  --color-foreground: var(--calzada-foreground-token);
+  --color-card: var(--calzada-card);
+  --color-card-foreground: var(--calzada-card-foreground);
+  --color-primary: var(--calzada-primary);
+  --color-primary-foreground: var(--calzada-primary-foreground);
+  --color-secondary: var(--calzada-secondary);
+  --color-secondary-foreground: var(--calzada-secondary-foreground);
+  --color-muted: var(--calzada-muted);
+  --color-muted-foreground: var(--calzada-muted-foreground);
+  --color-accent: var(--calzada-accent);
+  --color-accent-foreground: var(--calzada-accent-foreground);
+  --color-destructive: var(--calzada-destructive);
+  --color-destructive-foreground: var(--calzada-destructive-foreground);
+  --color-border: var(--calzada-border-token);
+  --color-input: var(--calzada-input);
+  --color-ring: var(--calzada-ring);
+  --color-surface-muted: var(--calzada-surface-muted);
+  --color-foreground-muted: var(--calzada-foreground-muted);
+  --color-foreground-subtle: var(--calzada-foreground-subtle);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --text-display: 2rem;
+  --text-display--line-height: 2.5rem;
+  --text-display--font-weight: 700;
+  --text-heading-1: 1.5rem;
+  --text-heading-1--line-height: 2rem;
+  --text-heading-1--font-weight: 650;
+  --text-heading-2: 1.25rem;
+  --text-heading-2--line-height: 1.75rem;
+  --text-heading-2--font-weight: 600;
+  --text-heading-3: 1.125rem;
+  --text-heading-3--line-height: 1.5rem;
+  --text-heading-3--font-weight: 600;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5rem;
+  --text-body-small: 0.875rem;
+  --text-body-small--line-height: 1.25rem;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
+  --text-caption--font-weight: 500;
+
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-12: 48px;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+
+  --shadow-elevation-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-elevation-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --shadow-elevation-lg: 0 12px 32px rgba(15, 23, 42, 0.12);
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+}
+
+/*
+ * The movement of the page is decoration. When the operating system asks for reduced
+ * motion, every duration and every transformation is reduced to zero, and the page
+ * stays complete (FR-009 and FR-008).
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

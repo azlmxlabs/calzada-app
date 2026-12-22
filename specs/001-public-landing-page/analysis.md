@@ -151,7 +151,7 @@ applied to the specification, the plan and the tasks.
 | A8 | The keyboard walk is joined by a pass with a screen reader, with what is checked and what is observed. | tasks.md T051 |
 | A9 | The tasks state that the regression scenarios do not apply until there is a defect to reproduce, and that the first defect adds the scenario that fails before the correction. | tasks.md, note of the tests |
 | A10 | The structure of the plan now includes the configuration of the audit, the configuration of the deployment, the folder of the review records and the configuration of the application. | plan.md, §Project Structure |
-| A11 | The theme file has one path in the plan, `src/styles/globals.css`, the one the tasks use. | plan.md, §Project Structure |
+| A11 | The theme file has one path in the plan, `styles/globals.css`, the one the tasks use. | plan.md, §Project Structure |
 | A12 | A new task brings the reviewed screens of this feature into `docs/design/screens/`, with the result of the review and the reason of any regeneration. | tasks.md T052 |
 | A13 | A new task records in the task record that the page has no loading, error or empty state, and why. | tasks.md T055 |
 

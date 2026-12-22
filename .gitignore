@@ -19,6 +19,10 @@ build/
 out/
 coverage/
 *.tsbuildinfo
+test-results/
+playwright-report/
+remotion/out/
+.lighthouse/
 
 # Local tool directories
 .cache/

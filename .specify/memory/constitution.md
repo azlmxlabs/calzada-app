@@ -2,7 +2,7 @@
 
 **Project**: Calzada App — multi-tenant SaaS for private developments (privadas) and
 apartment buildings (edificios departamentales) in Mexico
-**Constitution version**: 1.0.0
+**Constitution version**: 1.1.0
 **Status**: Approved
 **Approved**: 2026-12-22
 **Ratified**: 2026-12-22
@@ -522,6 +522,12 @@ Rules:
 - The main branch MUST remain releasable at all times and MUST be protected: direct
   pushes are prohibited, and merging MUST require an approved pull request, at least
   one approving review, and a green continuous integration pipeline.
+- While the project is maintained by a single contributor, the required approval MUST
+  be given by the author of the pull request, who MUST record the review explicitly
+  against the quality gates. The setting that requires an approval from someone other
+  than the last pusher MUST remain disabled until a second contributor with write
+  access joins the repository, and MUST be enabled in the same task that adds that
+  contributor.
 - All work MUST be performed on a branch other than main. The main branch and release
   branches MUST NOT be edited directly, and MUST NOT be reset, force-pushed, or
   rewritten.
@@ -776,7 +782,7 @@ The project uses a trunk-based model with short-lived topic branches, hosted on 
 The branch model, the naming conventions, and the protection rules below are the
 project standard and MUST be applied without reinterpretation.
 
-Branch model:
+### Branch model
 
 | Branch | Purpose | Lifetime |
 | --- | --- | --- |
@@ -787,7 +793,7 @@ Branch model:
 | hotfix/<version>-<description> | An urgent production fix | Short, back-merged after release |
 | chore/<task-id>-<description> | Maintenance work with no behaviour change | Short |
 
-Naming conventions:
+### Naming conventions
 
 - Branch names MUST be lower case, MUST use hyphens between words, and MUST NOT
   contain spaces.
@@ -799,7 +805,7 @@ Naming conventions:
 - Examples: feature/TK-014-composite-receipts, fix/TK-023-folio-gap,
   release/1.0, hotfix/1.0.1-folio-reset.
 
-Branch protection:
+### Branch protection
 
 - The main branch MUST be protected with: required pull request before merging,
   at least one approving review, dismissal of stale approvals on new pushes, required
@@ -809,7 +815,31 @@ Branch protection:
 - Protection settings MUST be configured in the repository, not merely observed by
   convention, and MUST be verified as part of the release checklist.
 
-Commit conventions:
+### Solo Operation
+
+While the repository is maintained by a single contributor, the following applies. It
+MUST NOT be read as a relaxation of the model itself, only of the reviewer
+requirement.
+
+- The pull request requirement, the linear history requirement, the prohibition on
+  force pushes, the prohibition on branch deletion, and the conversation resolution
+  requirement all remain in force.
+- The approving review MUST be given by the author of the pull request, and the
+  setting that requires an approval from someone other than the last pusher MUST
+  remain disabled.
+- The author MUST perform and record the review described in the code review standard
+  against every quality gate, including the additional pass required for financial,
+  authorization, and tenant-scoped changes.
+- The review record MUST state that the review was carried out by the author, so that
+  the history is never ambiguous about what happened.
+- A pull request MUST NOT be opened and merged in the same session as its
+  implementation; the review MUST be a separate, deliberate pass.
+- As soon as a second contributor with write access is added to the repository, the
+  setting that requires an approval from someone other than the last pusher MUST be
+  enabled in the same task, and the code review standard MUST revert to independent
+  review.
+
+### Commit conventions
 
 - Commits MUST follow the Conventional Commits format: type, optional scope, subject,
   optional body, optional footer. Examples: feat(receipts): add folio range per
@@ -828,7 +858,7 @@ Commit conventions:
   genuinely completes it.
 - Merge commits of unrelated changes and personal working notes MUST NOT be included.
 
-Pull request policy:
+### Pull request policy
 
 - Every pull request MUST reference the approved task and MUST include the
   plain-language description required by the task standard, so that a reviewer without
@@ -840,7 +870,9 @@ Pull request policy:
   formatting, dependency audit, accessibility scan, and the security review checklist.
 - Reviewers MUST be assigned according to the areas affected, and financial,
   authorization, or tenant-scoped changes MUST have the qualified reviewers required by
-  the code review standard.
+  the code review standard. While the project is single-contributor, no independent
+  reviewer exists, so the author MUST apply the full checklist to these areas and MUST
+  record explicitly that no independent review was possible.
 - A pull request MUST NOT be merged with unresolved blocking review comments, and the
   author MUST respond to every comment, even if the response is to disagree with a
   documented reason.
@@ -848,7 +880,7 @@ Pull request policy:
   outcome, the test scenarios added, the quality gates verified, and the rollback or
   revert plan.
 
-Merge and cleanup policy:
+### Merge and cleanup policy
 
 - Feature and fix branches MUST be merged into main by squash merge, so that the main
   history carries one commit per task and remains readable.
@@ -860,7 +892,7 @@ Merge and cleanup policy:
   development cycle; it MUST either be merged, rebased and merged, or explicitly
   deferred with a recorded reason.
 
-Release and tagging policy:
+### Release and tagging policy
 
 - Versions MUST follow semantic versioning: major for incompatible changes, minor for
   backward-compatible features, patch for corrections.
@@ -874,7 +906,7 @@ Release and tagging policy:
 - A release MUST be deployed from the tagged commit, so that what is running can always
   be identified exactly.
 
-Hotfix policy:
+### Hotfix policy
 
 - A hotfix MUST be branched from main, not from a release branch, and MUST carry the
   identifier of the task that justifies it.
@@ -882,7 +914,7 @@ Hotfix policy:
 - The hotfix MUST be merged into main and back-merged into the open release branch, and
   both merges MUST be recorded in the release notes.
 
-Repository hygiene:
+### Repository hygiene
 
 - Ignore rules MUST exclude environment files, credentials, generated artefacts, and
   local tool directories, and MUST be reviewed whenever a new tool is introduced.
@@ -895,7 +927,7 @@ Repository hygiene:
 - Automatic merging and automatic deletion MUST NOT be enabled without a required
   review, and automatic merging MUST NOT bypass the required checks.
 
-Rules for AI agents:
+### Rules for AI agents
 
 - An agent MUST create or reuse a branch that follows the naming convention and
   carries the task identifier, and MUST confirm the branch before making changes.
@@ -1104,10 +1136,17 @@ acceptance criteria MUST be written in the plain-language form.
 
 ### Code Review Standard
 
-- Every change MUST be reviewed by at least one person other than its author, and the
-  reviewer MUST be competent in the affected area.
+- Every change MUST be reviewed against the review standard before it is merged. While
+  the project is maintained by a single contributor, the author performs this review
+  and MUST record the result explicitly against each quality gate. A self-review MUST
+  NOT be skipped, abbreviated, or performed from memory. Once a second contributor with
+  write access exists, the review MUST be performed by a person other than the author,
+  and the author MUST NOT approve their own pull request.
 - Changes that touch payments, delinquency calculation, permissions, tenant scoping,
-  or financial reporting MUST be reviewed by a second, qualified reviewer.
+  or financial reporting MUST receive an additional, qualified review. While the project
+  is single-contributor, the author MUST complete this additional review as a second
+  explicit pass against the quality gates before merging, separated from the
+  implementation session.
 - The review MUST cover the definition of done, not only the code. The reviewer
   confirms the task outcome, the security review, the tenant isolation, the
   accessibility, the performance, and the language rules.
@@ -1183,6 +1222,7 @@ A task is complete only when all of the following are true, and each MUST be rec
 | Verifying compliance during review | Every reviewer |
 | Owning the design system and DESIGN.md | Design owner, with the team |
 | Owning the security posture and the audit trail | Technical lead |
+| Acting as the reviewer of their own change while the project is single-contributor | Project lead |
 | Verifying the definition of done before release | Release owner |
 | Maintaining branch protection, release branches, and version tags | Release owner, with the technical lead |
 
@@ -1212,6 +1252,9 @@ The constitution uses MAJOR.MINOR.PATCH:
 
 - Every pull request and review MUST check the change against this constitution, and the
   result of that check MUST be recorded with the review.
+- While the project is single-contributor, the author of a change is also its reviewer,
+  and the review record MUST state this explicitly, so that no record implies an
+  independent review that did not happen.
 - The team MUST review the constitution at the start of each project phase, and
   whenever a recurring deviation is observed, and MUST record the outcome.
 - The complexity of an implementation MUST be justified in the task when it exceeds the
@@ -1240,7 +1283,10 @@ The constitution uses MAJOR.MINOR.PATCH:
 | Version | Date | Summary of the change |
 | --- | --- | --- |
 | 1.0.0 | 2026-12-22 | Initial adoption and ratification of the approved constitution: preamble (purpose, applicability, normative language, order of authority, principle index), twelve principles with enforceable rules, compliance evidence, and rationale, product scope covering the three cores, the roles, and the role toggle, technology and content constraints (architecture and code standards, API and data contracts, OWASP Top 10 control mapping, accessibility standard, design system rules, performance budgets, localization formats, observability and audit, domain vocabulary, version control and branch strategy), development workflow and quality gates (task authoring standard, order of work, testing strategy, code review standard, definition of done, release management, non-compliance handling), and governance (authority, responsibility, amendment procedure, versioning policy, compliance review, exceptions, related documents). |
+| 1.1.0 | 2026-12-22 | Adapted the review requirement to a single-contributor project: added the solo-operation rule to principle XII, the solo operation subsection to the version control section, and the self-review rules to the code review standard, the responsibility matrix, and the compliance review. The pull request, linear history, force push, deletion, and conversation resolution requirements are unchanged. The reviewer independence rule is reinstated automatically when a second contributor with write access is added. |
 
-Note: the working drafts that preceded ratification (working versions 1.1.0 and 1.2.0)
-were consolidated into this document before approval and were never published as
-separate versions. The first published version of the constitution is 1.0.0.
+Note: the working drafts that preceded ratification (working versions 1.1.0 and 1.2.0
+dated 2026-12-22) were consolidated into this document before approval and were never
+published as separate versions, and the version numbering was reset to 1.0.0 for the
+ratified release. The published 1.1.0 above is the first amendment made after
+ratification.

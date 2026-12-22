@@ -75,6 +75,14 @@ only place where the text of the page lives.
 Both statements are rendered as text of the page, near the features they belong to. They
 are never carried by an icon alone.
 
+### `ClosingContent`
+
+| Field | Type | Rules |
+| --- | --- | --- |
+| `statement` | `string` | Mexican Spanish. The closing statement of the page, which repeats the invitation to register |
+| `primaryAction` | `Action` | The registration, the same one the header carries |
+| `secondaryAction` | `Action` | The sign-in, the same one the header carries |
+
 ### `FeatureGroup`
 
 | Field | Type | Rules |
@@ -102,6 +110,8 @@ say that the product offers more than what it shows.
 | `alt` | `string` | The text alternative of the clip, describing what it shows, for a person who cannot see it |
 | `poster` | `string` | The path of the still image, `/media/landing-header-poster.png` |
 | `src` | `string` | The path of the clip, `/media/landing-header-clip.mp4` |
+| `pauseLabel` | `string` | Mexican Spanish. The label of the control that pauses the clip, for example "Pausar el clip" |
+| `resumeLabel` | `string` | Mexican Spanish. The label of the control that starts the clip again, for example "Reanudar el clip" |
 
 ## Client state
 

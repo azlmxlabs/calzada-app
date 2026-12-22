@@ -78,6 +78,7 @@ produce a 404, which is exactly the broken page the requirement forbids.
 | Poster | `/media/landing-header-poster.png`, always present and always loaded first |
 | Sound | None. The file has no audio track and the element carries `muted` |
 | Loop | Yes, while it is playing |
+| Pause control | While the clip plays, the page shows a visible control that pauses it and starts it again. It is operable with the keyboard alone, it carries a label in Mexican Spanish, and it never appears while the clip is not playing |
 | Format | MP4 (H.264), compatible with the browsers of the target platform |
 | Duration | Short enough to keep the page within the performance budget; the exact duration is fixed in the composition |
 | Content | Abstract animation that evokes the operation of a private development. No screen of the product, no name, no amount of money of a person, no real private development |
@@ -123,7 +124,7 @@ This table is the evidence of the closure gate.
 | FR-007 | Section 1, no contact channel, and the absence of any form |
 | FR-008 | Section 5, the page stays complete without the movement, and section 4, the poster fallback |
 | FR-009 | Section 5, the movement is reduced to zero |
-| FR-010 | Section 4, the contract of the clip |
+| FR-010 | Section 4, the contract of the clip, including the pause control |
 | FR-011 | Section 4, the clip plays after the first interaction |
 | FR-012 | Section 4, the text alternative of the clip |
 | FR-013 | Section 5, the accessibility contract |

@@ -115,8 +115,11 @@ falls back to the preference of the system and is never without a theme.
 ### 6. The clip of the header (FR-010, FR-011, FR-012)
 
 **By hand**: open the page and do nothing: the still image is shown and no video file
-is requested. Scroll or click once: the clip starts, silently, and loops. With the
-movement turned off: the clip never starts and the still image stays.
+is requested. Scroll or click once: the clip starts, silently, and loops, and a
+visible control appears to pause it. Press that control with the mouse and with the
+keyboard: the animation stops on the frame it shows, the control lets the person
+start it again, and the page stays complete. With the movement turned off: the clip
+never starts and the still image stays.
 
 ### 7. The accessibility of the page (FR-013, SC-005, principle VI)
 

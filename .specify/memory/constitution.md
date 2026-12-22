@@ -2,7 +2,7 @@
 
 **Project**: Calzada App — multi-tenant SaaS for private developments (privadas) and
 apartment buildings (edificios departamentales) in Mexico
-**Constitution version**: 1.1.0
+**Constitution version**: 1.2.0
 **Status**: Approved
 **Approved**: 2026-12-22
 **Ratified**: 2026-12-22
@@ -746,12 +746,6 @@ formal amendment:
 These decisions are pending and MUST be resolved by specification, not by assumption
 inside a feature task:
 
-- TODO(STACK_DECISIONS): the technology stack — front-end framework, back-end runtime,
-  database, deployment target, and authentication provider. It MUST be selected in the
-  first specification phase and recorded by amendment to this constitution.
-- TODO(DESIGN_TOKENS): the definition and content of DESIGN.md. It MUST be created and
-  approved before the first user interface feature is implemented; all user interface
-  work is blocked until it exists.
 - TODO(SCHEDULE_RULES): whether late-payment surcharges — interest rate, grace period,
   and rounding — are configurable per private development or fixed by the platform.
   They MUST be supported as configurable rules and MUST NOT be hard-coded.
@@ -762,6 +756,40 @@ inside a feature task:
 - Whether financial data requires export to external accounting software.
 
 ## Technology and Content Constraints
+
+### Technology Stack
+
+The stack below is the standard of the project. It was selected in the planning phase of
+the first feature and is recorded here by amendment.
+
+| Layer | Choice |
+| --- | --- |
+| Language | TypeScript 5.9 in strict mode, on Node.js 22 LTS |
+| Framework | Next.js 16 with the App Router, React 19, Turbopack as the default bundler |
+| Hosting | Vercel, Hobby plan |
+| Backend and database | Supabase: PostgreSQL, authentication, file storage, optional edge functions and scheduled jobs |
+| Data access | The Supabase client with generated database types, and SQL migrations, without an object-relational mapper |
+| User interface | Tailwind CSS v4 with shadcn/ui components owned by the repository |
+| Server state | TanStack Query v5, with the first payload hydrated from server components |
+| Tables | TanStack Table v8 |
+| Forms and validation | react-hook-form with Zod, the same schema in the browser and on the server |
+| Dates and money | date-fns with the es-MX locale, and decimal arithmetic, never floating point |
+| Testing | Vitest 4 with Testing Library, and Playwright with an automated accessibility scan |
+| Lint and format | ESLint 9 and Prettier 3 |
+| Continuous integration | GitHub Actions, whose results are required status checks for the protected branches |
+| Observability | Structured server-side logging and Sentry |
+
+Rules:
+
+- The stack MUST NOT change without an amendment to this constitution.
+- The isolation between private developments MUST be enforced by database Row Level
+  Security policies, and not only by application code.
+- A new dependency MUST be justified in the task, MUST pass the security review, and
+  MUST NOT be introduced speculatively.
+- The free tiers of the chosen services apply during the first stages. Moving beyond
+  them is a decision of the project lead and MUST be recorded in this document.
+- The design tokens are defined in DESIGN.md and implemented in the theme file of the
+  application; a component MUST NOT define its own visual values.
 
 ### Architecture and Code Standards
 
@@ -1278,7 +1306,8 @@ The constitution uses MAJOR.MINOR.PATCH:
 
 ### Related Documents
 
-- DESIGN.md — design tokens, components, and visual standards (to be created).
+- DESIGN.md — design tokens, components, and visual standards. Approved, and the only
+  authority on visual style.
 - Architecture decision records — structural decisions and their rationale.
 - Interface contracts — the endpoints, events, and data structures published by the
   platform.
@@ -1290,6 +1319,7 @@ The constitution uses MAJOR.MINOR.PATCH:
 | Version | Date | Summary of the change |
 | --- | --- | --- |
 | 1.0.0 | 2026-12-22 | Initial adoption and ratification of the approved constitution: preamble (purpose, applicability, normative language, order of authority, principle index), twelve principles with enforceable rules, compliance evidence, and rationale, product scope covering the three cores, the roles, and the role toggle, technology and content constraints (architecture and code standards, API and data contracts, OWASP Top 10 control mapping, accessibility standard, design system rules, performance budgets, localization formats, observability and audit, domain vocabulary, version control and branch strategy), development workflow and quality gates (task authoring standard, order of work, testing strategy, code review standard, definition of done, release management, non-compliance handling), and governance (authority, responsibility, amendment procedure, versioning policy, compliance review, exceptions, related documents). |
+| 1.2.0 | 2026-12-22 | Added the technology stack section, recording the choices selected in the planning phase of the first feature: Next.js 16 on Vercel, Supabase with Row Level Security for the database, Tailwind CSS v4 with shadcn/ui, TanStack Query, Zod with react-hook-form, Vitest with Playwright, and GitHub Actions as the required status checks. DESIGN.md is approved, which resolves the design token question and unblocks interface work. The surcharge rules remain an open question. |
 | 1.1.0 | 2026-12-22 | Adapted the review requirement to a single-contributor project: added the solo-operation rule to principle XII, the solo operation subsection to the version control section, and the self-review rules to the code review standard, the responsibility matrix, and the compliance review. The pull request, linear history, force push, deletion, and conversation resolution requirements are unchanged. The reviewer independence rule is reinstated automatically when a second contributor with write access is added. |
 
 Note: the working drafts that preceded ratification (working versions 1.1.0 and 1.2.0

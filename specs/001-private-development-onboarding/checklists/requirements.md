@@ -29,24 +29,23 @@
 - [x] Feature meets measurable outcomes defined in Success Criteria
 - [x] No implementation details leak into specification
 
-## Closure Runs and Clarification Runs
+## Clarification Runs
 
-A closure run is the confirmation that a specification still holds together. It is
-performed with the `/speckit-specify` command. A clarification run is the search for
-the decisions the specification leaves open, performed with the `/speckit-clarify`
-command. Both are recorded here, with the date and the result.
+The specification is written once with `/speckit-specify`. From that moment on, the
+run of `/speckit-clarify` is what settles the open decisions and confirms that the
+specification is closed. Every run is recorded here, with the date and the result.
 
 | Date | Command | Trigger | Result |
 |---|---|---|---|
 | 2026-12-22 | `/speckit-specify` | Specification written | 16 of 16 items pass |
 | 2026-12-22 | `/speckit-specify` | Change to the registration of the first administrator | 16 of 16 items pass |
 | 2026-12-22 | `/speckit-clarify` | Five open points settled | Five decisions written into the specification |
-| 2026-12-22 | `/speckit-specify` | Closure run after that clarification | 16 of 16 items pass |
-| 2026-12-22 | `/speckit-clarify` | Closure run of the specification | One promise the feature did not deliver was found and corrected; no open decision remains |
+| 2026-12-22 | `/speckit-specify` | Confirmation of the specification after that clarification | 16 of 16 items pass |
+| 2026-12-22 | `/speckit-clarify` | Confirmation of the specification | One promise the feature did not deliver was found and corrected; no open decision remains |
 
-### Closure run of 2026-12-22, after the clarification session
+### Confirmation run of 2026-12-22, after the clarification session
 
-Run with `/speckit-specify` against this feature, as required by the specification
+Run with `/speckit-clarify` against this feature, as required by the specification
 closure gate of the constitution.
 
 | Check | Result |

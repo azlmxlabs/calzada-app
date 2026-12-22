@@ -11,6 +11,10 @@ version of these definitions is the SQL contract.
 ```text
 Person (auth.users)
    |
+   | 1 to 1, through the administrator account
+   v
+Administrator account
+   |
    | 1 to many, through Role assignment
    v
 Role assignment --> Private development
@@ -81,7 +85,9 @@ Validation rules: FR-013 and FR-014.
 ## Person
 
 The person who signs in. It is owned by the authentication service and is not defined
-here; the product only reads from it. A person may hold roles in more than one private
+here; the product only reads from it, and it holds the email address and the password
+in protected form. The full name of the first administrator is owned by the product,
+in the administrator account record. A person may hold roles in more than one private
 development, which is what makes the role toggle possible.
 
 ## Role assignment
@@ -96,11 +102,31 @@ The link between a person and a private development, carrying the role.
 | role | enumeration | Required; one of administrator, committee administrator, committee member, resident |
 | created_at | moment in time | Recorded automatically |
 
-The combination of private development, person and role is unique, so an invitation is
-never applied twice.
+The combination of private development, person and role is unique, so a role is never
+applied twice.
 
 This feature creates only the administrator role assignment. The remaining roles are
-granted by the invitation feature.
+granted by later features.
+
+## Administrator account
+
+The account of the first administrator, created at the moment the private development
+is registered. The account itself belongs to the sign-in service, which holds the
+email address and the password in protected form; what the product owns is the full
+name and the link to the private development.
+
+| Field | Type | Rules |
+|---|---|---|
+| user_id | person | Required; the account created by the sign-in service |
+| full_name | text | Required; trimmed; between 1 and 120 characters |
+| created_at | moment in time | Recorded automatically in UTC |
+
+Validation rules: FR-007, FR-023, FR-024, FR-025, FR-026 and FR-027. The password never
+reaches the tables of the product: it is handed to the sign-in service, which stores
+it in protected form and never returns it. The confirmation of the password is checked
+in the form and never sent anywhere. When the email address already belongs to an
+existing account, the existing account is used, its password is not changed, and only
+the role assignment is added.
 
 ## Audit record
 
@@ -129,6 +155,8 @@ needed to identify the actor and the affected record, in line with principle VII
   the same transaction, so the trail cannot drift from the data.
 - No record is deleted when its private development is affected: a removed street stays
   referenced by the historical records that used it.
+- The account of the first administrator exists and can sign in from the moment the
+  registration is saved; there is no pending state and no link to follow afterwards.
 
 ## States
 

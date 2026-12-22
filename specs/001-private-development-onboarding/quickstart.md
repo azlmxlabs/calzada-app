@@ -85,11 +85,19 @@ matter of opinion.
 ### Registering a private development
 
 - Sign in as the platform operator and register Privada del Roble with postal code
-  06700 and the structure type private development.
+  06700, the structure type private development, and the first administrator María
+  Fernanda López with her email address and a password.
 - Expected: the private development appears in the list, and the first administrator
-  can sign in and see it.
+  can sign in with that password and see it.
 - Evidence: the end-to-end test create-private-development, and the audit trail row
   written by the database trigger.
+
+### Refusing a password that does not match
+
+- Register a private development and write a different password in the confirmation.
+- Expected: the system refuses to save, explains that the passwords do not match, and no
+  account and no private development are created.
+- Evidence: the unit test of the registration schema.
 
 ### Refusing a duplicate
 

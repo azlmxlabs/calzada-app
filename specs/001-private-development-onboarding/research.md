@@ -174,11 +174,30 @@ what was chosen, why, and what was evaluated and rejected, as required by princi
   grouping or release tracking); a paid observability platform (rejected: not needed
   at this scale).
 
+## Decision 13 - The first administrator account is created by the server
+
+- **Decision**: The route handler that registers a private development creates the
+  account of the first administrator through the administration interface of Supabase
+  Auth, using the service role key held only on the server, and then calls the
+  `create_private_development` database function with the identifier of that account.
+- **Rationale**: The password must reach the authentication service and only the
+  authentication service. Creating the account in the browser would require sending
+  the service role key to the client, which would break the isolation the constitution
+  requires. Creating the account inside a database function would require writing a
+  password hash by hand, which duplicates the logic of the authentication service and
+  would put a secret in the SQL contract.
+- **Alternatives considered**: Creating the account in the browser (rejected: it
+  exposes the service role key); inserting into `auth.users` from a database function
+  (rejected: it means hashing the password by hand and storing it in the contract);
+  a pending account plus an invitation email (rejected: it was the previous decision
+  for this feature and the specification now asks for the account to be ready as soon as
+  the registration is saved).
+
 ## Open questions carried forward
 
 - The monthly report generation will use Supabase cron and edge functions; it belongs
   to a later feature and is not decided here.
-- Transactional email delivery for invitations is not decided here; it belongs to the
-  invitation feature.
+- Transactional email delivery is not decided here. This feature sends no email; the
+  invitations to residents and to committee members belong to a later feature.
 - The surcharge calculation rules remain configurable per private development and are
   tracked as an open question in the constitution.

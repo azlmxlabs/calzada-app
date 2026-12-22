@@ -210,7 +210,7 @@ the cleanup that the feature leaves behind.
 - [X] T054 Update DESIGN.md in the same task if any token, component or rule was added while building the page, so that the source of truth and the code say the same thing — `DESIGN.md`
 - [X] T055 Record in the task record that the page has no loading state, no error state and no empty state, because it reads nothing and accepts nothing, so that the requirement about the states of FR-015 is covered by a decision and not by an omission — `docs/reviews/`
 - [ ] T056 Apply the protocol of the measurement of SC-001 and SC-002 with ten people each, and record the result, so that the outcomes of the specification are measured and not assumed — `docs/reviews/`
-- [ ] T057 Publish the page on the hosting of the project at the address the operating company decides, and record the address — `vercel.json`
+- [X] T057 Publish the page on the hosting of the project at the address the operating company decides, and record the address — `vercel.json`
 - [X] T058 Write the review record of the pull request against every quality gate, stating that the author performed the review, as the rule of the single contributor requires, and stating the categories of the OWASP Top 10 that apply to this change, the ones that do not, and the control that is in place for each one, as the list of research.md, decision 9 — `docs/reviews/`
 
 ---

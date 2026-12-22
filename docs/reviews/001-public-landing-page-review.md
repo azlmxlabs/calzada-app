@@ -133,18 +133,28 @@ category of software and data integrity failures. The current published revision
 category A11; that category is A08. The list of categories that applies is the one of
 this table, and `research.md` was corrected to match it.
 
+## The publication
+
+The page is published at **https://calzada-app.vercel.app**, the address of the
+project of Vercel. The deployment was made from a production build, and the site
+answers with a 200 and with the security headers of the constitution: the Content
+Security Policy that allows only the origin of the site, `X-Frame-Options: DENY`,
+`X-Content-Type-Options: nosniff`, and no `X-Powered-By`.
+
+The token of the account lives in the local file `.env`, which is not in the
+repository (`.gitignore`) and is not uploaded to the deployment (`.vercelignore`).
+The file `.env.example` documents the variable, and the command of the deployment
+reads the token from the file without ever printing it.
+
 ## What remains outside the reach of the author
 
-Three tasks of the feature need people, not code, and they are still open in
+Two tasks of the feature need people, not code, and they are still open in
 `tasks.md`:
 
 - **T051**: the pass with a screen reader. The keyboard walk is done and recorded; the
   screen reader pass needs a person.
 - **T056**: the measurement of SC-001 and SC-002 with ten people each. The protocol is
   written in `analysis.md`; the measurement needs the people.
-- **T057**: the publication of the page at the address the operating company decides.
-  The configuration of the deployment is in `vercel.json`; the address, and the access
-  to the account, are the company's.
 
 ## The convergence of the implementation
 

@@ -76,11 +76,14 @@ What it does, in this order:
 3. It refuses the attempt when the email belongs to a person that already exists, and
    it answers `email_in_use` without saying anything about that person (FR-007).
 4. It refuses the attempt when the privacy notice was not accepted (FR-014).
-5. It creates the pending attempt, with the code hashed and the expiry of 24 hours
-   (FR-026).
+5. It creates the pending attempt, with the code hashed, the password encrypted and
+   the expiry of 24 hours (FR-026).
 6. It sends the email with the code. When the provider fails, it deletes the attempt
    and answers `email_not_sent` (case of edge of the specification).
-7. It answers `{ ok: true }`.
+7. It sets a signed cookie with the normalized address of the attempt, so that the
+   confirmation screen can send the code again without asking for it and the address
+   does not travel in the address of the page (FR-025).
+8. It answers `{ ok: true }`.
 
 ### `confirmRegistration(input)`
 
@@ -97,10 +100,17 @@ What it does, in one transaction:
    locks it. When the attempt is not there, when it is older than 24 hours or when
    the code expired, it answers with the corresponding error and it writes nothing
    (FR-008, FR-009, FR-026).
-3. It creates the person, the private development, the role assignment and the
-   session, and it writes the entry of the audit (FR-004, FR-005, FR-011).
-4. It deletes the pending attempt, so the email is not reserved anymore (FR-007).
-5. It sets the cookie of the session and answers `{ ok: true }` (FR-013).
+3. It creates the account in the authentication service of the platform, from the
+   server, with the identity already confirmed, because the code proved that the
+   person controls the email.
+4. It creates the person, the private development, the role assignment and the row of
+   the session, and it writes the entry of the audit, in one transaction of the
+   database (FR-004, FR-005, FR-011).
+5. When the transaction fails, it deletes the account it created in the platform, so
+   that nothing is left behind and the email is not reserved, and it answers with the
+   error of the page.
+6. It deletes the pending attempt, so the email is not reserved anymore (FR-007).
+7. It sets the cookie of the session and answers `{ ok: true }` (FR-013).
 
 ### `resendCode(input)`
 
@@ -131,41 +141,50 @@ of rows it deleted.
 
 ## 4. The contract of the database
 
+### The project and the schema
+
+The database is one project of Supabase, and the tables of the product live in a
+schema of their own (`app`). The migrations are plain SQL files in
+`supabase/migrations/`, applied with the command line of the platform, and they create
+the schema, the role of the product, the tables, the policies and the function of the
+confirmation.
+
 ### The role of the application
 
-The application connects with a role that has no privilege to bypass the policies of
-the rows. The migrations are plain SQL files, applied with the command line of the
-platform, and they create that role.
+The role `calzada_app` is created by the migrations without the privilege `bypassrls`,
+without membership in any other role and with `noinherit`, and it is granted only what
+it needs. The credentials of `postgres` and the key of service never reach the
+browser.
 
 ### The context of the isolation
 
-Every request opens a transaction and sets, before its first statement:
-
-```sql
-select set_config('app.current_person_id', $1, true);
-select set_config('app.current_tenant_id', $2, true);
-```
-
-The first one is the person of the session, the second one is the home of the
-session. Both are empty for a request without a session.
+The client of a request that carries a session presents the token of that session, so
+that the policies see the person with `auth.uid()` —the `sub` of the token— and read
+the tenant from the row of the session of that person, through the function
+`app.current_tenant_id()`, which returns the tenant of the caller and nothing else. A
+request without a session presents the key of service, and the only tables it can
+reach are the two of the pending attempt.
 
 ### The policies
 
 | Table | The policy |
 | --- | --- |
 | `private_development` | A row is visible when its `id` is the tenant of the session |
-| `person` | A row is visible when it is the person of the session |
+| `person` | A row is visible when its `id` is `auth.uid()` |
 | `role_assignment` | A row is visible when its home is the tenant of the session |
-| `session` | A row is visible when its person is the person of the session |
-| `registration` | No row is visible to the application of the visitor; the policies are of the role that the actions use |
-| `rate_limit_counter` | No row is visible to the application of the visitor |
-| `audit_log_entry` | A row is visible when its `actor_person_id` is the person of the session, and never writable by the application of the visitor |
+| `session` | A row is visible when its person is `auth.uid()` |
+| `registration` | No row is visible to the client of the page; only the key of service reaches it |
+| `rate_limit_counter` | No row is visible to the client of the page |
+| `audit_log_entry` | A row is visible when its `actor_person_id` is `auth.uid()`, and it is written only by the function of the confirmation |
 
-The write of the registration and of the confirmation is done by functions of the
-database with their own privileges, so that the application cannot write a home or a
-role that does not belong to the session.
+The write of the confirmation is done by one function of the database with its own
+privileges, so that the application cannot write a home or a role that does not belong
+to the session.
 
 ### The transaction of the confirmation
+
+The client of the platform cannot open a transaction of several statements, so the write
+of the confirmation is made by one function of the database:
 
 ```sql
 begin;

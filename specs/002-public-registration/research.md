@@ -11,75 +11,101 @@ document says how the product carries it out.
 
 ---
 
-## Decision 1 — The accounts and the sessions of the product are ours, not the ones of the platform
+## Decision 1 — The identity lives in Supabase Auth, and the account is created when the code is confirmed
 
-**Decision**: The person, the session and the confirmation are modelled in the tables
-of the product, in the same schema and with the same isolation rules. The
-authentication service of the managed platform is not used.
+**Decision**: The person is created in the authentication service of Supabase at the
+moment the code is confirmed, from the server, with the administrative interface of
+the platform. The account is never created from the browser, so a registration that
+nobody confirms does not reserve the email. The pending attempt —the name of the home,
+the email, the hashed code and the counters of the limits— lives in the table of the
+product, and it is deleted when the code is confirmed or when the attempt expires.
 
-**Rationale**: Two decisions of the specification conflict with how a hosted
-authentication service behaves. The first is the one the author settled in the
-clarification: a registration that nobody confirms MUST NOT reserve the email, so
-that the person can register again. A hosted service creates the account at the moment
-of the signup and reserves the email from that moment, so the person who never
-confirms is locked out of their own email. The second is the flow itself: the
-confirmation is a code that the person types in a screen of ours, with our copy in
-Mexican Spanish, and the registration expires after 24 hours.
+**Rationale**: The specification demands two things that a signup from the browser does
+not give. The first is the clarification of the author: a registration that nobody
+confirms MUST NOT reserve the email, so that the person can register again. A signup
+creates the account and reserves the email from that moment, so the person who never
+confirms is locked out of their own email. Creating the account from the server, at
+the moment of the confirmation, removes the problem: until the code is confirmed there
+is no account in the platform. If the write of the confirmation fails after the
+account was created, the account is deleted, so that nothing is left behind and the
+email is not reserved (FR-010, FR-007). The second is the flow itself: the confirmation is a code
+that the person types in a screen of ours, with our copy in Mexican Spanish, and the
+registration expires after 24 hours; the rules of that flow live in the tables and in
+the code of the product, not in the service.
 
-Owning the accounts also means the session is one the constitution can ask for: a row
-that can be revoked, an expiry, and an audit trail of who did what.
+The identity in the platform also gives the product the two things it needs from here
+on: the identifier of the person is the one of the authentication service, so the
+policies of the isolation read it with `auth.uid()`, the same function the platform's
+own tables use; and the session is renewed, revoked and audited by the platform, which
+the constitution asks for.
 
-**Alternatives considered**: The hosted authentication service with a custom template
-and a custom SMTP (rejected: the email stays reserved while the confirmation is
-pending, which contradicts FR-007, and the flow of the code and of the expiry belongs
-to the service instead of to the product).
+**Alternatives considered**: The signup from the browser with the service (rejected:
+the email stays reserved while the confirmation is pending, which contradicts FR-007).
+Accounts and sessions modelled entirely by the product (rejected: it would duplicate
+what the platform already does well, and the constitution fixes the platform as the
+database and the authentication of the product). Our own cookie with our own sessions
+and the platform only as the database (rejected: it keeps two models of session alive,
+and the revocation of one of them would not reach the other).
 
-## Decision 2 — The password is hashed with scrypt, from the standard library of Node
+## Decision 2 — The rule of the password is ours, and the hash belongs to the platform
 
-**Decision**: The password is hashed with `scrypt` from `node:crypto`, with a random
-salt per person, a cost parameter and a constant-time comparison. The result is
-stored as one string that carries the algorithm, its parameters and the salt, so that
-the cost can be raised later without a migration that rewrites the hashes.
+**Decision**: The rule of the password —at least 8 characters, with at least one
+letter, one number and one symbol— is validated by the schema of the product, before
+anything is written, and the page says which rule a password does not meet. The
+account is created in the platform with that password, and the platform stores its
+hash. The product never sees the hash and never stores the password.
 
-**Rationale**: The constitution fixes the stack and asks for the fewest moving parts.
-`scrypt` is a memory-hard key derivation function, it is on the list of the accepted
-choices of OWASP, and it comes with Node, so the product adds no dependency for it.
-The salt per person and the constant-time comparison are what make the verification
-safe against a rainbow table and against a timing attack.
+**Rationale**: The constitution asks for the fewest moving parts and fixes the
+authentication in the platform. Hashing the password ourselves would mean keeping a
+secret that the platform does not know, and a sign-in that the platform cannot
+validate: our hash and the hash of the platform would be two different secrets for the
+same person. Validating the rule ourselves keeps the requirement of FR-006 verifiable
+— the page tells the person exactly which rule is missing — and the hash stays where
+the platform can renew and revoke with it. The password stated in the form is kept
+encrypted in the pending attempt, with a key of the environment, until the code is
+confirmed or the attempt expires, because the account is created at the confirmation
+and the platform needs the password in the clear at that moment.
 
-**Alternatives considered**: `bcrypt` through a native dependency (rejected: it adds
-a package and, in the case of the native one, a build step for something Node
-already does). `argon2id` (rejected: it needs a native module and it is a dependency
-that the constitution does not fix). Hashing without a salt (rejected: two people with
-the same password would have the same hash).
+**Alternatives considered**: Hashing the password with `scrypt` in the product and
+sending the hash to the platform (rejected: the platform expects a plain password, and
+the account would be created with a hash that the platform would hash again). Keeping
+our own table of credentials next to the account of the platform (rejected: two places
+that know a secret, and the recovery of the account would depend on ours).
 
-## Decision 3 — The session is a row, and the cookie carries an opaque token
+## Decision 3 — The session is the one of the platform, and the row of the product records the tenant
 
-**Decision**: A session is a row with the identifier of the person, the tenant, the
-moment it was created, the moment it expires and the moment it was revoked. The
-cookie carries a random token of 32 bytes; the database stores only its hash. The
-session lasts 30 days and renews itself while the person uses the product. Signing
-out deletes the row, and the cookie is expired in the browser.
+**Decision**: The session is the one of the authentication service of Supabase: a JSON
+Web Token in a cookie that only the server reads, renewed by the platform and revoked
+with it. The product keeps a row of its own —the person, the tenant, the identifier of
+the session of the platform, the moments of the creation, of the last use and of the
+expiry, and the moment of the revocation— because the tenant of the session is a
+property of the product and not of the platform, and because the constitution asks for a
+session that can be revoked and audited.
 
 **Rationale**: The control of the constitution for the category of identification and
-authentication failures asks for a session that the server validates, with an expiry
-and a revocation. A row gives all three. The cookie carries nothing that identifies
-the person, so that a stolen cookie can be traced to one session and revoked without
-touching the other sessions of the same person. The hash in the database means that
-a read of the table does not hand over the sessions.
+authentication failures asks for a session that the server validates, with an expiry and
+a revocation. The session of the platform answers the first two. The row of the product
+answers the third with the audit trail of who did what, and it holds the tenant —the
+home the session is scoped to—, which the constitution asks for and which the platform
+knows nothing about. The cookie carries nothing that the product can read: it is an
+opaque token to us, and the claims of the platform are the only place where the identity
+lives.
 
-**Alternatives considered**: A token that carries the identity signed by the platform
-(rejected: it cannot be revoked one by one without a denylist, which is the list the
-session table was meant to avoid). A session that never expires (rejected: it is not
-a session the platform can revoke).
+**Alternatives considered**: A token of our own with our own sessions (rejected: it
+would keep two models of session alive, and the revocation of one of them would not
+reach the other). The row of the product alone, with the cookie carrying our token
+(rejected: it duplicates the authentication service, which the constitution already
+fixes, and it puts the renewal and the revocation of the session in code that already
+exists in the platform). A session that never expires (rejected: it is not a session the
+platform can revoke).
 
-## Decision 4 — The email is sent from the server, through the REST interface of a transactional provider
+## Decision 4 — The email is sent from the server, through the REST interface of Resend
 
 **Decision**: The product sends the transactional email with a plain request to the
-REST interface of the provider, with no library of the provider, and the call lives
-behind an interface of the product (`lib/email/`) so that the provider can be changed
-without touching the feature. The provider is configured by environment variables, and
-the sender address is a domain of the company.
+REST interface of Resend, with no library of the provider, and the call lives behind an
+interface of the product (`lib/email/`) so that the provider can be changed without
+touching the feature. The provider is configured by environment variables, and the
+sender address is a domain of the company.
 
 **Rationale**: The specification needs one email: the code of the confirmation, in
 Mexican Spanish, with the name of the private development. That is a single request
@@ -112,60 +138,77 @@ the flow of the specification is a code that the person types). A longer code
 (rejected: it is more secure but it is worse to type from a phone, and the code is
 already protected by the rate limit and by the expiry).
 
-## Decision 6 — The registration and the creation of the private development happen in one transaction
+## Decision 6 — The confirmation is one database function, and the rules stay in the server
 
-**Decision**: The confirmation runs in a single database transaction that locks the
-pending registration, creates the person, creates the private development, creates
-the role assignment, creates the session, deletes the pending registration and writes
-the audit entry. If any step fails, nothing is written.
+**Decision**: The rules of the flow —the shape of the code, its expiry, the limits and
+the acceptance of the notice— are evaluated by the server, and the write is made by one
+function of the database that the server calls: it locks the pending attempt, creates
+the private development, creates the role assignment, creates the row of the session and
+writes the entry of the audit, in one transaction. If any step fails, nothing is
+written.
 
 **Rationale**: FR-004 and FR-010 require that the private development and its first
 administrator exist together, and that a refused or interrupted attempt leaves no
-half-created record. The only way to guarantee it is one transaction. The lock on the
-pending registration is what makes two confirmations of the same code impossible.
+half-created record. The data access of the product is the Supabase client, and that
+client cannot open a transaction of several statements: every call is its own request.
+The function is the only way to keep the lock and the writes in one transaction, and the
+lock on the pending attempt is what makes two confirmations of the same code impossible.
+The rules of the business do not live in the function: the function receives the values
+that the server has already validated.
 
 **Alternatives considered**: Separate writes with a cleanup afterwards (rejected: it
 leaves a window in which a private development exists without its administrator, and
-FR-004 forbids it). A stored procedure that does everything (rejected: it would put
+FR-004 forbids it). A stored procedure that decides everything (rejected: it would put
 the rules of the business inside the database, where they cannot be read with the
 rest of the code).
 
 ## Decision 7 — The private development is the tenant, and the isolation is in the database
 
 **Decision**: Every row that belongs to a home carries the identifier of its private
-development. The policies of Row Level Security read the identifier of the person and
-of the tenant from the connection itself, so that a query that forgets the filter
-returns nothing instead of returning another home.
+development. The policies of Row Level Security read the identifier of the person from
+the token of the session, with `auth.uid()`, and the identifier of the tenant from the
+row of the session of that person, so that a query that forgets the filter returns
+nothing instead of returning another home.
 
-**Rationale**: The constitution requires the isolation by construction, and this is
-the only way to have it: the rule lives in the database, and the code of the feature
-cannot forget it. The tenant of a session is set once, when the connection opens the
-transaction, and every statement of that transaction sees it.
+**Rationale**: The constitution requires the isolation by construction, and this is the
+only way to have it: the rule lives in the database, and the code of the feature cannot
+forget it. The identifier of the person is the `sub` of the token of the platform, and
+`auth.uid()` is the function that reads it —the same one that the platform's own tables
+use—, so the rules of the platform and the rules of the product speak the same language
+and the client of the product gets the isolation without writing a filter. The tenant is
+not part of the token, because the person can belong to more than one home; it lives in
+the row of the session, and the policies read it through a function of the database that
+returns the tenant of the caller and nothing else.
 
 **Alternatives considered**: Filtering in the queries of the application (rejected: it
 is a rule that every query has to remember, and one forgotten filter leaks another
 home). A separate database per home (rejected: it does not scale with the number of
-homes and it makes the reporting of the product impossible).
+homes and it makes the reporting of the product impossible). The tenant inside the token
+(rejected: the token is issued by the platform, and the product does not control its
+claims).
 
-## Decision 8 — The queries are raw SQL over a pooled connection, with a role that cannot bypass the policies
+## Decision 8 — The data is reached with the Supabase client, and the writes of the pending attempt use the service role
 
-**Decision**: The server talks to PostgreSQL with the plain driver, over the pooled
-connection of the platform. The application connects with a role that has no privilege
-to bypass the policies of the rows, and the migrations are plain SQL files applied
-with the command line of the platform.
+**Decision**: The product reads and writes with the Supabase client that the
+constitution fixes: with the types generated from the schema and with SQL migrations,
+without an object-relational mapper. The client of a request that carries a session
+presents the token of that session, so that the policies of the isolation apply to it
+as they apply to any client. The writes of the pending attempt —the registration and
+the counters of the limits— are made with the key of servicio of the platform, from the
+server only, because those two tables have no policy for a visitor and because the
+person does not have a session yet.
 
-**Rationale**: The constitution asks for raw SQL and for no object-relational mapper,
-and the client library of the platform is built around the authentication of the
-platform, which this feature does not use. Raw SQL makes the policies of the
-isolation visible in the code and in the migrations, which is where a reviewer can
-read them. The role without the privilege to bypass the policies is what makes the
-isolation a property of the database and not a promise.
+**Rationale**: The constitution fixes the Supabase client as the way of reaching the
+data, and the isolation works because the client presents the token: the policies see
+`auth.uid()` and decide, and the code of the feature does not write a filter that it
+could forget. The key of service never reaches the browser and never appears in a
+client of the page; it exists only in the server, and the two tables it touches have no
+row that belongs to a person.
 
-**Alternatives considered**: The client library of the platform (rejected: it is built
-for the authentication of the platform and for a stateless token, and this feature
-owns the session). An object-relational mapper (rejected: the constitution forbids
-it). A driver that connects as the owner of the database (rejected: that role can
-bypass the policies and would make them decorative).
+**Alternatives considered**: A driver of PostgreSQL with plain SQL (rejected: the
+constitution fixes the Supabase client, and the client is what makes the policies of the
+isolation apply without filters in the code). The client of the browser (rejected: it
+would need the key of service in the browser, which is the same as publishing it).
 
 ## Decision 9 — The limit of attempts is counted in the database
 
@@ -226,7 +269,9 @@ a connection outside the application, and the platform already offers the schedu
 `features/registration/content.ts`, in Mexican Spanish, as the landing page does. The
 brief notice and the complete notice of privacy are part of that module. The complete
 notice is a legal text, and the company writes it; the product ships the place where
-it lives and the mechanism that shows it in the dialog.
+it lives and the mechanism that shows it in the dialog. Until the company delivers
+that text, the module carries a provisional notice, marked as provisional in the code,
+in the one place where the words of the page live.
 
 **Rationale**: The constitution asks for the interface in Mexican Spanish and the code
 in English, and the landing page already established the pattern of one typed module
@@ -239,3 +284,35 @@ words of the page and makes the review of the copy harder). A file of content lo
 at run time (rejected: it adds a request and it loses the type checking). The notice
 written by the product alone (rejected: a notice of privacy is a legal text and it
 must be reviewed by the company before it is published).
+
+## Decision 13 — The database is one project of Supabase, with a schema of its own and a role of its own
+
+**Decision**: The database of the product is one project of Supabase, in the region
+`us-east-2` (Ohio), because Supabase has no region in Mexico and that is the closest
+of the regions of the Americas (`us-east-2`, `us-east-1`, `ca-central-1` and
+`sa-east-1` are the ones available). The tables of the product live in a schema of
+their own (`app`), and the application connects with a role of its own
+(`calzada_app`), created without the privilege `bypassrls` and granted only what it
+needs. The migrations are plain SQL files applied over the direct connection of the
+project, and the run of the application reaches the database through the shared pooler
+in transaction mode, because the application runs on Vercel and opens many
+short-lived connections.
+
+**Rationale**: The constitution fixes Supabase as the database and the authentication
+of the product, so naming the platform in the plan removes a guesswork that every task
+of the implementation would otherwise repeat. The schema of its own keeps the grants of
+the application away from `public`, the default of PostgreSQL, where every role can
+create objects. The role without `bypassrls` is what makes the isolation a property of
+the database and not a promise: the role `postgres` of the platform owns the objects
+and can bypass the policies, so the application must not be it. The pooler in
+transaction mode is the one the platform recommends for the serverless, and its
+limitation —that it does not support prepared statements— does not touch the client of
+the product, because the client sends each call on its own.
+
+**Alternatives considered**: A driver of PostgreSQL over the direct connection
+(rejected: the constitution fixes the Supabase client, and the pooler is what makes the
+connection of Vercel viable). The role `postgres` for the application (rejected: it can
+bypass the policies and would make them decorative). The signup from the browser
+(rejected: it reserves the email while the confirmation is pending, which contradicts
+FR-007). The schema `public` (rejected: every role of the platform can use it, and the
+grants of the application would be mixed with the objects of the platform).

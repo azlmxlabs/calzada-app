@@ -18,13 +18,13 @@ enforced by the policies of Row Level Security of the database, not by the filte
 the queries.
 
 The technical approach is the one the constitution fixes —TypeScript, Next.js on
-Vercel, PostgreSQL on the managed platform with Row Level Security, Tailwind and
+Vercel, Supabase (PostgreSQL 16) with Row Level Security, Tailwind and
 shadcn for the interface, Zod for the validation, Vitest and Playwright for the
 checks— with three decisions that the specification forced and that are written down
 in [research.md](./research.md): the accounts and the sessions are ours and not the
 ones of the platform, the password is hashed with `scrypt` from the standard library
 of Node, and the transactional email is sent from the server through the REST
-interface of a provider.
+interface of Resend.
 
 ## Technical Context
 
@@ -32,16 +32,20 @@ interface of a provider.
 
 **Primary Dependencies**: Next.js 16.5.3 (App Router, React 19.3.1), Tailwind CSS
 4.3.5 with shadcn/ui, react-hook-form 7.94.0 with Zod 4.6.7, TanStack Query 5.108.9,
-`pg` (the driver of PostgreSQL), the PostgreSQL of the managed platform with Row
-Level Security, Vercel for the hosting and the scheduled jobs
+the Supabase client with the types generated from the schema (`@supabase/supabase-js`
+and `@supabase/ssr`), Supabase for the PostgreSQL 16 database, the authentication and the
+Row Level Security, Resend for the transactional email, Vercel for the hosting and the
+scheduled jobs
 
-**Storage**: PostgreSQL 16 on the managed platform, with Row Level Security. Seven
-tables are created by the migrations of this feature, described in
-[data-model.md](./data-model.md)
+**Storage**: PostgreSQL 16 on Supabase, with Row Level Security. One Supabase
+project, one schema of the application (`app`) and seven tables created by the
+migrations of this feature, described in [data-model.md](./data-model.md). The
+application reads and writes with the Supabase client, and the policies of the rows
+are the ones that decide what it can see
 
 **Testing**: Vitest 4 with Testing Library for the units, Playwright for the
-end-to-end journey of the registration against a real PostgreSQL and a fake provider
-of the email, axe for the accessibility scan, Lighthouse for the performance budget
+end-to-end journey of the registration against a real Supabase project and a fake
+provider of the email, axe for the accessibility scan, Lighthouse for the performance budget
 
 **Target Platform**: A web application in the browser, on a phone and on a computer,
 served by Vercel
@@ -69,19 +73,105 @@ creates one row of each kind per registration. The product begins with a handful
 homes and grows by the hundreds, so the design does not assume a volume that does not
 exist yet
 
+### The platform of the data: Supabase
+
+The database of the product is one project of Supabase —PostgreSQL 16 with Row Level
+Security— and this plan names the provider instead of saying "the managed platform",
+because the constitution already fixes Supabase as the platform of the database. This
+section states how the feature uses it, so that the tasks of the implementation do
+not have to decide it.
+
+**The project**: one project, one region. Supabase has no region in Mexico, so the
+project goes in `us-east-2` (Ohio), the closest of the regions of the Americas
+(`us-east-2`, `us-east-1`, `ca-central-1` and `sa-east-1` are the ones available).
+The region is the only thing of the platform that the company chooses before the
+project is created.
+
+**The identity**: the authentication service of the platform holds the identity of the
+person. The account is created from the server, at the moment the code is confirmed,
+with the administrative interface of the platform and with the identity already
+confirmed, because the code proved that the person controls the email. It is never
+created from the browser, so a registration that nobody confirms does not reserve the
+email. The pending attempt lives in a table of the product, and it is deleted when
+the code is confirmed or when the attempt expires.
+
+**The session**: the session is the one of the platform, a JSON Web Token in a cookie
+that only the server reads, renewed and revoked with it. The product keeps a row of
+its own with the person, the tenant, the identifier of the session of the platform and
+the moments of the creation, of the last use, of the expiry and of the revocation,
+because the tenant of the session is a property of the product and because the
+constitution asks for a session that can be revoked and audited.
+
+**The schema**: the tables of the product live in a schema of their own (`app`), not
+in `public`, so that the grants of the application are scoped and the default of
+PostgreSQL —where every role can use `public`— does not apply to them. Every table
+turns on the isolation and forces it (`enable row level security` and
+`force row level security`), so that the owner of the table cannot read it either.
+
+**The roles**: Supabase creates the roles `anon`, `authenticated` and
+`service_role`, and the role `postgres`, which owns the objects and can bypass the
+policies. The application reaches the data with the client of the platform, which
+presents the token of the session, so that the policies see `auth.uid()` and decide.
+The migrations create the role of the product (`calzada_app`), without the privilege
+`bypassrls`, without membership in any other role and with `noinherit`, and they grant
+it only what it needs. The credentials of `postgres` never reach the application and
+never reach the browser.
+
+**The key of service**: the two tables of the pending attempt —the registration and
+the counters of the limits— have no policy for a visitor, because a visitor has no
+person and no tenant. Their writes are made with the key of service of the platform,
+from the server only. That key never reaches the browser and never appears in a client
+of the page.
+
+**The isolation**: the policies read the identifier of the person with `auth.uid()`,
+which is the `sub` of the token, and the identifier of the tenant from the row of the
+session of that person, through a function of the database that returns the tenant of
+the caller and nothing else. The tenant is not part of the token, because a person can
+administer more than one home.
+
+**The functions that write**: the contract of the database says that the writes of the
+registration and of the confirmation happen in one transaction, and the Supabase
+client cannot open a transaction of several statements. The write of the confirmation
+is therefore made by one function of the database that the server calls: it locks the
+pending attempt, creates the private development, creates the role assignment, creates
+the row of the session and writes the entry of the audit. The rules of the flow are
+evaluated by the server, and the function receives the values that the server has
+already validated. The function is `security definer`, and on Supabase a function
+owned by `postgres` runs with the privilege of bypassing the policies; it is therefore
+owned by the role of the product, so that the isolation of the tenant cannot be turned
+off by a function.
+
+**The migrations**: the migrations are plain SQL files in `supabase/migrations/`,
+applied in order with the command line of the platform (`supabase link` and
+`supabase db push`), with the credentials of the owner of the objects. The types of
+the schema are generated with `supabase gen types typescript` and live in
+`lib/db/database.types.ts`. Each migration has its inverse file, because the backup
+of the platform is not a rollback.
+
+**The variables of the environment**: `NEXT_PUBLIC_SUPABASE_URL` and
+`NEXT_PUBLIC_SUPABASE_ANON_KEY` (the client of the page and of the server, with the
+token of the session), `SUPABASE_SERVICE_ROLE_KEY` (only in the server), `RESEND_API_KEY`
+and `EMAIL_FROM` (the address that sends the code). None of the secrets is exposed to
+the browser.
+
+**The daily job**: the purge of the expired registrations runs in the schedule of
+Vercel (`vercel.json`), which calls the route of the application. The cron of the
+database was rejected: it would need a connection outside the application, and the
+platform already offers the schedule.
+
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
 | Principle and gate | How the feature meets it | Result |
 | --- | --- | --- |
-| I — Simplicity First | One backend, one database, no object-relational mapper, no service of sessions of its own, one external service and only to send one email | Pass, with the deviation of the Complexity Tracking |
+| I — Simplicity First | One backend, one database, the authentication of the platform, no object-relational mapper, one external service and only to send one email | Pass, with the deviation of the Complexity Tracking |
 | II — No Ghost Tasks | Every task of this feature comes from a requirement of the specification or from a decision of this plan | Pass |
-| III — Security First | The review against the OWASP Top 10 is written in the record of the review; the controls are in the isolation of the database, in the hash of the password, in the session of the server, in the limit of the attempts and in the headers of the platform | Pass |
+| III — Security First | The review against the OWASP Top 10 is written in the record of the review; the controls are in the isolation of the database, in the password of the platform, in the session that can be revoked, in the limit of the attempts and in the headers of the platform | Pass |
 | IV — Code Quality Rules | TypeScript in strict mode, the linter and the formatter in the pipeline, the shared schema of the validation so that the form and the server cannot drift apart | Pass |
 | V — Tests Before Code | The unit scenarios of the validation, of the hash, of the code and of the limits, and the end-to-end scenario of the whole journey, are written before the code and fail before it | Pass |
 | VI — Accessibility for Everyone | The page meets WCAG 2.1 AA: the keyboard alone, the visible focus, the dialog with its trap of the focus, the zoom of 200 percent and the width of 320 pixels, and the scan with axe with no serious and no critical violation | Pass |
-| Architecture and code standards | The stack is the one the constitution fixes: TypeScript, Next.js App Router, React 19, Turbopack, Vercel, the managed PostgreSQL with Row Level Security, Tailwind v4 with shadcn/ui, TanStack Query, react-hook-form with Zod, date-fns with the Mexican locale, Vitest 4, Playwright, ESLint 9, Prettier 3, GitHub Actions and Sentry | Pass, with the driver `pg` of the Complexity Tracking |
+| Architecture and code standards | The stack is the one the constitution fixes: TypeScript, Next.js App Router, React 19, Turbopack, Vercel, Supabase (PostgreSQL 16, authentication and Row Level Security) with the Supabase client, Tailwind v4 with shadcn/ui, TanStack Query, react-hook-form with Zod, date-fns with the Mexican locale, Vitest 4, Playwright, ESLint 9, Prettier 3, GitHub Actions and Sentry | Pass | |
 | API and data contracts | The interfaces are written in `contracts/interface-contract.md` before the code, and the schema of the validation is the same one for the form and for the server | Pass |
 | OWASP control mapping | The categories of the Top 10 that apply are identified in the record of the review, with the control of each one | Pass |
 | Accessibility standard | The design system of DESIGN.md is the only source of the style, and the new components that the feature needs are added to it in the same task that introduces them | Pass |
@@ -156,12 +246,14 @@ specs/002-public-registration/
 │   ├── config.ts                   # The configuration of the application, validated at startup
 │   ├── utils.ts                    # The helpers of the classes
 │   ├── db/
-│   │   ├── pool.ts                 # The pooled connection, with the role of the application
-│   │   ├── query.ts                # The helpers of the transaction and of the context of isolation
+│   │   ├── client.ts               # The Supabase client of the request, with the token of the session
+│   │   ├── service.ts              # The client with the key of service, only in the server
+│   │   ├── database.types.ts       # The types generated from the schema
+│   │   ├── tenant.ts               # The tenant of the session and the context of the isolation
 │   │   └── audit.ts                # The writing of the audit log
 │   ├── auth/
-│   │   ├── password.ts             # The hash and the verification of the password, with scrypt
 │   │   ├── code.ts                 # The generation and the verification of the code
+│   │   ├── account.ts              # The creation of the account in Supabase Auth, at the confirmation
 │   │   ├── session.ts              # The creation, the renewal and the revocation of the session
 │   │   └── rate-limit.ts           # The counting of the attempts
 │   ├── email/
@@ -174,7 +266,10 @@ specs/002-public-registration/
 │   ├── globals.css                 # Tailwind v4 theme with the tokens of DESIGN.md
 │   └── print.css                   # The printed version of the page
 ├── supabase/
-│   └── migrations/                 # The SQL files: the tables, the policies and the role
+│   ├── config.toml                 # The link to the Supabase project and the local configuration
+│   └── migrations/                 # The SQL files: the schema, the role, the tables, the policies and the functions
+├── scripts/
+│   └── lighthouse.mjs              # already built
 ├── tests/
 │   ├── unit/
 │   │   ├── landing/                # already built
@@ -197,7 +292,7 @@ pieces of the page live in `sections/` and `form/`, and the writes live in `acti
 The code that belongs to the platform and not to the feature —the hash, the session,
 the code, the limits, the connection and the email— lives in `lib/`, because the next
 features of the product will use all of it. The migrations live in `supabase/`, with
-the plain SQL files that the platform applies.
+the plain SQL files that the Supabase project receives.
 
 ## Complexity Tracking
 
@@ -205,5 +300,4 @@ the plain SQL files that the platform applies.
 
 | Violation | Why Needed | Simpler Alternative Rejected Because |
 |-----------|------------|-------------------------------------|
-| One external service that the constitution does not fix: the transactional email provider | The specification requires a code that arrives at the email of the person, and the stack of the constitution has no way to send one. The call is a single request to a REST interface, made from the server, behind an interface of the product, so that the provider can be changed without touching the feature | Sending the email from the browser was rejected: it would expose the credential of the provider to the visitor and it would break FR-020. A library of the provider was rejected: it is a dependency for one request. A service of messages of the platform was rejected: it would add a second backend for one message |
-| One dependency that the constitution does not name: the driver `pg` of PostgreSQL | The accounts and the sessions belong to the product, and the client library of the platform is built around the authentication of the platform and around a stateless token. The feature talks to the database with plain SQL, over the pooled connection of the platform, with a role that cannot bypass the policies of the isolation | The client library of the platform was rejected: it does not fit the session that this feature owns. An object-relational mapper was rejected: the constitution forbids it, and the queries of this feature are few and visible in the clear |
+| One external service that the constitution does not fix: the transactional email provider, Resend | The specification requires a code that arrives at the email of the person, and the stack of the constitution has no way to send one. The call is a single request to a REST interface, made from the server, behind an interface of the product, so that the provider can be changed without touching the feature | Sending the email from the browser was rejected: it would expose the credential of the provider to the visitor and it would break FR-020. A library of the provider was rejected: it is a dependency for one request. A service of messages of the platform was rejected: it would add a second backend for one message |

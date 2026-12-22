@@ -29,6 +29,42 @@
 - [x] Feature meets measurable outcomes defined in Success Criteria
 - [x] No implementation details leak into specification
 
+## Clarification Runs
+
+The specification is written once with `/speckit-specify`. From that moment on, the
+run of `/speckit-clarify` is what settles the open decisions and confirms that the
+specification is closed. Every run is recorded here, with the date and the result.
+
+| Date | Command | Trigger | Result |
+|---|---|---|---|
+| 2026-12-22 | `/speckit-specify` | Specification written | 16 of 16 items pass |
+| 2026-12-22 | `/speckit-clarify` | Five open decisions settled | Five decisions written into the specification; 16 of 16 items pass |
+
+### Clarification run of 2026-12-22
+
+Five decisions were open and all five were settled:
+
+1. The visitor registers the private development by themselves and becomes its first
+   administrator. The page is published together with the screen of the public
+   registration, so that its only action always leads somewhere.
+2. The clip of the header is an abstract animation that evokes the operation of a
+   private development, without showing any screen of the product, any name or any
+   amount of money of a person.
+3. The features are curated and grouped by the three groups the product serves.
+4. The page is published in the light theme and in the dark theme, it follows the
+   preference of the operating system, and it offers a switch between the two.
+5. There is no way to contact the company from the page, and the page never asks for
+   personal data before the visitor decides to register.
+
+A sixth question was raised and answered by the person: the registration of private
+developments and apartment buildings is a separate specification that is still to be
+written, and the landing page depends on it.
+
+After the integration, the specification was validated again: 22 functional
+requirements numbered in a single sequence, 9 measurable outcomes numbered in a single
+sequence, 14 acceptance scenarios, no placeholder left from the template, and no
+requirement that contradicts another.
+
 ## Validation Notes
 
 Validation run on 2026-12-22 against the specification in this directory. The

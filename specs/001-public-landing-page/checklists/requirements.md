@@ -40,6 +40,7 @@ specification is closed. Every run is recorded here, with the date and the resul
 | 2026-12-22 | `/speckit-specify` | Specification written | 16 of 16 items pass |
 | 2026-12-22 | `/speckit-clarify` | Five open decisions settled | Five decisions written into the specification; 16 of 16 items pass |
 | 2026-12-22 | `/speckit-clarify` | Behavior of the two actions of the page settled | Decision written into the specification; 16 of 16 items pass |
+| 2026-12-22 | `/speckit-clarify` | Plan and derived artifacts written, checked against the specification | No decision open; two corrections made in the derived artifacts; 16 of 16 items pass |
 
 ### Clarification run of 2026-12-22
 
@@ -89,6 +90,33 @@ no requirement that contradicts another.
 
 The known risk of this decision is that a visitor may read the page as broken. It
 is accepted knowingly and it is reviewed in the design screens of the feature.
+
+### Clarification run of 2026-12-22 (third)
+
+The run was made after the plan and the derived artifacts were written, to confirm
+that the artifacts say the same thing as the specification.
+
+No question was asked and no decision was open: the specification had been settled in
+the two previous runs, and the scan found no placeholder, no vague requirement and no
+contradiction between the specification and the artifacts.
+
+Two corrections were made in the derived artifacts, in the plan and not in the
+specification:
+
+1. The content model did not carry the promise of the page: the statement that every
+   person sees only what belongs to their private development (FR-005) and the
+   statement that the product offers more than what the page shows (FR-020). The
+   content model now carries both, in a block of its own.
+2. The artifacts did not show where each requirement is carried. The interface
+   contract now carries a traceability table of the twenty-three functional
+   requirements and of the nine measurable outcomes, each one pointing at the section
+   or at the journey that verifies it.
+
+After the corrections, the validation confirmed: twenty-three functional requirements
+numbered in a single sequence, nine measurable outcomes numbered in a single sequence,
+fourteen acceptance scenarios, every requirement traceable to an artifact and every
+measurable outcome traceable to a journey, no placeholder left from the template, and
+no requirement that contradicts another.
 
 ## Validation Notes
 

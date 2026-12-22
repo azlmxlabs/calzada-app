@@ -45,6 +45,24 @@ specification, the code and the identifiers are in English.
   registration carries a brief privacy notice that states what is collected, why it
   is needed and that it is only seen by the people of their own private development,
   and the person must accept it before the registration can continue.
+- Q: What does the person see right after they finish the registration? → A: A
+  confirmation screen that tells them they must confirm their email before they sign
+  in, with a button that returns them to the home. The sign-in happens only after the
+  confirmation.
+- Q: What happens with a registration that the person never confirms? → A: It expires
+  after 24 hours and it is deleted. While it exists, the email it stated is not
+  reserved, so that the person can register again without being blocked by an attempt
+  they never finished.
+- Q: How strong must the password of the first account be? → A: It has at least 8
+  characters, with at least one letter, one number and one symbol. The rule is stated
+  in the page, and the page says which of the rules a password does not meet.
+- Q: Does the registration form carry a challenge that proves a person is behind it? →
+  A: No. The protection against abuse is the limit of attempts, by origin and by email,
+  and the form has no challenge of a third party, so that the page keeps loading no
+  third-party script.
+- Q: Where does the complete privacy notice live? → A: In a dialog that opens from the
+  registration page, with the brief notice and the acceptance checkbox next to the
+  form.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -56,7 +74,9 @@ says, before they type anything, what they are about to do: they will register t
 private development and they will be its first administrator. The person states the
 name of the private development, whether it is a private development or an apartment
 building, its postal code, their name, their email and a password. The product sends
-them a one-time code at that email, they confirm it, and the product tells them that
+them a one-time code at that email and shows a confirmation screen that tells them
+they must confirm their email before they sign in, with a button that returns them to
+the home. They confirm the code, the sign-in happens, and the product tells them that
 the private development was created and that they are its first administrator.
 
 **Why this priority**: This is the whole point of the feature. Without it, the two
@@ -76,14 +96,16 @@ role on it.
    they will be asked to fill in.
 2. **Given** a person who fills in the form with a name of a private development, a
    kind, a postal code, a name, an email and a password, **When** they submit it,
-   **Then** the product sends a one-time code to the email they stated, and it does
-   not create the private development yet.
+   **Then** the product sends a one-time code to the email they stated, it does not
+   create the private development yet, and it shows a confirmation screen that says
+   the email must be confirmed before signing in, with a button that returns to the
+   home.
 3. **Given** a person who received the code and confirms it, **When** the page
    answers, **Then** the private development is created with them as its first
-   administrator, and the product says so plainly.
-4. **Given** a person who has just registered, **When** they arrive at the product,
-   **Then** they are signed in and they see only their private development, and the
-   next step of the configuration is offered to them.
+   administrator, the product says so plainly, and the person is signed in.
+4. **Given** a person who is on the confirmation screen, **When** they press the
+   button to return to the home, **Then** they arrive at the landing page, and the
+   registration they started is still waiting for the confirmation.
 5. **Given** a person who submits the form with a field that is not valid, **When**
    the page answers, **Then** it says which field is wrong and what it expects, in
    Mexican Spanish, without losing what the person already typed.
@@ -113,6 +135,9 @@ information they are about to give.
 2. **Given** a person who has not accepted the notice, **When** they try to submit
    the form, **Then** the registration does not continue, and the page says what they
    have to do.
+3. **Given** a person who opens the complete notice in the dialog, **When** they close
+   it, **Then** they return to the form with everything they had typed, and the focus
+   is back where it was.
 
 ---
 
@@ -185,8 +210,19 @@ themes.
   length and the characters are shown to the person before they submit.
 - What happens when the postal code does not look like a Mexican postal code? It is
   refused with the expected format, in Mexican Spanish.
+- What happens when the password does not meet the rule? The page says which of the
+  rules it does not meet, in Mexican Spanish, and it does not accept the form.
+- What happens when an origin or an email exceeds the limit of attempts? The page says
+  that there were too many attempts and creates nothing, and the message does not say
+  whether the email exists.
+- What happens when the person closes the dialog of the complete notice? They return to
+  the form with what they had typed, and the registration has not started.
 - What happens when the person does not accept the privacy notice? The registration
   does not continue, and nothing is created.
+- What happens when the person closes the confirmation screen and comes back later? The
+  registration waits for the confirmation for 24 hours, and they can either enter the
+  code they received or register again, because a registration that is waiting does not
+  reserve the email. After the 24 hours the registration is deleted.
 - What happens when the code arrives but it has expired? The page says that the code
   is no longer valid and offers to send a new one, and the private development is
   still not created.
@@ -218,10 +254,12 @@ themes.
 - **FR-006**: The platform MUST validate every field before it creates anything: the
   name of the private development is not empty and is not longer than the platform
   accepts, the postal code has the expected format, the email has the shape of an
-  email, and the password meets the minimum the constitution requires.
-- **FR-007**: The platform MUST refuse a registration whose email is already in use,
-  and the message MUST NOT reveal anything about the account, the person or the
-  private development behind it.
+  email, and the password has at least 8 characters, with at least one letter, one
+  number and one symbol.
+- **FR-007**: The platform MUST refuse a registration whose email belongs to an account
+  that already exists, and the message MUST NOT reveal anything about the account, the
+  person or the private development behind it. A registration that is still waiting for
+  its confirmation MUST NOT reserve the email, so that the person can register again.
 - **FR-008**: The platform MUST confirm the identity of the person with a one-time
   code sent to the email they stated, and the code MUST expire and MUST be invalidated
   when a new one is requested.
@@ -235,12 +273,13 @@ themes.
 - **FR-012**: The private development and the person who registered MUST be isolated:
   the new administrator sees only their own private development, and no query of the
   registration can return data of another private development.
-- **FR-013**: The person MUST be signed in when the registration ends, and the
-  session MUST be one the platform can revoke.
+- **FR-013**: The sign-in of the person MUST happen only after the confirmation of
+  their email, and the session the platform gives them MUST be one it can revoke.
 - **FR-014**: The page MUST carry a brief privacy notice that states what is
   collected, why it is needed and that it is only seen by the people of the person's
   own private development, and the person MUST accept it before the registration can
-  continue.
+  continue. The complete notice MUST be reachable from the brief one, in a dialog the
+  person can close and return from without losing what they had typed.
 - **FR-015**: The page MUST be written in Mexican Spanish, and every message of
   error MUST state what happened and what the person can do about it.
 - **FR-016**: The page MUST be fully operable with the keyboard alone, MUST show a
@@ -256,7 +295,9 @@ themes.
 - **FR-020**: The page MUST load no third-party script, no tracker and no pixel, and
   MUST set no cookie before the person is signed in.
 - **FR-021**: The platform MUST limit how many registration attempts a single origin
-  can make in a period, and MUST NOT disclose in its answers whether an email exists.
+  and a single email can make in a period, and MUST NOT disclose in its answers whether
+  an email exists. The protection against abuse MUST NOT rely on a challenge of a third
+  party in the form, so that the page keeps loading no third-party script.
 - **FR-022**: The registration MUST NOT ask for any payment data, MUST NOT create a
   charge, and MUST NOT offer any plan, price or payment.
 - **FR-023**: The action of the landing page that registers a private development
@@ -264,6 +305,11 @@ themes.
   until the sign-in screen is built in its own specification.
 - **FR-024**: The registration MUST NOT create residents, committee members, quotas,
   payments, projects or any other record of the cores of the product.
+- **FR-025**: The platform MUST show a confirmation screen after the form is sent,
+  which states that the email must be confirmed before signing in and which offers a
+  way to return to the home.
+- **FR-026**: A registration that is not confirmed within 24 hours MUST expire and MUST
+  be deleted, and the email it stated MUST NOT stay reserved.
 
 ### Key Entities
 
@@ -296,8 +342,9 @@ themes.
 - **SC-004**: 100% of the private developments that exist have exactly one first
   administrator, and none of them exists without the confirmation of the email of
   that administrator.
-- **SC-005**: 0 attempts of registration create two private developments, and 0
-  refused attempts leave a partial record behind.
+- **SC-005**: 0 attempts of registration create two private developments, 0 refused
+  attempts leave a partial record behind, and 0 registrations stay waiting for a
+  confirmation longer than 24 hours.
 - **SC-006**: 0 accounts exist with the same email, and 0 answers of the
   registration reveal whether an email is registered.
 - **SC-007**: 0 data of a private development is visible to the person of another
@@ -333,3 +380,6 @@ themes.
   personal data.
 - The code that is sent to the email travels over the same channel as the session
   and the password, and it never appears in the logs of the platform.
+- The confirmation screen belongs to the public flow of the registration. The product
+  does not show a welcome screen of its own yet, because the console of the
+  administration core belongs to a later specification.

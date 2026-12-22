@@ -2,7 +2,7 @@
 
 **Project**: Calzada App — multi-tenant SaaS for private developments (privadas) and
 apartment buildings (edificios departamentales) in Mexico
-**Constitution version**: 1.4.0
+**Constitution version**: 1.5.0
 **Status**: Approved
 **Approved**: 2026-12-22
 **Ratified**: 2026-12-22
@@ -1157,6 +1157,32 @@ Technical detail — data tables, endpoints, components, and migrations — MAY 
 as an appendix, but it MUST NOT replace the plain-language description, and the
 acceptance criteria MUST be written in the plain-language form.
 
+### The Canonical Flow
+
+The work of the project follows this flow, and no other. Each command is run in the
+order shown, and a step MUST NOT begin before the previous one has closed.
+
+| Step | Command | What it does |
+| --- | --- | --- |
+| 1 | `/speckit-constitution` | Creates the constitution of the project. It is run once per project, and it is run again to amend it. |
+| 2 | `/speckit-specify` | Writes the specification of the feature and its quality checklist. |
+| 3 | `/speckit-clarify` | Settles the decisions the specification leaves open, and writes the answers into it. |
+| 4 | `/speckit-plan` | Produces the plan, the research, the data model, the quickstart and the contracts. |
+| 5 | `/speckit-checklist` | Produces the checklists that act as unit tests for the requirements, one per domain of the feature. |
+| 6 | `/speckit-tasks` | Writes the tasks, in the order they are done, each one with its own scenarios. |
+| 7 | `/speckit-analyze` | Checks the specification, the plan and the tasks against each other, and reports what does not line up. |
+| 8 | `/speckit-implement` | Implements the tasks, in the order the tasks define. |
+| 9 | `/speckit-converge` | Compares what was built against the specification, the plan and the tasks, and appends the work that is still missing. |
+
+- The constitution is the only step that is not per feature. It is run once when the
+  project starts, and again whenever the rules of the project change.
+- The flow MAY be restarted at any point: a change to the specification returns to
+  `/speckit-specify`, as the specification closure gate requires.
+- `/speckit-converge` is the step that closes the loop. A feature is not done until
+  it reports that nothing remains to be built.
+- Every step of the flow MUST leave its result in the repository, so that the next
+  step and any reviewer can read it.
+
 ### Order of Work
 
 1. Write the specification of the feature with the `/speckit-specify` command, and
@@ -1385,7 +1411,7 @@ The constitution uses MAJOR.MINOR.PATCH:
 - docs/design — the design workflow: the template for the prompts sent to Stitch, the
   identifiers of the project and of the design systems, and the rules that apply to the
   generated screens.
-- docs/workflow.md — the feature workflow: the order of the Spec Kit commands, what a
+- docs/workflow.md — the feature workflow: the canonical flow of the project, what a
   closure run of the specification checks, and the artifacts of a feature.
 - Architecture decision records — structural decisions and their rationale.
 - Interface contracts — the endpoints, events, and data structures published by the
@@ -1398,6 +1424,7 @@ The constitution uses MAJOR.MINOR.PATCH:
 | Version | Date | Summary of the change |
 | --- | --- | --- |
 | 1.0.0 | 2026-12-22 | Initial adoption and ratification of the approved constitution: preamble (purpose, applicability, normative language, order of authority, principle index), twelve principles with enforceable rules, compliance evidence, and rationale, product scope covering the three cores, the roles, and the role toggle, technology and content constraints (architecture and code standards, API and data contracts, OWASP Top 10 control mapping, accessibility standard, design system rules, performance budgets, localization formats, observability and audit, domain vocabulary, version control and branch strategy), development workflow and quality gates (task authoring standard, order of work, testing strategy, code review standard, definition of done, release management, non-compliance handling), and governance (authority, responsibility, amendment procedure, versioning policy, compliance review, exceptions, related documents). |
+| 1.5.0 | 2026-12-22 | Added the canonical flow of the project: the constitution, the specification, the clarification, the plan, the checklists, the tasks, the analysis, the implementation, and the convergence, in that order and with no other. The constitution is the only step that is not per feature. A step MUST NOT begin before the previous one has closed, the flow MAY be restarted at any point, and a feature is not done until the convergence reports that nothing remains to be built. |
 | 1.4.0 | 2026-12-22 | Added the specification closure gate: every feature MUST have its specification written with the /speckit-specify command, every change to a specification MUST be followed by a run of that command against the same feature before the change is merged, the run MUST be recorded in the specification quality checklist, a specification change without the result of a closure run MUST NOT be merged, and an open decision found by the run MUST be taken through /speckit-clarify. The rules for AI agents were extended so that an agent that changes a specification runs the closure gate and reports its result, and so that it never decides an open specification question on its own. |
 | 1.3.0 | 2026-12-22 | Added the design before implementation gate: the screens of a feature are produced and reviewed in Google Stitch from the approved specification and the approved design system before any interface code is written, the exported code is never treated as an implementation, the design system is synchronized with DESIGN.md in both themes, and the design exploration tool is recorded in the technology stack. |
 | 1.2.0 | 2026-12-22 | Added the technology stack section, recording the choices selected in the planning phase of the first feature: Next.js 16 on Vercel, Supabase with Row Level Security for the database, Tailwind CSS v4 with shadcn/ui, TanStack Query, Zod with react-hook-form, Vitest with Playwright, and GitHub Actions as the required status checks. DESIGN.md is approved, which resolves the design token question and unblocks interface work. The surcharge rules remain an open question. |

@@ -26,8 +26,9 @@ constitution. This specification, the code, and the identifiers are in English.
 ### Session 2026-12-22
 
 - Q: Who is the visitor of the landing page, and what are they expected to do? → A: The visitor is the administrator of a private development or an apartment building who is looking for a way to organize the operation of their home. The page ends in a clear invitation to register the private development. The visitor is not a resident and not a committee member: they arrive before any of them exist in the product.
+- Q: What happens with the registration and the sign-in while those screens do not exist? → A: The page carries both actions from the beginning, the one to register the private development and the one to sign in. They look like the other actions of the page and they can be pressed, but pressing them does not take the visitor anywhere and does not ask for anything. The page is built and reviewed with them in place, and they are connected when the screens they point to are built. The page never asks the visitor for personal data before the product is ready.
 - Q: How does the visitor who is not ready to register reach the company? → A: There is no way to contact the company from the page. The page has a single action, the registration, and the visitor who is not ready yet keeps the page and comes back later. The registration of private developments and apartment buildings is a separate specification that is still to be written, and the page depends on it.
-- Q: What does the visitor do at the end of the page? → A: The visitor registers the private development by themselves, and that person becomes its first administrator. The page says so plainly, so that nobody expects to be signed up for a service that only the operating company can provide. The page is published together with the screen of the public registration, so that its primary action always leads somewhere.
+- Q: What does the visitor do at the end of the page? → A: The visitor registers the private development by themselves, and that person becomes its first administrator. The page says so plainly, so that nobody expects to be signed up for a service that only the operating company can provide. The registration of the private development is a separate feature that is still to be written, and the action of the page is connected to it when that screen exists.
 - Q: In which theme is the page published? → A: In both, light and dark. The page follows the preference of the operating system of the visitor, and it offers a switch to choose the other theme. Both themes use the tokens of the design system, and the page is reviewed in both before it is published.
 - Q: How complete is the list of features the page presents? → A: Curated. The page presents the features that matter to a person deciding whether the product fits their private development, grouped by the three groups the product serves: what the administrator does, what the committee of neighbors does, and what the resident sees. Every feature the page presents is a real capability of the product, and the page says that the product has more than what it shows.
 - Q: How is the motion of the page decided? → A: The movement is decoration. It never carries information that the text does not already carry, it never blocks the reading of the page, and the page stays completely usable and complete when the movement is not shown.
@@ -101,10 +102,13 @@ would take off their plate.
 
 ### User Story 3 - Reach the next step (Priority: P2)
 
-A person who is convinced wants to start. The page offers them a clear way forward:
-register their private development, and in doing so become its first administrator.
-The page has one action, and it is the same in every part of the page, so the person
-never has to search for what to do next.
+A person who is convinced wants to start. The page shows them the two actions of the
+product: one to register the private development, and in doing so become its first
+administrator, and one to sign in for the people who already have an account. Both
+actions are in the same place in every part of the page, so the person never has to
+search for what to do next. Both actions look like the other actions of the page and
+can be pressed, but pressing them does not take the person anywhere and does not ask
+for anything.
 
 **Why this priority**: The page has one purpose beyond informing: it starts the
 relationship. It matters, but it only matters once the visitor understands the
@@ -116,14 +120,15 @@ happens after they take it.
 
 **Acceptance Scenarios**:
 
-1. **Given** a person on the page, **When** they activate the primary action, **Then**
-   they are taken to the place where they register their private development.
+1. **Given** a person on the page, **When** they look for what to do next, **Then**
+   they find the action to register the private development and the action to sign
+   in, both in the same place.
 2. **Given** a person who comes from a link to a specific part of the page, **When**
    the page opens, **Then** they arrive at that part and the rest of the page is
    available to them.
 3. **Given** a person who is not ready to register, **When** they read the page to the
-   end, **Then** they find the same action to register, and nothing that asks them
-   for personal data before they decide to start.
+   end, **Then** they find the same two actions, and nothing that asks them for
+   personal data before they decide to start.
 
 ---
 
@@ -193,12 +198,12 @@ that nothing is lost in any of the three.
 - **FR-005**: The page MUST explain that each person sees only what belongs to their
   private development, and that the data of one private development is never shown to
   another.
-- **FR-006**: The page MUST offer one primary action that takes the visitor to the
-  place where a private development is registered, and MUST state that the person who
-  registers it becomes its first administrator.
+- **FR-006**: The page MUST offer the action to register a private development and
+  the action to sign in, in the same place in every part of the page, and MUST state
+  that the person who registers a private development becomes its first
+  administrator.
 - **FR-007**: The page MUST NOT offer any way to contact the company, and MUST NOT
-  ask the visitor for any personal data before they decide to register. The only
-  action of the page is the registration.
+  ask the visitor for any personal data before they decide to register.
 - **FR-008**: The page MUST be complete and usable when the movement is not shown, and
   MUST NOT hide content behind the movement.
 - **FR-009**: The movement of the page MUST respect the preference of the operating
@@ -238,6 +243,11 @@ that nothing is lost in any of the three.
   readable.
 - **FR-022**: The choice of theme MUST be remembered by the page, so that a person who
   chose one theme does not have to choose it again on the next visit.
+- **FR-023**: While the screens of the registration and the sign-in are not built
+  yet, the two actions MUST look like the other actions of the page and MUST be
+  operable with the keyboard alone, and pressing them MUST NOT take the visitor to a
+  page that does not exist, MUST NOT ask the visitor for anything, and MUST NOT
+  change the content of the page.
 
 ### Key Entities
 
@@ -278,8 +288,9 @@ The following belong to later features and MUST NOT be built as part of this one
   product does and who it is for, without scrolling and with the movement turned off.
 - **SC-002**: 90% of the people who reach the features section name at least one task
   the product would take off their plate.
-- **SC-003**: 100% of the people who activate the primary action reach the
-  registration of a private development.
+- **SC-003**: The two actions of the product, the registration and the sign-in, are
+  found by every person who looks for them, and pressing them never leaves the
+  visitor on a page that does not exist and never asks them for anything.
 - **SC-004**: Every feature the page presents is a real capability of the product,
   and the three groups the product serves are all covered, so that a person who
   administers a private development and a person who lives in one both find what
@@ -320,12 +331,13 @@ The following belong to later features and MUST NOT be built as part of this one
 - The primary action leads to the public registration of a private development, and
   the person who registers it becomes the first administrator of that private
   development. The registration screen, the sign-in screen and the session belong to
-  separate features, and the page is published together with the registration screen
-  so that its primary action never leads to a page that does not exist.
+  separate features, and the two actions of the page are connected to them when
+  those screens are built.
 - The page has no way to contact the company. The registration of private
-  developments and apartment buildings is a separate specification that is still to be
-  written, and the page is published together with it, so that its only action always
-  leads somewhere.
+  developments and apartment buildings, and the sign-in, are separate specifications
+  that are still to be written. The page is built and reviewed with the two actions in
+  place, they look like the other actions of the page and can be pressed without
+  leading anywhere, and they are connected when those screens are built.
 - The movement and the video are built with the capabilities the project already has,
   and the tools that produce them are part of the implementation phase of this
   feature.

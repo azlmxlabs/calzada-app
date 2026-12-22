@@ -32,47 +32,47 @@ Each colour is declared with the steps used by the interface. The contrast note 
 measured ratio against the surface it is used on, and every text colour meets or
 exceeds 4.5:1.
 
-| Token | Light | Dark | Contrast | Used for |
-|---|---|---|---|---|
-| primary-50 | #F0FDFA | #042F2E | — | Tinted surfaces |
-| primary-100 | #CCFBF1 | #134E4A | — | Tinted borders |
-| primary-500 | #14B8A6 | #2DD4BF | 2.3:1 on white, decorative only | Accents, focus ring |
-| primary-600 | #0D9488 | #14B8A6 | 3.9:1 on white, decorative only | Buttons, active states |
-| primary-700 | #0F766E | #0D9488 | 5.4:1 on white | Primary button background, links |
-| primary-900 | #134E4A | #CCFBF1 | 12.6:1 | Primary text on tinted surfaces |
-| surface | #FFFFFF | #0B1220 | — | Page background |
-| surface-muted | #F8FAFC | #111C2E | — | Cards, table headers |
-| surface-raised | #FFFFFF | #16233A | — | Dialogs, dropdowns, sticky bars |
-| border | #E2E8F0 | #24334D | — | Dividers, field borders |
-| border-strong | #CBD5E1 | #33455F | — | Hover borders, table header edge |
-| foreground | #0F172A | #E2E8F0 | 17.9:1 on surface | Body text |
-| foreground-muted | #475569 | #A8B6C8 | 7.5:1 on surface | Secondary text, captions |
-| foreground-subtle | #64748B | #8FA0B5 | 4.6:1 on surface | Placeholders, helper text |
+| Token             | Light   | Dark    | Contrast                        | Used for                         |
+| ----------------- | ------- | ------- | ------------------------------- | -------------------------------- |
+| primary-50        | #F0FDFA | #042F2E | —                               | Tinted surfaces                  |
+| primary-100       | #CCFBF1 | #134E4A | —                               | Tinted borders                   |
+| primary-500       | #14B8A6 | #2DD4BF | 2.3:1 on white, decorative only | Accents, focus ring              |
+| primary-600       | #0D9488 | #14B8A6 | 3.9:1 on white, decorative only | Buttons, active states           |
+| primary-700       | #0F766E | #0D9488 | 5.4:1 on white                  | Primary button background, links |
+| primary-900       | #134E4A | #CCFBF1 | 12.6:1                          | Primary text on tinted surfaces  |
+| surface           | #FFFFFF | #0B1220 | —                               | Page background                  |
+| surface-muted     | #F8FAFC | #111C2E | —                               | Cards, table headers             |
+| surface-raised    | #FFFFFF | #16233A | —                               | Dialogs, dropdowns, sticky bars  |
+| border            | #E2E8F0 | #24334D | —                               | Dividers, field borders          |
+| border-strong     | #CBD5E1 | #33455F | —                               | Hover borders, table header edge |
+| foreground        | #0F172A | #E2E8F0 | 17.9:1 on surface               | Body text                        |
+| foreground-muted  | #475569 | #A8B6C8 | 7.5:1 on surface                | Secondary text, captions         |
+| foreground-subtle | #64748B | #8FA0B5 | 4.6:1 on surface                | Placeholders, helper text        |
 
 ### Semantic tokens
 
 These are the tokens components must use. A component never reaches for a palette step
 directly; it uses the semantic token, so the theme can be changed in one place.
 
-| Token | Light | Dark | Used for |
-|---|---|---|---|
-| background | surface | surface | Page background |
-| foreground | foreground | foreground | Body text |
-| card | surface-raised | surface-raised | Cards and panels |
-| card-foreground | foreground | foreground | Text inside cards |
-| primary | primary-700 | primary-600 | Primary buttons, selected items |
-| primary-foreground | #FFFFFF | #042F2E | Text on the primary colour |
-| secondary | surface-muted | surface-raised | Secondary buttons |
-| secondary-foreground | foreground | foreground | Text on the secondary colour |
-| muted | surface-muted | surface-muted | Subtle backgrounds |
-| muted-foreground | foreground-muted | foreground-muted | Helper and secondary text |
-| accent | primary-50 | #134E4A | Hover rows and highlights |
-| accent-foreground | primary-900 | #CCFBF1 | Text on the accent colour |
-| destructive | #B91C1C | #F87171 | Destructive actions, invalid fields |
-| destructive-foreground | #FFFFFF | #450A0A | Text on the destructive colour |
-| border | border | border | Field and container borders |
-| input | border | border | Field border |
-| ring | primary-600 | primary-500 | Focus ring |
+| Token                  | Light            | Dark             | Used for                            |
+| ---------------------- | ---------------- | ---------------- | ----------------------------------- |
+| background             | surface          | surface          | Page background                     |
+| foreground             | foreground       | foreground       | Body text                           |
+| card                   | surface-raised   | surface-raised   | Cards and panels                    |
+| card-foreground        | foreground       | foreground       | Text inside cards                   |
+| primary                | primary-700      | primary-600      | Primary buttons, selected items     |
+| primary-foreground     | #FFFFFF          | #042F2E          | Text on the primary colour          |
+| secondary              | surface-muted    | surface-raised   | Secondary buttons                   |
+| secondary-foreground   | foreground       | foreground       | Text on the secondary colour        |
+| muted                  | surface-muted    | surface-muted    | Subtle backgrounds                  |
+| muted-foreground       | foreground-muted | foreground-muted | Helper and secondary text           |
+| accent                 | primary-50       | #134E4A          | Hover rows and highlights           |
+| accent-foreground      | primary-900      | #CCFBF1          | Text on the accent colour           |
+| destructive            | #B91C1C          | #F87171          | Destructive actions, invalid fields |
+| destructive-foreground | #FFFFFF          | #450A0A          | Text on the destructive colour      |
+| border                 | border           | border           | Field and container borders         |
+| input                  | border           | border           | Field border                        |
+| ring                   | primary-600      | primary-500      | Focus ring                          |
 
 ### Status tokens
 
@@ -80,28 +80,28 @@ Statuses appear in the delinquency state, in the state of a complaint, and in th
 of a payment. Every status is always rendered with text, and with an icon where the
 meaning is not obvious from the text alone.
 
-| Status | Meaning | Background | Text | Border | Contrast |
-|---|---|---|---|---|---|
-| status-al-dia | Up to date | #F0FDF4 | #15803D | #BBF7D0 | 5.0:1 |
-| status-pagos-pendientes | Payments pending | #FFFBEB | #B45309 | #FDE68A | 4.9:1 |
-| status-moroso | Delinquent | #FEF2F2 | #B91C1C | #FECACA | 6.4:1 |
-| status-info | Information | #EFF6FF | #1D4ED8 | #BFDBFE | 6.7:1 |
-| status-neutral | Neutral state | #F1F5F9 | #334155 | #CBD5E1 | 10.4:1 |
+| Status                  | Meaning          | Background | Text    | Border  | Contrast |
+| ----------------------- | ---------------- | ---------- | ------- | ------- | -------- |
+| status-al-dia           | Up to date       | #F0FDF4    | #15803D | #BBF7D0 | 5.0:1    |
+| status-pagos-pendientes | Payments pending | #FFFBEB    | #B45309 | #FDE68A | 4.9:1    |
+| status-moroso           | Delinquent       | #FEF2F2    | #B91C1C | #FECACA | 6.4:1    |
+| status-info             | Information      | #EFF6FF    | #1D4ED8 | #BFDBFE | 6.7:1    |
+| status-neutral          | Neutral state    | #F1F5F9    | #334155 | #CBD5E1 | 10.4:1   |
 
 ## Typography
 
 The typeface is Inter, loaded through next/font so that no external request is made at
 run time. Amounts use tabular figures so that columns of pesos line up.
 
-| Token | Size | Line height | Weight | Used for |
-|---|---|---|---|---|
-| display | 2rem | 2.5rem | 700 | Empty states and short welcome screens |
-| heading-1 | 1.5rem | 2rem | 650 | Page title |
-| heading-2 | 1.25rem | 1.75rem | 600 | Section title |
-| heading-3 | 1.125rem | 1.5rem | 600 | Card title |
-| body | 1rem | 1.5rem | 400 | Body text |
-| body-small | 0.875rem | 1.25rem | 400 | Helper text, table content |
-| caption | 0.75rem | 1rem | 500 | Labels and metadata |
+| Token      | Size     | Line height | Weight | Used for                               |
+| ---------- | -------- | ----------- | ------ | -------------------------------------- |
+| display    | 2rem     | 2.5rem      | 700    | Empty states and short welcome screens |
+| heading-1  | 1.5rem   | 2rem        | 650    | Page title                             |
+| heading-2  | 1.25rem  | 1.75rem     | 600    | Section title                          |
+| heading-3  | 1.125rem | 1.5rem      | 600    | Card title                             |
+| body       | 1rem     | 1.5rem      | 400    | Body text                              |
+| body-small | 0.875rem | 1.25rem     | 400    | Helper text, table content             |
+| caption    | 0.75rem  | 1rem        | 500    | Labels and metadata                    |
 
 Rules:
 
@@ -113,27 +113,27 @@ Rules:
 
 ## Spacing, radius, elevation and motion
 
-| Token | Value | Used for |
-|---|---|---|
-| space-1 | 4px | Gap between a label and its field |
-| space-2 | 8px | Gap between related elements |
-| space-3 | 12px | Gap inside a compact component |
-| space-4 | 16px | Default padding of cards and panels |
-| space-6 | 24px | Gap between form sections |
-| space-8 | 32px | Padding of a page section |
-| space-12 | 48px | Padding of a major block |
-| radius-sm | 4px | Badges, small tags |
-| radius-md | 6px | Inputs and buttons |
-| radius-lg | 8px | Cards and panels |
-| radius-xl | 12px | Dialogs and sheets |
-| radius-full | 9999px | Avatars and pills |
-| elevation-sm | 0 1px 2px rgba(15, 23, 42, 0.06) | Resting cards |
-| elevation-md | 0 4px 12px rgba(15, 23, 42, 0.08) | Hover and dropdowns |
-| elevation-lg | 0 12px 32px rgba(15, 23, 42, 0.12) | Dialogs and sheets |
-| motion-fast | 120ms | Hover and focus feedback |
-| motion-base | 200ms | Panels and menus |
-| motion-slow | 320ms | Sheets and dialogs |
-| easing-standard | cubic-bezier(0.2, 0, 0, 1) | Every transition |
+| Token           | Value                              | Used for                            |
+| --------------- | ---------------------------------- | ----------------------------------- |
+| space-1         | 4px                                | Gap between a label and its field   |
+| space-2         | 8px                                | Gap between related elements        |
+| space-3         | 12px                               | Gap inside a compact component      |
+| space-4         | 16px                               | Default padding of cards and panels |
+| space-6         | 24px                               | Gap between form sections           |
+| space-8         | 32px                               | Padding of a page section           |
+| space-12        | 48px                               | Padding of a major block            |
+| radius-sm       | 4px                                | Badges, small tags                  |
+| radius-md       | 6px                                | Inputs and buttons                  |
+| radius-lg       | 8px                                | Cards and panels                    |
+| radius-xl       | 12px                               | Dialogs and sheets                  |
+| radius-full     | 9999px                             | Avatars and pills                   |
+| elevation-sm    | 0 1px 2px rgba(15, 23, 42, 0.06)   | Resting cards                       |
+| elevation-md    | 0 4px 12px rgba(15, 23, 42, 0.08)  | Hover and dropdowns                 |
+| elevation-lg    | 0 12px 32px rgba(15, 23, 42, 0.12) | Dialogs and sheets                  |
+| motion-fast     | 120ms                              | Hover and focus feedback            |
+| motion-base     | 200ms                              | Panels and menus                    |
+| motion-slow     | 320ms                              | Sheets and dialogs                  |
+| easing-standard | cubic-bezier(0.2, 0, 0, 1)         | Every transition                    |
 
 - Every interactive element is at least 44 by 44 pixels when it is the only way to
   reach an action.
@@ -153,40 +153,42 @@ Rules:
 Every component below is a shadcn/ui component owned by the repository, adapted to the
 tokens of this document. States listed here are mandatory for each of them.
 
-| Component | Source | States |
-|---|---|---|
-| Button | shadcn/ui | default, hover, focus-visible, active, disabled, loading, destructive |
-| Input | shadcn/ui | default, hover, focus-visible, filled, invalid, disabled, read-only |
-| Textarea | shadcn/ui | default, focus-visible, filled, invalid, disabled |
-| Label | shadcn/ui | default, required marker, disabled |
-| Select | shadcn/ui | default, open, focus-visible, selected, invalid, disabled |
-| Checkbox and radio | shadcn/ui | default, hover, focus-visible, checked, indeterminate, disabled |
-| Form | shadcn/ui | pristine, invalid with field message, submitting, submitted |
-| Card | shadcn/ui | default, hover (when clickable), with header and footer |
-| Badge | shadcn/ui | neutral, and the status tokens of this document |
-| Alert | shadcn/ui | info, success, warning, destructive |
-| Dialog and sheet | shadcn/ui | opening, open, focus trap, closing |
-| Dropdown menu and popover | shadcn/ui | closed, open, focus-visible item, disabled item |
-| Table | shadcn/ui | header, row, hover row, selected row, empty |
-| Tabs | shadcn/ui | default, active, focus-visible, disabled |
-| Toast | shadcn/ui | info, success, error, with an optional action |
-| Tooltip | shadcn/ui | default, focus-visible trigger |
-| Separator | shadcn/ui | horizontal, vertical |
-| Skeleton | shadcn/ui | loading placeholder that matches the final layout |
-| Pagination | shadcn/ui | default, current page, disabled arrows |
-| Avatar | shadcn/ui | with initials, with image, fallback |
+| Component                 | Source    | States                                                                |
+| ------------------------- | --------- | --------------------------------------------------------------------- |
+| Button                    | shadcn/ui | default, hover, focus-visible, active, disabled, loading, destructive |
+| Input                     | shadcn/ui | default, hover, focus-visible, filled, invalid, disabled, read-only   |
+| Textarea                  | shadcn/ui | default, focus-visible, filled, invalid, disabled                     |
+| Label                     | shadcn/ui | default, required marker, disabled                                    |
+| Select                    | shadcn/ui | default, open, focus-visible, selected, invalid, disabled             |
+| Checkbox and radio        | shadcn/ui | default, hover, focus-visible, checked, indeterminate, disabled       |
+| Form                      | shadcn/ui | pristine, invalid with field message, submitting, submitted           |
+| Card                      | shadcn/ui | default, hover (when clickable), with header and footer               |
+| Badge                     | shadcn/ui | neutral, and the status tokens of this document                       |
+| Alert                     | shadcn/ui | info, success, warning, destructive                                   |
+| Dialog and sheet          | shadcn/ui | opening, open, focus trap, closing                                    |
+| Dropdown menu and popover | shadcn/ui | closed, open, focus-visible item, disabled item                       |
+| Table                     | shadcn/ui | header, row, hover row, selected row, empty                           |
+| Tabs                      | shadcn/ui | default, active, focus-visible, disabled                              |
+| Toast                     | shadcn/ui | info, success, error, with an optional action                         |
+| Tooltip                   | shadcn/ui | default, focus-visible trigger                                        |
+| Separator                 | shadcn/ui | horizontal, vertical                                                  |
+| Skeleton                  | shadcn/ui | loading placeholder that matches the final layout                     |
+| Pagination                | shadcn/ui | default, current page, disabled arrows                                |
+| Avatar                    | shadcn/ui | with initials, with image, fallback                                   |
 
 ### Product components built on the primitives
 
-| Component | Purpose |
-|---|---|
-| Status badge | Shows a delinquency, complaint or payment status with text and colour |
-| Money display | Shows an amount in Mexican pesos with tabular figures |
-| Empty state | Explains what is missing and offers the action that fills the gap |
-| Private development switcher | Moves between the private developments of the person |
-| Role toggle | Moves between the roles of the person, with the active role visible |
-| Section header | Title, description and the primary action of a page section |
-| Data table with filters | Lists streets, floors and future collections |
+| Component                    | Purpose                                                               |
+| ---------------------------- | --------------------------------------------------------------------- |
+| Status badge                 | Shows a delinquency, complaint or payment status with text and colour |
+| Money display                | Shows an amount in Mexican pesos with tabular figures                 |
+| Empty state                  | Explains what is missing and offers the action that fills the gap     |
+| Private development switcher | Moves between the private developments of the person                  |
+| Role toggle                  | Moves between the roles of the person, with the active role visible   |
+| Section header               | Title, description and the primary action of a page section           |
+| Data table with filters      | Lists streets, floors and future collections                          |
+| Theme switch                 | Moves between the light and the dark theme, and announces the theme it applies |
+| Brand icon                   | The mark of the product in the tab of the browser, drawn with the primary colour of this document |
 
 ## Accessibility rules
 

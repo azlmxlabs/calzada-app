@@ -23,15 +23,15 @@ that decision.
 
 ## The canonical project
 
-| What | Identifier |
-|---|---|
-| Canonical Stitch project | projects/13127366708622671628 |
-| Link to the project | https://stitch.google.com/projects/13127366708622671628 |
-| Design system derived from DESIGN.md | assets/b369ef3322164e7bae1875cc885b12c6 |
-| Design system, light theme | assets/9754296032740939370 |
-| Design system, dark theme | assets/9882918080460834351 |
-| Design system file for Stitch | docs/design/DESIGN.stitch.md |
-| Source of truth for the tokens | DESIGN.md |
+| What                                 | Identifier                                              |
+| ------------------------------------ | ------------------------------------------------------- |
+| Canonical Stitch project             | projects/13127366708622671628                           |
+| Link to the project                  | https://stitch.google.com/projects/13127366708622671628 |
+| Design system derived from DESIGN.md | assets/b369ef3322164e7bae1875cc885b12c6                 |
+| Design system, light theme           | assets/9754296032740939370                              |
+| Design system, dark theme            | assets/9882918080460834351                              |
+| Design system file for Stitch        | docs/design/DESIGN.stitch.md                            |
+| Source of truth for the tokens       | DESIGN.md                                               |
 
 Two earlier projects exist in the same account and are kept as reference only. Their
 design systems are not synchronized with DESIGN.md, so they MUST NOT be used to review
@@ -44,12 +44,12 @@ the screens of a feature:
 
 Feature 001 is the public landing page of Calzada App.
 
-| Screen | Device | Theme | Stitch screen | Artifact in the repository |
-|---|---|---|---|---|
-| Encabezado público — Calzada App | Desktop | Light | screens/cabb1d9c8e4a4a618d6b47b8fbf29ed3 | docs/design/screens/01-encabezado-publico-tema-claro |
-| Encabezado público — Calzada App (Móvil) | Mobile | Dark | screens/73f52225160c4c5b95c47954e8be7ac0 | docs/design/screens/02-encabezado-publico-movil-tema-oscuro |
-| Funciones — Calzada App | Desktop | Light | screens/6608286b17d243e5ba60a38449e2bbb9 | docs/design/screens/03-funciones-publico-tema-claro |
-| Cierre público — Calzada App (Móvil) | Mobile | Dark | screens/a1cf3641661649f3a34753c20006105a | docs/design/screens/04-cierre-publico-movil-tema-oscuro |
+| Screen                                   | Device  | Theme | Stitch screen                            | Artifact in the repository                                  |
+| ---------------------------------------- | ------- | ----- | ---------------------------------------- | ----------------------------------------------------------- |
+| Encabezado público — Calzada App         | Desktop | Light | screens/cabb1d9c8e4a4a618d6b47b8fbf29ed3 | docs/design/screens/01-encabezado-publico-tema-claro        |
+| Encabezado público — Calzada App (Móvil) | Mobile  | Dark  | screens/73f52225160c4c5b95c47954e8be7ac0 | docs/design/screens/02-encabezado-publico-movil-tema-oscuro |
+| Funciones — Calzada App                  | Desktop | Light | screens/6608286b17d243e5ba60a38449e2bbb9 | docs/design/screens/03-funciones-publico-tema-claro         |
+| Cierre público — Calzada App (Móvil)     | Mobile  | Dark  | screens/a1cf3641661649f3a34753c20006105a | docs/design/screens/04-cierre-publico-movil-tema-oscuro     |
 
 Each screen keeps the exported HTML and the screenshot, so it can be reviewed without
 opening Stitch.

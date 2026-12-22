@@ -13,12 +13,12 @@ DESIGN.md, with the prompt template of `docs/design/screen-prompt-template.md`, 
 the analysis of the specification, the plan and the tasks and before any interface
 code was written.
 
-| Screen | Device | Theme | Stitch screen | Artifact |
-|---|---|---|---|---|
-| Encabezado público — Calzada App | Desktop | Light | screens/cabb1d9c8e4a4a618d6b47b8fbf29ed3 | docs/design/screens/01-encabezado-publico-tema-claro |
-| Encabezado público — Calzada App (Móvil) | Mobile | Dark | screens/73f52225160c4c5b95c47954e8be7ac0 | docs/design/screens/02-encabezado-publico-movil-tema-oscuro |
-| Funciones — Calzada App | Desktop | Light | screens/6608286b17d243e5ba60a38449e2bbb9 | docs/design/screens/03-funciones-publico-tema-claro |
-| Cierre público — Calzada App (Móvil) | Mobile | Dark | screens/a1cf3641661649f3a34753c20006105a | docs/design/screens/04-cierre-publico-movil-tema-oscuro |
+| Screen                                   | Device  | Theme | Stitch screen                            | Artifact                                                    |
+| ---------------------------------------- | ------- | ----- | ---------------------------------------- | ----------------------------------------------------------- |
+| Encabezado público — Calzada App         | Desktop | Light | screens/cabb1d9c8e4a4a618d6b47b8fbf29ed3 | docs/design/screens/01-encabezado-publico-tema-claro        |
+| Encabezado público — Calzada App (Móvil) | Mobile  | Dark  | screens/73f52225160c4c5b95c47954e8be7ac0 | docs/design/screens/02-encabezado-publico-movil-tema-oscuro |
+| Funciones — Calzada App                  | Desktop | Light | screens/6608286b17d243e5ba60a38449e2bbb9 | docs/design/screens/03-funciones-publico-tema-claro         |
+| Cierre público — Calzada App (Móvil)     | Mobile  | Dark  | screens/a1cf3641661649f3a34753c20006105a | docs/design/screens/04-cierre-publico-movil-tema-oscuro     |
 
 ## The checks that were made on each screen
 

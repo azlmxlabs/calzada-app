@@ -27,7 +27,7 @@ development, because there is no query path at all.
 ## Content model
 
 The content of the page is a typed module in the repository
-(`src/features/landing/content.ts`). It is compiled into the page, and it is the
+(`features/landing/content.ts`). It is compiled into the page, and it is the
 only place where the text of the page lives.
 
 ### `LandingPageContent`

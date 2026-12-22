@@ -112,7 +112,7 @@ decoration and the page must not carry controls that are not needed).
 ## Decision 6 — The content of the page is a typed module in the repository
 
 **Decision**: The text of the page, the curated features and the grouping by the
-three groups live in `src/features/landing/content.ts`, as typed constants in Mexican
+three groups live in `features/landing/content.ts`, as typed constants in Mexican
 Spanish. There is no content management system and no translation framework.
 
 **Rationale**: The page is one page, in one language, and its content changes with a
@@ -165,13 +165,14 @@ consent to).
 ## Decision 9 — The review against the OWASP Top 10 of this feature is short and is written down
 
 **Decision**: The task record of this feature states which categories of the OWASP
-Top 10 apply and which do not, and why. The applicable ones are A03 (injection), A05
-(misconfiguration), A07 (identification and authentication failures), A09 (logging and
-monitoring failures) and A11 (software and data integrity failures); the others do not
+Top 10 apply and which do not, and why. The applicable ones are injection (A03),
+insecure design (A04), security misconfiguration (A05), vulnerable and outdated
+components (A06), identification and authentication failures (A07), software and data
+integrity failures (A08) and logging and monitoring failures (A09); the others do not
 apply to a public page with no input, no account and no data. The controls in place
-are: no input is accepted, no query is written, the only header that is set is the
-security headers of the framework, and the only storage is the theme preference, which
-is not personal data.
+are: no input is accepted, no query is written, the only headers that are set are the
+security headers of the framework, the versions are audited in the pipeline, and the
+only storage is the theme preference, which is not personal data.
 
 **Rationale**: The constitution asks the review to identify the categories and
 confirm the controls, not to paste the reference.

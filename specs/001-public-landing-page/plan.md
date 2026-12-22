@@ -100,7 +100,6 @@ specs/001-public-landing-page/
 ### Source Code (repository root)
 
 ```text
-src/
 ├── app/
 │   ├── layout.tsx              # Root layout: fonts, theme script, metadata
 │   └── (public)/
@@ -147,22 +146,16 @@ vercel.json              # The deployment of the page
 ```
 
 **Structure Decision**: a single Next.js application at the root of the repository,
-with the three cores separable inside `src/features` as they arrive. The landing page
-is its own feature module (`src/features/landing`), because it belongs to no core:
+with the three cores separable inside `features` as they arrive. The landing page
+is its own feature module (`features/landing`), because it belongs to no core:
 it is public and it is not scoped to a private development. The shadcn/ui primitives
-live in `src/components/ui` so that every later feature reuses them. The repository
+live in `components/ui` so that every later feature reuses them. The repository
 holds no code today, so this feature scaffolds the application and the CI pipeline
-that the constitution requires. The theme file lives in `src/styles/globals.css`, the
+that the constitution requires. The theme file lives in `styles/globals.css`, the
 only place where the tokens of DESIGN.md are written, and the printed version of the
-page lives in `src/styles/print.css`.
-
-**Structure Decision**: a single Next.js application at the root of the repository,
-with the three cores separable inside `src/features` as they arrive. The landing page
-is its own feature module (`src/features/landing`), because it belongs to no core:
-it is public and it is not scoped to a private development. The shadcn/ui primitives
-live in `src/components/ui` so that every later feature reuses them. The repository
-holds no code today, so this feature scaffolds the application and the CI pipeline
-that the constitution requires.
+page lives in `styles/print.css`. The application follows the Next.js strategy of
+storing the project files outside of `app/`: `app/` holds the routing only, and
+`components/`, `features/`, `lib/` and `styles/` are its siblings at the root.
 
 ## Phase 0 research
 

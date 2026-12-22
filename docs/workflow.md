@@ -1,6 +1,6 @@
 # Feature workflow
 
-**Version**: 2.0.0 | **Date**: 2026-12-22
+**Version**: 3.0.0 | **Date**: 2026-12-22
 
 This document states the procedure that takes a project and a feature from their first
 sentence to their last task. It is the operational companion of the canonical flow and
@@ -16,7 +16,7 @@ step does not begin before the previous one has closed.
 |---|---|---|
 | 1 | `/speckit-constitution` | Creates the constitution of the project. Run once per project, and again to amend it. |
 | 2 | `/speckit-specify` | Writes the specification of the feature and its quality checklist. |
-| 3 | `/speckit-clarify` | Settles the decisions the specification leaves open, and writes the answers into it. |
+| 3 | `/speckit-clarify` | Settles the decisions the specification leaves open, and writes the answers into it. It runs at least once after every run of `/speckit-specify`, and again after every update to the specification. |
 | 4 | `/speckit-plan` | Produces the plan, the research, the data model, the quickstart and the contracts. |
 | 5 | `/speckit-checklist` | Produces the checklists that act as unit tests for the requirements, one per domain of the feature. |
 | 6 | `/speckit-tasks` | Writes the tasks, in the order they are done, each one with its own scenarios. |
@@ -24,7 +24,18 @@ step does not begin before the previous one has closed.
 | 8 | `/speckit-implement` | Implements the tasks, in the order the tasks define. |
 | 9 | `/speckit-converge` | Compares what was built against the specification, the plan and the tasks, and appends the work that is still missing. |
 
-Three things follow from this order:
+The clarification is not optional, and it is not a step that is run once and left
+behind:
+
+- Every run of `/speckit-specify` is followed by a run of `/speckit-clarify` before
+  the specification goes to `/speckit-plan`.
+- Every update to a specification is followed by a run of `/speckit-clarify`, because
+  an update can open a decision that nobody had noticed.
+- The specification does not go to `/speckit-plan` while a decision is open.
+- A clarification run that finds no open decision is still a valid run, and it is
+  recorded like any other.
+
+Three more things follow from the order:
 
 - The constitution is the only step that is not per feature. It runs once when the
   project starts, and again whenever the rules of the project change.
@@ -32,6 +43,26 @@ Three things follow from this order:
   `/speckit-specify`, as the closure gate requires.
 - `/speckit-converge` closes the loop. A feature is not done until it reports that
   nothing remains to be built.
+
+## The specification and the clarification, together
+
+The clarification and the closure run work together, and they alternate:
+
+```text
+/speckit-specify  ->  /speckit-clarify  ->  /speckit-specify (closure)
+                                      ->  /speckit-clarify  ->  /speckit-specify (closure)
+```
+
+- A closure run that finds no open decision ends the cycle. It does not require a
+  further clarification run, because the specification it confirms is already closed.
+  Without this rule the cycle could never end.
+- A closure run that finds an open decision returns to `/speckit-clarify`, and the
+  cycle continues until a closure run reports that no decision is open.
+- The clarification never decides a question on its own. A question the specification
+  leaves open is taken to the person, and the answer is written into the
+  specification.
+- Both records live in the quality checklist of the feature: the closure runs and
+  the clarification runs, each with its date and its result.
 
 ## The closure gate
 

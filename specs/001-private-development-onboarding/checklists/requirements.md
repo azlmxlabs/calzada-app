@@ -29,17 +29,20 @@
 - [x] Feature meets measurable outcomes defined in Success Criteria
 - [x] No implementation details leak into specification
 
-## Closure Runs
+## Closure Runs and Clarification Runs
 
 A closure run is the confirmation that a specification still holds together. It is
-performed with the `/speckit-specify` command, and the result is recorded here.
+performed with the `/speckit-specify` command. A clarification run is the search for
+the decisions the specification leaves open, performed with the `/speckit-clarify`
+command. Both are recorded here, with the date and the result.
 
-| Date | Trigger | Result |
-|---|---|---|
-| 2026-12-22 | Specification written | 16 of 16 items pass |
-| 2026-12-22 | Change to the registration of the first administrator | 16 of 16 items pass |
-| 2026-12-22 | Clarification session of five open points | 16 of 16 items pass |
-| 2026-12-22 | Closure run after the clarification session | 16 of 16 items pass |
+| Date | Command | Trigger | Result |
+|---|---|---|---|
+| 2026-12-22 | `/speckit-specify` | Specification written | 16 of 16 items pass |
+| 2026-12-22 | `/speckit-specify` | Change to the registration of the first administrator | 16 of 16 items pass |
+| 2026-12-22 | `/speckit-clarify` | Five open points settled | Five decisions written into the specification |
+| 2026-12-22 | `/speckit-specify` | Closure run after that clarification | 16 of 16 items pass |
+| 2026-12-22 | `/speckit-clarify` | Closure run of the specification | One promise the feature did not deliver was found and corrected; no open decision remains |
 
 ### Closure run of 2026-12-22, after the clarification session
 
@@ -119,6 +122,11 @@ Findings and how they were resolved:
 - The time zone existed in the data model and decided how the dates are shown, but the
   specification never mentioned it. The session settled that the whole product uses
   the time zone of Mexico City and that the operator is never asked about it.
+- A later clarification run found that an edge case promised that the administrator of
+  two private developments could move between them with the role toggle, when no
+  requirement of this feature delivers the toggle. The edge case now states that each
+  private development keeps its own permissions and that the toggle belongs to a
+  later feature, and the toggle was added to the Out of Scope section.
 
 ## Notes
 

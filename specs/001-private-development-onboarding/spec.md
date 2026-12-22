@@ -199,8 +199,9 @@ recorded.
   development, and the existing private development keeps its own permissions.
 - How does the system handle a first administrator whose email address is already an
   administrator of another private development? That person simply gains the
-  administrator role in the second private development as well, and can switch between
-  them with the role toggle.
+  administrator role in the second private development as well, and each private
+  development keeps its own permissions. Moving between them is done with the role
+  toggle, which belongs to a later feature.
 - What happens when the operator submits the registration form twice by accident? Only
   one private development is created, and the operator is taken to that private
   development rather than to a duplicate.
@@ -339,6 +340,8 @@ The following belong to later features and MUST NOT be built as part of this one
 
 - The sign-in screen, the session, and the way a person recovers a forgotten
   password.
+- The role toggle, which is what lets a person move between the private
+  developments where they hold a role.
 - Amenities, charge concepts, expense concepts, and the committee role catalogue.
 - Invitations to residents and to committee members.
 - The residents' by-laws (reglamento vecinal).

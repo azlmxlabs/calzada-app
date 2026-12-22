@@ -29,21 +29,23 @@
 - [x] Feature meets measurable outcomes defined in Success Criteria
 - [x] No implementation details leak into specification
 
-## Closure Runs
+## Clarification Runs
 
-A closure run is the confirmation that a specification still holds together. It is
-performed with the `/speckit-specify` command, and the result is recorded here.
+The specification is written once with `/speckit-specify`. From that moment on, the
+run of `/speckit-clarify` is what settles the open decisions and confirms that the
+specification is closed. Every run is recorded here, with the date and the result.
 
-| Date | Trigger | Result |
-|---|---|---|
-| 2026-12-22 | Specification written | 16 of 16 items pass |
-| 2026-12-22 | Change to the registration of the first administrator | 16 of 16 items pass |
-| 2026-12-22 | Clarification session of five open points | 16 of 16 items pass |
-| 2026-12-22 | Closure run after the clarification session | 16 of 16 items pass |
+| Date | Command | Trigger | Result |
+|---|---|---|---|
+| 2026-12-22 | `/speckit-specify` | Specification written | 16 of 16 items pass |
+| 2026-12-22 | `/speckit-specify` | Change to the registration of the first administrator | 16 of 16 items pass |
+| 2026-12-22 | `/speckit-clarify` | Five open points settled | Five decisions written into the specification |
+| 2026-12-22 | `/speckit-specify` | Confirmation of the specification after that clarification | 16 of 16 items pass |
+| 2026-12-22 | `/speckit-clarify` | Confirmation of the specification | One promise the feature did not deliver was found and corrected; no open decision remains |
 
-### Closure run of 2026-12-22, after the clarification session
+### Confirmation run of 2026-12-22, after the clarification session
 
-Run with `/speckit-specify` against this feature, as required by the specification
+Run with `/speckit-clarify` against this feature, as required by the specification
 closure gate of the constitution.
 
 | Check | Result |
@@ -119,6 +121,11 @@ Findings and how they were resolved:
 - The time zone existed in the data model and decided how the dates are shown, but the
   specification never mentioned it. The session settled that the whole product uses
   the time zone of Mexico City and that the operator is never asked about it.
+- A later clarification run found that an edge case promised that the administrator of
+  two private developments could move between them with the role toggle, when no
+  requirement of this feature delivers the toggle. The edge case now states that each
+  private development keeps its own permissions and that the toggle belongs to a
+  later feature, and the toggle was added to the Out of Scope section.
 
 ## Notes
 

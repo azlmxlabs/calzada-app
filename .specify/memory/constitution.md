@@ -2,7 +2,7 @@
 
 **Project**: Calzada App — multi-tenant SaaS for private developments (privadas) and
 apartment buildings (edificios departamentales) in Mexico
-**Constitution version**: 1.5.0
+**Constitution version**: 1.7.0
 **Status**: Approved
 **Approved**: 2026-12-22
 **Ratified**: 2026-12-22
@@ -990,6 +990,9 @@ requirement.
 - An agent that finds an open decision in a specification MUST NOT decide it on its
   own and MUST NOT report the specification as complete; it MUST take the decision to
   the person through `/speckit-clarify`.
+- An agent that changes a specification MUST run `/speckit-clarify` on that feature
+  after the change, before it reports the work as finished, and MUST report the
+  result of that run and its date.
 
 ### Application Programming Interface and Data Contracts
 
@@ -1165,8 +1168,8 @@ order shown, and a step MUST NOT begin before the previous one has closed.
 | Step | Command | What it does |
 | --- | --- | --- |
 | 1 | `/speckit-constitution` | Creates the constitution of the project. It is run once per project, and it is run again to amend it. |
-| 2 | `/speckit-specify` | Writes the specification of the feature and its quality checklist. |
-| 3 | `/speckit-clarify` | Settles the decisions the specification leaves open, and writes the answers into it. |
+| 2 | `/speckit-specify` | Writes the specification of the feature and its quality checklist. It is run once for each specification. |
+| 3 | `/speckit-clarify` | Settles the decisions the specification leaves open, writes the answers into it, and confirms that the specification is closed. It runs at least once after the specification is written, and again after every update to it. |
 | 4 | `/speckit-plan` | Produces the plan, the research, the data model, the quickstart and the contracts. |
 | 5 | `/speckit-checklist` | Produces the checklists that act as unit tests for the requirements, one per domain of the feature. |
 | 6 | `/speckit-tasks` | Writes the tasks, in the order they are done, each one with its own scenarios. |
@@ -1182,6 +1185,41 @@ order shown, and a step MUST NOT begin before the previous one has closed.
   it reports that nothing remains to be built.
 - Every step of the flow MUST leave its result in the repository, so that the next
   step and any reviewer can read it.
+
+### The Clarification Requirement
+
+The clarification is not optional, and it is not a step that is run once and left
+behind.
+
+- The specification is written once, and a run of `/speckit-clarify` MUST follow it
+  before the specification goes to `/speckit-plan`.
+- Every update to a specification MUST be followed by a run of `/speckit-clarify`,
+  because an update can open a decision that nobody had noticed, and the clarification
+  is what finds it.
+- The specification MUST NOT go to `/speckit-plan` while a decision is open.
+- A clarification run that finds no open decision is still a valid run, and it is
+  recorded like any other.
+- The record of the clarification runs is part of the quality checklist of the
+  feature.
+
+The specification is written once, and from that moment the clarification is what
+confirms it:
+
+```text
+/speckit-specify  ->  /speckit-clarify  ->  /speckit-clarify (after each update)
+```
+
+- The clarification settles the decisions and, in the same run, confirms that the
+  specification holds together. The two duties belong to the same command, because
+  the run that finds an open decision is the run that has to fix it.
+- Every update to the specification is followed by a clarification run, and the
+  specification is not merged until that run reports that no decision is open.
+- The clarification MUST NOT decide a question on its own. A question that the
+  specification leaves open is taken to the person, and the answer is written into
+  the specification.
+- The rule for the agents is extended accordingly: an agent that changes a
+  specification MUST run the clarification before it reports the work as finished,
+  and MUST report the result of the run and its date.
 
 ### Order of Work
 
@@ -1203,23 +1241,23 @@ No specification is complete until it has been written and then closed. The clos
 gate is a requirement of this constitution and applies to every feature.
 
 - Every feature MUST have its specification written with the `/speckit-specify`
-  command. A specification that was written by hand, or that was carried over from
-  another feature, does not satisfy this gate.
-- Every change to an existing specification MUST be followed by a run of
-  `/speckit-specify` against that feature, before the change is merged. The run MUST
-  confirm that the specification still holds together: that it has no placeholder left
-  over, that no requirement contradicts another, that every requirement and every
-  measurable outcome is testable, and that the derived artifacts that depend on it —
-  the data model, the database contract, the HTTP contract, the quickstart, and the
+  command, and that command MUST be run once for each specification. A specification
+  that was written by hand, or that was carried over from another feature, does not
+  satisfy this gate.
+- From the moment the specification is written, the confirmation that it is closed
+  belongs to the clarification command. Every change to an existing specification
+  MUST be followed by a run of `/speckit-clarify` against that feature, before the
+  change is merged. The run MUST confirm that the specification still holds together:
+  that it has no placeholder left over, that no requirement contradicts another, that
+  every requirement and every measurable outcome is testable, that nothing promises
+  what nothing else delivers, and that the derived artifacts that depend on it — the
+  data model, the database contract, the HTTP contract, the quickstart, and the
   screens — say the same thing as the specification.
 - The run MUST be recorded. The specification quality checklist of the feature MUST
   state the date of the run, the questions that were answered in it, and the result of
   each item of the checklist.
-- A specification change that does not carry the result of a closure run MUST NOT be
-  merged.
-- The closure gate does not replace the clarification command. A specification whose
-  closure run finds an open decision MUST be taken through `/speckit-clarify`, and
-  the closure run is repeated until no open decision remains.
+- A specification change that does not carry the result of a clarification run MUST
+  NOT be merged.
 - The evidence of the gate is the checklist of the feature and the history of the
   repository, which MUST show the run for every specification change.
 
@@ -1424,6 +1462,8 @@ The constitution uses MAJOR.MINOR.PATCH:
 | Version | Date | Summary of the change |
 | --- | --- | --- |
 | 1.0.0 | 2026-12-22 | Initial adoption and ratification of the approved constitution: preamble (purpose, applicability, normative language, order of authority, principle index), twelve principles with enforceable rules, compliance evidence, and rationale, product scope covering the three cores, the roles, and the role toggle, technology and content constraints (architecture and code standards, API and data contracts, OWASP Top 10 control mapping, accessibility standard, design system rules, performance budgets, localization formats, observability and audit, domain vocabulary, version control and branch strategy), development workflow and quality gates (task authoring standard, order of work, testing strategy, code review standard, definition of done, release management, non-compliance handling), and governance (authority, responsibility, amendment procedure, versioning policy, compliance review, exceptions, related documents). |
+| 1.7.0 | 2026-12-22 | Corrected the model of the specification and the clarification: /speckit-specify is run once for each specification, and from the moment the specification is written the clarification is what confirms it. Every update to a specification is followed by a clarification run, and the specification is not merged until that run reports that no decision is open. The specification closure gate no longer asks for a second run of the specification command; it asks for the clarification run that confirms the specification holds together, with the same checks and the same record in the quality checklist. |
+| 1.6.0 | 2026-12-22 | Added the clarification requirement: every run of /speckit-specify MUST be followed by a run of /speckit-clarify before the specification goes to /speckit-plan, and every update to a specification MUST be followed by a clarification run as well, because an update can open a decision that nobody noticed. The specification MUST NOT go to the planning phase while a decision is open, and a clarification run that finds no open decision is still a valid run and is recorded like any other. The clarification and the closure run alternate, and the cycle ends with the closure run that reports no open decision, so that it can never loop forever. The clarification MUST NOT decide a question on its own. |
 | 1.5.0 | 2026-12-22 | Added the canonical flow of the project: the constitution, the specification, the clarification, the plan, the checklists, the tasks, the analysis, the implementation, and the convergence, in that order and with no other. The constitution is the only step that is not per feature. A step MUST NOT begin before the previous one has closed, the flow MAY be restarted at any point, and a feature is not done until the convergence reports that nothing remains to be built. |
 | 1.4.0 | 2026-12-22 | Added the specification closure gate: every feature MUST have its specification written with the /speckit-specify command, every change to a specification MUST be followed by a run of that command against the same feature before the change is merged, the run MUST be recorded in the specification quality checklist, a specification change without the result of a closure run MUST NOT be merged, and an open decision found by the run MUST be taken through /speckit-clarify. The rules for AI agents were extended so that an agent that changes a specification runs the closure gate and reports its result, and so that it never decides an open specification question on its own. |
 | 1.3.0 | 2026-12-22 | Added the design before implementation gate: the screens of a feature are produced and reviewed in Google Stitch from the approved specification and the approved design system before any interface code is written, the exported code is never treated as an implementation, the design system is synchronized with DESIGN.md in both themes, and the design exploration tool is recorded in the technology stack. |

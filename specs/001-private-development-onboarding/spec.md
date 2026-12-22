@@ -26,6 +26,11 @@ constitution. This specification, the code, and the identifiers are in English.
 
 - Q: How does the administrator designated at registration access the product for the first time? → A: The operator registers the administrator's account directly, in the same form: the full name, the email address and the password with its confirmation are asked for. The account is ready to sign in as soon as the registration is saved, and no invitation email is sent for this feature.
 - Q: The first answer to the question above was an invitation by email with a link to set the password. Why did it change? → A: The platform operator registers the first administrator face to face with the people of the private development, so the account is created complete at that moment and no email is needed. The invitation flow remains for residents and committee members, who are not in the same room as the administrator; that is a later feature.
+- Q: Does this feature include the screen where a person signs in? → A: No. The sign-in screen and the session belong to a separate feature. This feature delivers the account ready to be used, with its role already granted, and it does not measure anything that depends on signing in.
+- Q: Where do the municipality and the state of the private development come from? → A: From a closed catalogue of the municipalities of Mexico. The operator chooses the municipality from that catalogue, and the state follows from the chosen municipality, so the state is never written by hand and the same place is always recorded in the same way.
+- Q: What must the password of the first administrator meet besides its length? → A: At least eight characters, at least one uppercase letter, at least one number and at least one symbol. The form states these requirements before the operator writes anything, and the system refuses to save a password that does not meet them, explaining which requirement is missing without repeating the password.
+- Q: What is left in the system when the registration fails halfway? → A: Nothing. The private development and the account of the first administrator are created together or not at all. When any part of the registration fails, neither the account nor the private development is left behind, the operator is told in plain language that the registration was not completed, and the operator can try again without finding anything half created.
+- Q: Which time zone do the dates of a private development use? → A: The whole product uses the time zone of Mexico City. The operator is not asked about it, and every private development shows its dates in that time zone.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -33,22 +38,25 @@ constitution. This specification, the code, and the identifiers are in English.
 
 The platform operator signs in to Calzada App and registers a private development so
 that it can start operating on the platform. The operator enters the name of the
-private development or apartment building, its postal code, its municipality and its
-state, and states whether the structure is made of streets (a private development) or of
-floors (an apartment building). The street address is not asked for at this step; the
-first administrator completes it later from the private development. On submission, the
-private development is created, the account of the first administrator is created with
-the full name, the email address and the password the operator provides, and that
-person receives the administrator role for that private development and can sign in
-right away.
+private development or apartment building, its postal code and its municipality, which
+is chosen from a catalogue and which determines the state, and states whether the
+structure is made of streets (a private development) or of floors (an apartment
+building). The street address is not asked for at this step; the first administrator
+completes it later from the private development. On submission, the private development
+is created, the account of the first administrator is created with the full name, the
+email address and the password the operator provides, and that person receives the
+administrator role for that private development, ready to be used and without any
+further step.
 
 **Why this priority**: Nothing else in the product can exist without a private
 development. This is the smallest slice that produces real value: one private
 development exists and one person can administer it.
 
 **Independent Test**: Can be fully tested by registering one private development from
-a clean platform and confirming that the named administrator can sign in and see that
-private development, and delivering no other value on its own.
+a clean platform and confirming that the private development exists with its location
+and structure, that the account of the first administrator was created with the
+administrator role for it, and that the change appears in the audit trail, and
+delivering no other value on its own.
 
 **Acceptance Scenarios**:
 
@@ -59,19 +67,20 @@ private development, and delivering no other value on its own.
    the list of private developments.
 2. **Given** a platform operator is registering a private development, **When** the
    operator reaches the form, **Then** the form asks only for the name, the postal code,
-   the municipality, the state, the structure type, the full name of the first
-   administrator, the email address of that person, the password and the confirmation of
-   the password, and it does not ask for the street, the number, the interior or the
-   colony.
+   the municipality, the structure type, the full name of the first administrator, the
+   email address of that person, the password and the confirmation of the password, it
+   shows the state that corresponds to the chosen municipality without asking for it,
+   and it does not ask for the street, the number, the interior or the colony.
 3. **Given** a platform operator is registering a private development, **When** the
    operator provides the full name, the email address and the password of the first
    administrator, **Then** the account of that person is created and the administrator
    role for that private development is granted to that person, and to no other private
    development.
 4. **Given** a private development that was registered with its first administrator,
-   **When** that person signs in with the email address and the password that were
-   registered, **Then** the person sees the private development with the administrator
-   role and no other private development.
+   **When** the registration is confirmed, **Then** the account of that person exists
+   and already holds the administrator role for that private development and for no
+   other private development, and no further step is required of that person before
+   the account can be used.
 5. **Given** a private development already registered, **When** the operator tries to
    register another one with the same name and postal code, **Then** the system
    refuses it and explains in plain language that a private development with that name
@@ -81,7 +90,9 @@ private development, and delivering no other value on its own.
    postal code must have five digits.
 7. **Given** the operator is registering a private development, **When** the operator
    confirms the form, **Then** the operator sees the registered private development
-   with its name, postal code, municipality, state, and structure type.
+   with its name, postal code, municipality, the state that corresponds to the chosen
+   municipality, and structure type, and sees the administrator role granted with the
+   full name and the email address that were registered.
 
 ---
 
@@ -193,11 +204,20 @@ recorded.
 - What happens when the operator submits the registration form twice by accident? Only
   one private development is created, and the operator is taken to that private
   development rather than to a duplicate.
+- What happens when a municipality of Mexico is not in the catalogue? The system refuses
+  to save and explains that the municipality is not one of the available ones, so that
+  the operator can choose it from the list instead of writing it.
+- What happens when the catalogue and the country change over time? A private
+  development that was registered keeps the municipality and the state it was
+  registered with, even if the catalogue changes later.
 - What happens when the two passwords written in the form do not match? The system
   refuses to save, states that the passwords do not match, and asks the operator to
   write them again.
-- What happens when the password is too short or too simple? The system refuses to save
-  and explains the minimum the password must meet, without repeating the password.
+- What happens when the password does not meet the requirements? The system refuses to
+  save and states which requirement is missing, without repeating the password.
+- What happens when the operator writes a password in a field that is not the password
+  field? The system never stores it, and it never appears in the errors or in the
+  records of the change.
 - What happens when the operator writes a password in a field that is not the password
   field? The system never stores it, and it never appears in the errors or in the
   records of the change.
@@ -212,9 +232,9 @@ recorded.
 - **FR-001**: The platform MUST allow an authorized platform operator to register a new
   private development.
 - **FR-002**: The registration MUST capture the name of the private development, its
-  postal code, its municipality, its state, and its structure type, together with the
-  full name, the email address and the password of the first administrator. It MUST NOT
-  request the street, the number, the interior or the colony at this step.
+  postal code, its municipality, and its structure type, together with the full name,
+  the email address and the password of the first administrator. It MUST NOT request the
+  street, the number, the interior or the colony at this step.
 - **FR-003**: The structure type MUST be exactly one of: private development made of
   streets, or apartment building made of floors.
 - **FR-004**: The postal code MUST be validated as exactly five digits before the
@@ -272,11 +292,25 @@ recorded.
   to that existing account and MUST explain the situation in plain language.
 - **FR-025**: The system MUST NOT write the password in any log, error message, record
   of the change, or any place a person who is not the administrator can read it.
-- **FR-026**: The password MUST meet a minimum of eight characters and MUST NOT be
-  stored, written down or sent anywhere in plain text; it MUST be held only by the
-  sign-in service that protects it.
+- **FR-026**: The password MUST meet a minimum of eight characters and MUST contain at
+  least one uppercase letter, at least one number and at least one symbol. The system
+  MUST refuse to save a password that does not meet these requirements and MUST explain
+  which requirement is missing. The password MUST NOT be stored, written down or sent
+  anywhere in plain text; it MUST be held only by the sign-in service that protects it.
 - **FR-027**: The full name of the first administrator MUST NOT be empty and MUST NOT
   exceed 120 characters, and MUST be recorded together with the account.
+- **FR-028**: The municipality MUST be chosen from a closed catalogue of the
+  municipalities of Mexico, and the state MUST be the one that corresponds to the chosen
+  municipality. The operator MUST NOT write the state by hand.
+- **FR-029**: The registration MUST refuse to save when the municipality is not part of
+  the catalogue, and MUST explain in plain language that the municipality is not one of
+  the ones available.
+- **FR-030**: The registration MUST create the private development and the account of
+  the first administrator as a single action: when any part of it fails, neither the
+  account nor the private development is left behind, the operator is told that the
+  registration was not completed, and no half-created record remains.
+- **FR-031**: Every date and moment of the product MUST be shown in the time zone of
+  Mexico City, and the operator MUST NOT be asked to choose a time zone.
 
 ### Key Entities
 
@@ -303,6 +337,8 @@ recorded.
 
 The following belong to later features and MUST NOT be built as part of this one:
 
+- The sign-in screen, the session, and the way a person recovers a forgotten
+  password.
 - Amenities, charge concepts, expense concepts, and the committee role catalogue.
 - Invitations to residents and to committee members.
 - The residents' by-laws (reglamento vecinal).
@@ -318,9 +354,10 @@ The following belong to later features and MUST NOT be built as part of this one
 
 - **SC-001**: A platform operator completes the registration of a private development,
   including the first administrator, in under 3 minutes without external help.
-- **SC-002**: The first administrator can sign in with the email address and the
-  password given at registration, and see the name, location and structure of their
-  private development, within 60 seconds of the registration.
+- **SC-002**: Within 60 seconds of the registration, the account of the first
+  administrator exists, holds the administrator role for the private development that
+  was just registered, and holds no role in any other private development, and the
+  private development shows its name, location and structure.
 - **SC-003**: 100% of attempts to register a duplicate street name or duplicate floor
   number within the same private development are refused with a message that names the
   conflicting element.
@@ -360,15 +397,28 @@ The following belong to later features and MUST NOT be built as part of this one
 - The operator and the first administrator agree on the password outside the product.
   The person may change it later, and the change of password belongs to a later
   feature.
+- The password requirements are stated in the interface before the operator writes the
+  password, so that the person knows the rules before choosing the password and not
+  after being refused.
 - The sign-in service stores the password in protected form and never returns it, so
   the product never keeps a copy of it in plain text.
 - The identity of the person signing in is provided by the platform's sign-in
   mechanism, which is decided together with the technology stack.
+- The screen where the operator signs in belongs to a separate feature. This feature
+  depends on that one being available, because the registration form is only reachable
+  once the operator has signed in.
 - A private development always has exactly one structure type, chosen at registration
   and never changed afterwards.
 - Streets and floors are optional at registration: a private development may exist
   before its structure is complete.
-- Postal codes are Mexican five-digit codes and are stored as five characters.
+- Postal codes are Mexican five-digit codes and are stored as five characters. The
+  postal code is checked for its shape only; it is not matched against the catalogue
+  of municipalities.
+- The catalogue of municipalities of Mexico is part of the product data and is
+  maintained by the operating company. Every municipality in the catalogue belongs to
+  exactly one state, and the state of a private development is never written by hand.
+- The whole product shows dates in the time zone of Mexico City. No private
+  development chooses its own time zone.
 - Addresses are captured with the fields a Mexican address needs: street, number,
   interior, colony, municipality, and state, of which the postal code, street, number,
   colony, municipality, and state are required.

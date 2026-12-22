@@ -25,7 +25,7 @@ single typed dictionary.
 
 **Primary Dependencies**: next 16 (App Router, Turbopack default), react 19, @supabase/supabase-js, @supabase/ssr, @tanstack/react-query 5, @tanstack/react-table 8, tailwindcss 4, shadcn/ui (React 19 and Tailwind v4 compatible), react-hook-form, zod, date-fns
 
-**Storage**: PostgreSQL through Supabase (private development, structure elements, role assignments, audit trail); Supabase Storage for the residents' by-laws and logos in later features
+**Storage**: PostgreSQL through Supabase (private development, structure elements, role assignments, catalogue of municipalities, audit trail); Supabase Storage for the residents' by-laws and logos in later features
 
 **Testing**: Vitest 4 with Testing Library for unit and component tests; Playwright for end-to-end flows and the automated accessibility scan through axe
 
@@ -37,7 +37,7 @@ single typed dictionary.
 
 **Constraints**: Mexican Spanish interface with English code; WCAG 2.1 AA; isolation between private developments enforced in the database; money as exact decimals; free-tier hosting (Vercel Hobby and Supabase free tier) during the first stages; a single maintainer, so the operational surface must stay small
 
-**Scale/Scope**: One private development per tenant, a first feature of 4 user stories, 27 functional requirements and roughly 12 screens; expected to grow to 200 streets or floors per private development in the first release
+**Scale/Scope**: One private development per tenant, a first feature of 4 user stories, 31 functional requirements and roughly 12 screens; expected to grow to 200 streets or floors per private development in the first release
 
 ## Constitution Check
 

@@ -193,6 +193,22 @@ what was chosen, why, and what was evaluated and rejected, as required by princi
   for this feature and the specification now asks for the account to be ready as soon as
   the registration is saved).
 
+## Decision 14 - The catalogue of municipalities is part of the product data
+
+- **Decision**: The municipalities of Mexico are held in a catalogue table with the
+  state each municipality belongs to. The registration form reads that catalogue, and
+  the state is written by the database, never by the client.
+- **Rationale**: The municipality and the state of a private development are the
+  grouping every later report and filter uses. When they are free text, the same
+  place ends up written in several ways and the reports by state come out wrong.
+  The catalogue is small, it changes rarely, and it is read by everybody and written
+  only by the operating company.
+- **Alternatives considered**: Free text for both (rejected: the same place can be
+  recorded in several ways); a catalogue of states with a free-text municipality
+  (rejected: it leaves the field that matters most unconstrained); an external
+  postal-code service (rejected: it adds a paid dependency and a rate limit for a
+  lookup that changes once in a while).
+
 ## Open questions carried forward
 
 - The monthly report generation will use Supabase cron and edge functions; it belongs
@@ -201,3 +217,6 @@ what was chosen, why, and what was evaluated and rejected, as required by princi
   invitations to residents and to committee members belong to a later feature.
 - The surcharge calculation rules remain configurable per private development and are
   tracked as an open question in the constitution.
+- The catalogue of municipalities needs a way to be updated, since Mexico's
+  municipalities change over time. The shape of that update belongs to the planning
+  phase.

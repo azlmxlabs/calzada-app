@@ -38,6 +38,11 @@ where a gap was found, the specification was corrected before this checklist was
 written. No item required more than one correction pass, and no clarification request
 had to be raised.
 
+A second validation run was made on 2026-12-22, after a clarification session of
+five questions. The five questions closed real gaps that the first pass had left, and
+each answer was written into the specification and into the contracts that depend on
+it. All sixteen items still pass.
+
 Findings and how they were resolved:
 
 - Implementation detail: an earlier draft of the requirements described the private
@@ -66,6 +71,24 @@ Findings and how they were resolved:
 - Consistency: the measurable outcomes are now numbered in a single sequence, and the
   separator between the functional requirements and the key entities was restored, so
   that the document reads in the order of the template.
+- The sign-in screen was measured but never built by this feature. The clarification
+  session settled that the sign-in belongs to a separate feature, so the scenario and
+  the measurable outcome were rewritten to state what this feature actually delivers:
+  the account exists and already holds the role. The sign-in screen and the recovery
+  of a forgotten password were added to the Out of Scope section.
+- The municipality and the state were requested as free text with no rule about where
+  they came from. The session settled that the municipality comes from a closed
+  catalogue of the municipalities of Mexico and that the state follows from it, so the
+  state is never written by hand.
+- An edge case promised a rule for a password that was too simple, but no requirement
+  stated that rule. The session settled the rule: at least eight characters, one
+  uppercase letter, one number and one symbol, and the requirement was written down.
+- The registration creates the account and the private development in two steps, and
+  nothing said what was left behind when one of them failed. The session settled that
+  it is all or nothing, and a requirement states it.
+- The time zone existed in the data model and decided how the dates are shown, but the
+  specification never mentioned it. The session settled that the whole product uses
+  the time zone of Mexico City and that the operator is never asked about it.
 
 ## Notes
 

@@ -40,7 +40,7 @@ the screens of a feature:
 |---|---|---|---|---|
 | Administración de la privada — Privada del Roble | Desktop | Light | screens/e9290e7b567c4ef9bb4222ec4040431d | docs/design/screens/02-administracion-de-la-privada |
 | Administración de la privada — Privada del Roble (Móvil) | Mobile | Dark | screens/374f7807382e452bafffdc5623ab1dd0 | docs/design/screens/03-administracion-movil-tema-oscuro |
-| Alta de nueva privada | Desktop | Light | screens/8d70a8b596b14af3a7227dc8e93cde39 | docs/design/screens/04-alta-nueva-privada |
+| Alta de nueva privada | Desktop | Light | screens/8a493d8306a74f53a006be0d67f3dae1 | docs/design/screens/04-alta-nueva-privada |
 
 Each artifact folder holds the exported HTML and the screenshot, so the screen can be
 reviewed without opening Stitch.

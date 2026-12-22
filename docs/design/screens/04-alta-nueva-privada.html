@@ -116,7 +116,7 @@
             </label>
 <input class="block w-full rounded-lg border-outline-variant bg-surface-container-lowest text-on-surface placeholder:text-outline text-sm px-3.5 py-2.5 focus:border-primary-container focus:ring-primary-container transition-colors" id="nombre" name="nombre" placeholder="Privada del Roble" required="" type="text"/>
 </div>
-<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
 <div>
 <label class="block text-sm font-medium text-on-surface mb-1.5" for="codigo_postal">
                 Código postal
@@ -130,18 +130,7 @@
 <span>El código postal debe tener cinco dígitos</span>
 </p>
 </div>
-<div>
-<label class="block text-sm font-medium text-on-surface mb-1.5" for="municipio">
-                Municipio
-              </label>
-<input class="block w-full rounded-lg border-outline-variant bg-surface-container-lowest text-on-surface placeholder:text-outline text-sm px-3.5 py-2.5 focus:border-primary-container focus:ring-primary-container transition-colors" id="municipio" name="municipio" placeholder="Álvaro Obregón" required="" type="text"/>
-</div>
-<div>
-<label class="block text-sm font-medium text-on-surface mb-1.5" for="estado">
-                Estado
-              </label>
-<input class="block w-full rounded-lg border-outline-variant bg-surface-container-lowest text-on-surface placeholder:text-outline text-sm px-3.5 py-2.5 focus:border-primary-container focus:ring-primary-container transition-colors" id="estado" name="estado" placeholder="Ciudad de México" required="" type="text"/>
-</div>
+<div><label class="block text-sm font-medium text-on-surface mb-1.5" for="municipio">Municipio</label><select class="block w-full rounded-lg border-outline-variant bg-surface-container-lowest text-on-surface text-sm px-3.5 py-2.5 focus:border-primary-container focus:ring-primary-container transition-colors" id="municipio" name="municipio" required=""><option selected="" value="Álvaro Obregón">Álvaro Obregón</option><option value="Benito Juárez">Benito Juárez</option><option value="Coyoacán">Coyoacán</option><option value="Miguel Hidalgo">Miguel Hidalgo</option></select><p class="mt-1.5 text-xs text-on-surface-variant" id="municipio-help">Se elige de un catálogo de municipios de México</p><p class="mt-1 text-xs text-on-surface-variant" id="estado-readonly">Estado: Ciudad de México</p></div>
 </div>
 </fieldset>
 <!-- Sección 2: Estructura -->
@@ -195,9 +184,7 @@
               Contraseña
             </label>
 <input aria-describedby="contrasena-help" class="block w-full rounded-lg border-outline-variant bg-surface-container-lowest text-on-surface placeholder:text-outline text-sm px-3.5 py-2.5 focus:border-primary-container focus:ring-primary-container transition-colors" id="contrasena" name="contrasena" placeholder="Mínimo 8 caracteres" required="" type="password"/>
-<p class="mt-1.5 text-xs text-on-surface-variant" id="contrasena-help">
-              Mínimo 8 caracteres
-            </p>
+<p class="mt-1.5 text-xs text-on-surface-variant" id="contrasena-help">Mínimo 8 caracteres, 1 mayúscula, 1 número y 1 símbolo</p>
 </div>
 <div>
 <label class="block text-sm font-medium text-on-surface mb-1.5" for="confirmar_contrasena">

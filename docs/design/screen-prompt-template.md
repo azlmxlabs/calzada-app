@@ -53,18 +53,21 @@ Context: the person who operates the platform registers a private development an
 designates its first administrator. It is the first screen of the product, with no
 navigation.
 
-Data requested: name, postal code, municipality, state, structure type, and the data of
-the first administrator: full name, email address, password and password confirmation.
-The street, the number, the interior and the colony are NOT requested, and the prompt
-says so explicitly.
+Data requested: name, postal code, municipality chosen from a catalogue, structure
+type, and the data of the first administrator: full name, email address, password and
+password confirmation. The state is NOT requested: it is shown as derived from the
+chosen municipality. The street, the number, the interior and the colony are NOT
+requested, and the prompt says so explicitly.
 
 Structure: header with the title and a supporting line; a single column form in a
-centred white card; section 1 with name, postal code and the address fields; section 2
-with the two structure options, each with a title and a description; section 3 with the
-full name, the email address, the password and the confirmation of the password of the
-first administrator, with the password fields masked and with the requirement of at
-least eight characters written under them; the primary action at the right; and a soft
-red message under the postal code.
+centred white card; section 1 with name, postal code and the municipality as a
+dropdown that carries the line "Se elige de un catálogo de municipios de México" and
+the read-only line "Estado: <state>"; section 2 with the two structure options, each
+with a title and a description; section 3 with the full name, the email address, the
+password and the confirmation of the password of the first administrator, with the
+password fields masked and with the requirements "Mínimo 8 caracteres, 1 mayúscula, 1
+número y 1 símbolo" and "Las contraseñas deben coincidir" written under them; the
+primary action at the right; and a soft red message under the postal code.
 
 ### 2. Administración de la privada (desktop, light)
 

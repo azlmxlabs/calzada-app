@@ -38,9 +38,9 @@ platform.
 | id | identifier | Generated automatically; never shown in a readable form and never sequential |
 | name | text | Required; trimmed; between 1 and 120 characters |
 | postal_code | text | Required; exactly five digits |
-| location | structured value | Required at registration: municipality, state. Completed later by the administrator: street, number, interior, colony |
+| location | structured value | Required at registration: municipality, chosen from a closed catalogue of the municipalities of Mexico, and the state that corresponds to it. Completed later by the administrator: street, number, interior, colony |
 | structure_type | enumeration | Required; exactly one of: private development made of streets, or apartment building made of floors; never changes after registration |
-| time_zone | text | Required; decides how dates are displayed to the people of this private development |
+| time_zone | text | Required; fixed for the whole product to the time zone of Mexico City; the operator never chooses it |
 | created_at / updated_at | moment in time | Recorded automatically in UTC |
 | created_by | person | The platform operator who registered it |
 
@@ -48,6 +48,11 @@ Validation rules from the specification:
 
 - FR-002: the street, the number, the interior and the colony are not requested at
   registration; they are completed later by the administrator.
+- FR-028 and FR-029: the municipality comes from a closed catalogue of the
+  municipalities of Mexico, and the state follows from it; a municipality outside the
+  catalogue is refused.
+- FR-030: the private development and the account of the first administrator are
+  created as a single action; when any part of it fails, neither is left behind.
 - FR-004: the postal code must be exactly five digits.
 - FR-005: the name must not be empty and must not exceed 120 characters.
 - FR-006: a private development cannot repeat the combination of name and postal code.
@@ -121,12 +126,14 @@ name and the link to the private development.
 | full_name | text | Required; trimmed; between 1 and 120 characters |
 | created_at | moment in time | Recorded automatically in UTC |
 
-Validation rules: FR-007, FR-023, FR-024, FR-025, FR-026 and FR-027. The password never
-reaches the tables of the product: it is handed to the sign-in service, which stores
-it in protected form and never returns it. The confirmation of the password is checked
-in the form and never sent anywhere. When the email address already belongs to an
-existing account, the existing account is used, its password is not changed, and only
-the role assignment is added.
+Validation rules: FR-007, FR-023, FR-024, FR-025, FR-026, FR-027 and FR-030. The
+password never reaches the tables of the product: it is handed to the sign-in service,
+which stores it in protected form and never returns it. The confirmation of the
+password is checked in the form and never sent anywhere. The password must have at
+least eight characters, one uppercase letter, one number and one symbol. When the
+email address already belongs to an existing account, the existing account is used, its
+password is not changed, and only the role assignment is added. If any part of the
+registration fails, neither the account nor the private development is left behind.
 
 ## Audit record
 

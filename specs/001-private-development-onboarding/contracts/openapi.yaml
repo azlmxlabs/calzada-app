@@ -51,7 +51,7 @@ paths:
         '422':
           description: |
             The information of the first administrator is not valid, for example the two
-            passwords do not match.
+            passwords do not match or the password does not meet the requirements.
           content:
             application/json:
               schema:
@@ -62,6 +62,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+  /municipalities:
+    get:
+      summary: List the municipalities of Mexico that the catalogue holds
+      description: |
+        The closed catalogue used by the registration form and by the correction of
+        the address. Every municipality carries the state it belongs to.
+      operationId: listMunicipalities
+      responses:
+        '200':
+          description: The municipalities of the catalogue
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Municipality'
   /private-developments/current:
     get:
       summary: Read the private development of the signed in administrator
@@ -286,12 +302,29 @@ components:
       bearerFormat: JWT
       description: The session token issued by Supabase Auth.
   schemas:
+    Municipality:
+      type: object
+      description: |
+        A municipality of Mexico, taken from the closed catalogue of the product. The
+        state is not written by hand: it follows from the municipality.
+      required: [id, name, state]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          examples: ['Álvaro Obregón']
+        state:
+          type: string
+          examples: ['Ciudad de México']
     Location:
       type: object
       description: | 
         The location of the private development. At registration only the municipality
-        and the state are requested; the street, the number, the interior and the
-        colony are completed later by the administrator.
+        and its state are recorded, and the state follows from the chosen
+        municipality; the street, the number, the interior and the colony are
+        completed later by the administrator.
       required: [municipality, state]
       properties:
         municipality:
@@ -321,7 +354,7 @@ components:
       required:
         - name
         - postalCode
-        - location
+        - municipalityId
         - structureType
         - firstAdministratorFullName
         - firstAdministratorEmail
@@ -337,8 +370,13 @@ components:
           type: string
           pattern: '^[0-9]{5}$'
           examples: ['06700']
-        location:
-          $ref: '#/components/schemas/Location'
+        municipalityId:
+          type: string
+          format: uuid
+          description: |
+            The municipality of the private development, taken from the catalogue. The
+            state follows from it and is never sent by the client.
+          examples: ['6f1c2a3e-8b4d-4f7a-9c1e-2d3b5a7e9f01']
         structureType:
           type: string
           enum: [private_development, apartment_building]
@@ -361,10 +399,12 @@ components:
           format: password
           writeOnly: true
           minLength: 8
+          pattern: '^(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).+$'
           description: |
-            The password of the first administrator, at least eight characters. It is
-            write only and is never returned.
-          examples: ['Privada2026']
+            The password of the first administrator: at least eight characters, with at
+            least one uppercase letter, at least one number and at least one symbol. It
+            is write only and is never returned.
+          examples: ['Privada2026!']
         firstAdministratorPasswordConfirmation:
           type: string
           format: password
@@ -373,7 +413,7 @@ components:
           description: |
             The same password, written again. When the two entries do not match, the
             registration is refused. The field is write only and is never returned.
-          examples: ['Privada2026']
+          examples: ['Privada2026!']
     UpdatePrivateDevelopmentRequest:
       type: object
       description: |

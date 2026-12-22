@@ -6,14 +6,26 @@
 -- shape of the data and for the isolation between private developments, which the
 -- constitution requires to be enforced by construction.
 --
--- The registration captures the name, the postal code, the municipality and the state.
--- The street, the number, the interior and the colony are completed later by the
--- administrator from Editar datos, so only the municipality and the state are required
--- in the location.
+-- The registration captures the name, the postal code and the municipality. The
+-- municipality is chosen from a closed catalogue of the municipalities of Mexico, and
+-- the state follows from it, so the state is never written by hand. The street, the
+-- number, the interior and the colony are completed later by the administrator from
+-- Editar datos. The whole product shows dates in the time zone of Mexico City.
 
 create extension if not exists pgcrypto;
 
 create type public.structure_type as enum ('private_development', 'apartment_building');
+
+-- The closed catalogue of the municipalities of Mexico. Every municipality belongs to
+-- exactly one state, so the state of a private development is never written by hand.
+create table public.municipalities (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  state text not null,
+  constraint municipalities_name_state_unique unique (lower(btrim(name)), state)
+);
+
+create index municipalities_state_idx on public.municipalities (state);
 
 create type public.app_role as enum (
   'administrator',
@@ -29,6 +41,8 @@ create table public.private_developments (
   address jsonb not null,
   structure_type public.structure_type not null,
   time_zone text not null default 'America/Mexico_City',
+  -- FR-031: the time zone is fixed for the whole product and is never chosen.
+  constraint private_developments_time_zone_fixed check (time_zone = 'America/Mexico_City'),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   created_by uuid references auth.users (id) on delete set null,
@@ -151,11 +165,18 @@ $$;
 
 -- Isolation. Every table that belongs to a private development is readable and
 -- writable only by the people who hold a role on it.
+alter table public.municipalities enable row level security;
 alter table public.private_developments enable row level security;
 alter table public.streets enable row level security;
 alter table public.floors enable row level security;
 alter table public.role_assignments enable row level security;
 alter table public.audit_records enable row level security;
+
+-- The catalogue of municipalities is read by every signed in person, because the
+-- registration form and the correction of the address both need it.
+create policy municipalities_select on public.municipalities
+  for select to authenticated
+  using (true);
 
 create policy private_developments_select on public.private_developments
   for select to authenticated
@@ -302,7 +323,8 @@ create or replace function public.create_private_development (
   private_development_address jsonb,
   private_development_structure_type public.structure_type,
   first_administrator_user_id uuid,
-  first_administrator_full_name text
+  first_administrator_full_name text,
+  private_development_municipality_id uuid
 )
 returns public.private_developments
 language plpgsql
@@ -311,17 +333,36 @@ set search_path = public
 as $$
 declare
   created public.private_developments;
+  chosen_municipality text;
+  chosen_state text;
 begin
   if not public.is_platform_operator() then
     raise exception 'not_authorized' using errcode = 'insufficient_privilege';
   end if;
+
+  -- FR-028 and FR-029: the municipality comes from the catalogue and the state
+  -- follows from it.
+  if private_development_municipality_id is null
+     or not exists (
+       select 1 from public.municipalities
+       where id = private_development_municipality_id
+     ) then
+    raise exception 'municipality_not_in_catalogue' using errcode = 'check_violation';
+  end if;
+
+  select name, state into chosen_municipality, chosen_state
+  from public.municipalities
+  where id = private_development_municipality_id;
 
   insert into public.private_developments (
     name, postal_code, address, structure_type, created_by
   ) values (
     btrim(private_development_name),
     private_development_postal_code,
-    private_development_address,
+    private_development_address || jsonb_build_object(
+      'municipality', chosen_municipality,
+      'state', chosen_state
+    ),
     private_development_structure_type,
     auth.uid()
   )

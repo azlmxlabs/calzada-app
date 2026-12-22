@@ -55,8 +55,9 @@ code belongs to the task phase and to the implementation phase.
    supabase db reset --linked
    ```
 
-   The seed creates two private developments, two administrators with different roles,
-   streets, floors and audit records. No real resident data is ever used.
+   The seed creates the catalogue of municipalities, two private developments, two
+   administrators with different roles, streets, floors and audit records. No real
+   resident data is ever used.
 
 6. Start the application.
 
@@ -85,12 +86,29 @@ matter of opinion.
 ### Registering a private development
 
 - Sign in as the platform operator and register Privada del Roble with postal code
-  06700, the structure type private development, and the first administrator María
-  Fernanda López with her email address and a password.
-- Expected: the private development appears in the list, and the first administrator
-  can sign in with that password and see it.
+  06700, the municipality Alvaro Obregon chosen from the catalogue, the structure type
+  private development, and the first administrator María Fernanda López with her email
+  address and a password that has at least eight characters, one uppercase letter, one
+  number and one symbol.
+- Expected: the private development appears in the list with the state that corresponds
+  to the chosen municipality, and the account of the first administrator exists with the
+  administrator role for that private development.
 - Evidence: the end-to-end test create-private-development, and the audit trail row
   written by the database trigger.
+
+### Refusing a password that does not meet the requirements
+
+- Register a private development with a password of seven characters.
+- Expected: the system refuses to save and explains which requirement is missing.
+- Evidence: the unit test of the registration schema.
+
+### Refusing a municipality outside the catalogue
+
+- Try to register a private development with a municipality that is not in the
+  catalogue.
+- Expected: the system refuses to save and explains that the municipality is not one of
+  the available ones.
+- Evidence: the unit test of the registration schema and the database constraint.
 
 ### Refusing a password that does not match
 

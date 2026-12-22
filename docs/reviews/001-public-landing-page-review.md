@@ -146,6 +146,32 @@ Three tasks of the feature need people, not code, and they are still open in
   The configuration of the deployment is in `vercel.json`; the address, and the access
   to the account, are the company's.
 
+## The convergence of the implementation
+
+The implementation was assessed against the specification, the plan and the tasks
+once the change was merged, and two gaps were found. Both are closed.
+
+### The clip started again by itself after the person stopped it
+
+The clip started after the first interaction of the person, but the listener that
+starts it stayed alive for every kind of interaction, so a person who stopped the
+clip saw it start again with the next key press or the next scroll. That contradicts
+FR-009, which asks the movement to be stoppable, and FR-010, which makes the visible
+control the way the person stops it.
+
+The regression scenario is `tests/e2e/landing-clip.spec.ts`: it pauses the clip and
+then interacts with the page again, and it failed before the correction and passes
+after it. The clip now starts once and never again by itself, and the control appears
+only while the clip is playing or after the person stopped it, so it always states
+the action it performs.
+
+### Two spacings of the page were not tokens of DESIGN.md
+
+The page used a spacing of 40 pixels and a spacing of 64 pixels that DESIGN.md did
+not declare, so those two values came from the default scale of the framework and
+not from the design system. DESIGN.md and the theme file now declare `space-10` and
+`space-16`, and the value that the page renders does not change.
+
 ## Known risk, accepted knowingly
 
 The two actions can be pressed and nothing happens. A visitor may read the page as

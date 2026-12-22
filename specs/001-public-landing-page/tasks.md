@@ -292,3 +292,13 @@ T042 (the narrow screen), T043 (the reduced motion) and T044 (the shared link)
 Every task is done on its own branch, travels through a pull request with a squash
 merge, and the review record states that the author performed the review against
 every quality gate.
+
+---
+
+## Phase 8: Convergence
+
+**Purpose**: The work that the convergence of the implementation against the
+specification, the plan and the tasks found still open.
+
+- [X] T059 Make the clip of the header obey the control of the person: the clip starts only once, after the first interaction, it never starts again by itself after the person stops it, and the control appears only while the clip is playing or after the person stopped it, so that the control always states the action it performs — `features/landing/video/header-clip.tsx`, `tests/e2e/landing-clip.spec.ts` (partial, FR-009, FR-010)
+- [X] T060 Add to DESIGN.md and to the theme file the two spacing values that the page uses and that the design system does not declare, so that every spacing of the page comes from a token of DESIGN.md — `DESIGN.md`, `styles/globals.css` (partial, Constitution design system rules)

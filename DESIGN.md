@@ -113,27 +113,29 @@ Rules:
 
 ## Spacing, radius, elevation and motion
 
-| Token           | Value                              | Used for                            |
-| --------------- | ---------------------------------- | ----------------------------------- |
-| space-1         | 4px                                | Gap between a label and its field   |
-| space-2         | 8px                                | Gap between related elements        |
-| space-3         | 12px                               | Gap inside a compact component      |
-| space-4         | 16px                               | Default padding of cards and panels |
-| space-6         | 24px                               | Gap between form sections           |
-| space-8         | 32px                               | Padding of a page section           |
-| space-12        | 48px                               | Padding of a major block            |
-| radius-sm       | 4px                                | Badges, small tags                  |
-| radius-md       | 6px                                | Inputs and buttons                  |
-| radius-lg       | 8px                                | Cards and panels                    |
-| radius-xl       | 12px                               | Dialogs and sheets                  |
-| radius-full     | 9999px                             | Avatars and pills                   |
-| elevation-sm    | 0 1px 2px rgba(15, 23, 42, 0.06)   | Resting cards                       |
-| elevation-md    | 0 4px 12px rgba(15, 23, 42, 0.08)  | Hover and dropdowns                 |
-| elevation-lg    | 0 12px 32px rgba(15, 23, 42, 0.12) | Dialogs and sheets                  |
-| motion-fast     | 120ms                              | Hover and focus feedback            |
-| motion-base     | 200ms                              | Panels and menus                    |
-| motion-slow     | 320ms                              | Sheets and dialogs                  |
-| easing-standard | cubic-bezier(0.2, 0, 0, 1)         | Every transition                    |
+| Token           | Value                              | Used for                                        |
+| --------------- | ---------------------------------- | ----------------------------------------------- |
+| space-1         | 4px                                | Gap between a label and its field               |
+| space-2         | 8px                                | Gap between related elements                    |
+| space-3         | 12px                               | Gap inside a compact component                  |
+| space-4         | 16px                               | Default padding of cards and panels             |
+| space-6         | 24px                               | Gap between form sections                       |
+| space-8         | 32px                               | Padding of a page section                       |
+| space-10        | 40px                               | Distance between a section and its closing line |
+| space-12        | 48px                               | Padding of a major block                        |
+| space-16        | 64px                               | Vertical padding of a section on a wide screen  |
+| radius-sm       | 4px                                | Badges, small tags                              |
+| radius-md       | 6px                                | Inputs and buttons                              |
+| radius-lg       | 8px                                | Cards and panels                                |
+| radius-xl       | 12px                               | Dialogs and sheets                              |
+| radius-full     | 9999px                             | Avatars and pills                               |
+| elevation-sm    | 0 1px 2px rgba(15, 23, 42, 0.06)   | Resting cards                                   |
+| elevation-md    | 0 4px 12px rgba(15, 23, 42, 0.08)  | Hover and dropdowns                             |
+| elevation-lg    | 0 12px 32px rgba(15, 23, 42, 0.12) | Dialogs and sheets                              |
+| motion-fast     | 120ms                              | Hover and focus feedback                        |
+| motion-base     | 200ms                              | Panels and menus                                |
+| motion-slow     | 320ms                              | Sheets and dialogs                              |
+| easing-standard | cubic-bezier(0.2, 0, 0, 1)         | Every transition                                |
 
 - Every interactive element is at least 44 by 44 pixels when it is the only way to
   reach an action.

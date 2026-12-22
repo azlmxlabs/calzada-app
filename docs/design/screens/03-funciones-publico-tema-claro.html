@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+
+<html lang="es-MX"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Funciones — Calzada App</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed-dim": "#accdc8",
+            "inverse-on-surface": "#f0f1f1",
+            "inverse-primary": "#80d5cb",
+            "surface": "#f9f9f9",
+            "surface-container-high": "#e8e8e8",
+            "tertiary-container": "#9c573a",
+            "primary-fixed-dim": "#80d5cb",
+            "surface-bright": "#f9f9f9",
+            "outline": "#6e7977",
+            "surface-tint": "#006a63",
+            "secondary-fixed": "#c8e9e4",
+            "on-surface": "#1a1c1c",
+            "on-tertiary-fixed-variant": "#72361b",
+            "on-surface-variant": "#3e4947",
+            "error": "#ba1a1a",
+            "error-container": "#ffdad6",
+            "on-primary-container": "#a3faef",
+            "on-secondary-container": "#4a6864",
+            "surface-dim": "#dadada",
+            "surface-variant": "#e2e2e2",
+            "on-tertiary-container": "#ffe5db",
+            "on-error-container": "#93000a",
+            "on-primary": "#ffffff",
+            "primary-container": "#0f766e",
+            "surface-container": "#eeeeee",
+            "tertiary": "#7f4025",
+            "on-background": "#1a1c1c",
+            "surface-container-low": "#f3f3f4",
+            "tertiary-fixed-dim": "#ffb598",
+            "surface-container-highest": "#e2e2e2",
+            "primary": "#005c55",
+            "outline-variant": "#bdc9c6",
+            "on-secondary-fixed": "#00201d",
+            "on-secondary-fixed-variant": "#2e4c48",
+            "secondary": "#466460",
+            "on-error": "#ffffff",
+            "on-secondary": "#ffffff",
+            "on-primary-fixed-variant": "#00504a",
+            "on-tertiary-fixed": "#370e00",
+            "on-primary-fixed": "#00201d",
+            "background": "#f9f9f9",
+            "inverse-surface": "#2f3131",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-fixed": "#ffdbce",
+            "primary-fixed": "#9cf2e8",
+            "secondary-container": "#c5e6e1",
+            "on-tertiary": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": ["Inter"],
+            "display": ["Inter"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest dark:bg-inverse-surface text-on-surface dark:text-inverse-on-surface min-h-screen flex flex-col antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<header class="sticky top-0 z-30 w-full bg-surface-container-lowest dark:bg-inverse-surface shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-4 md:px-8 h-16">
+<div class="flex items-center gap-2.5">
+<span aria-hidden="true" class="w-3 h-3 rounded-sm bg-primary-container inline-block shrink-0"></span>
+<span class="text-xl font-bold tracking-tight text-on-surface dark:text-inverse-on-surface font-headline">Calzada App</span>
+</div>
+<button class="flex items-center gap-2 px-3 py-2 text-sm font-medium text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface rounded-lg transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-inverse-primary" id="theme-toggle" type="button">
+<span class="material-symbols-outlined text-[20px]" id="theme-icon">dark_mode</span>
+<span id="theme-label">Tema oscuro</span>
+</button>
+</div>
+</header>
+<main class="flex-1 w-full max-w-7xl mx-auto px-4 md:px-8 py-14 md:py-20">
+<section class="max-w-2xl mx-auto text-center mb-12 md:mb-16">
+<h1 class="text-3xl md:text-4xl font-bold tracking-tight text-on-surface dark:text-inverse-on-surface font-headline mb-4">
+        Lo que el producto ofrece
+      </h1>
+<p class="text-base md:text-lg text-on-surface-variant dark:text-surface-variant leading-relaxed">
+        Una plataforma y tres grupos. Cada persona ve solo lo que le corresponde.
+      </p>
+</section>
+<section class="max-w-4xl mx-auto mb-12 md:mb-16"><div class="bg-primary-fixed/25 dark:bg-primary-container/20 border border-primary-fixed-dim dark:border-primary rounded-lg px-6 py-5 md:px-8 md:py-6 grid grid-cols-1 md:grid-cols-2 items-center gap-4 md:gap-6"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-primary-container dark:text-inverse-primary text-[20px] shrink-0">verified_user</span><p class="text-sm md:text-base font-medium text-on-surface dark:text-inverse-on-surface text-left">Cada persona ve solo lo que pertenece a su privada.</p></div><p class="text-sm md:text-base text-on-surface-variant dark:text-surface-variant text-left">Calzada App ofrece más de lo que esta página muestra.</p></div></section>
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
+<article class="bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant dark:border-outline rounded-lg p-6 md:p-8 shadow-sm flex flex-col">
+<div class="mb-6">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed/30 dark:bg-primary-container/30 flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-primary-container dark:text-inverse-primary text-[22px]">admin_panel_settings</span>
+</div>
+<h2 class="text-xl font-bold text-on-surface dark:text-inverse-on-surface font-headline mb-2">
+            Administrador
+          </h2>
+<p class="text-sm text-on-surface-variant dark:text-surface-variant leading-relaxed">
+            El que administra la privada y lleva el control.
+          </p>
+</div>
+<ul class="space-y-4 text-sm text-on-surface-variant dark:text-surface-variant leading-relaxed mt-auto">
+<li class="flex items-start gap-2.5">
+<span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-primary-container dark:bg-inverse-primary mt-2 shrink-0"></span>
+<span><strong class="font-semibold text-on-surface dark:text-inverse-on-surface">Cuotas y recibos</strong> — Emite las cuotas, registra los pagos y entrega el recibo de cada pago.</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-primary-container dark:bg-inverse-primary mt-2 shrink-0"></span>
+<span><strong class="font-semibold text-on-surface dark:text-inverse-on-surface">Estado de morosidad</strong> — Consulta quién está al día y quién tiene pagos pendientes, en un solo lugar.</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-primary-container dark:bg-inverse-primary mt-2 shrink-0"></span>
+<span><strong class="font-semibold text-on-surface dark:text-inverse-on-surface">Reporte mensual</strong> — Genera el reporte mensual de la privada sin hojas de cálculo.</span>
+</li>
+</ul>
+</article>
+<article class="bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant dark:border-outline rounded-lg p-6 md:p-8 shadow-sm flex flex-col">
+<div class="mb-6">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed/30 dark:bg-primary-container/30 flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-primary-container dark:text-inverse-primary text-[22px]">groups</span>
+</div>
+<h2 class="text-xl font-bold text-on-surface dark:text-inverse-on-surface font-headline mb-2">
+            Comité de vecinos
+          </h2>
+<p class="text-sm text-on-surface-variant dark:text-surface-variant leading-relaxed">
+            El que mantiene la convivencia con el administrador.
+          </p>
+</div>
+<ul class="space-y-4 text-sm text-on-surface-variant dark:text-surface-variant leading-relaxed mt-auto">
+<li class="flex items-start gap-2.5">
+<span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-primary-container dark:bg-inverse-primary mt-2 shrink-0"></span>
+<span><strong class="font-semibold text-on-surface dark:text-inverse-on-surface">Reglamento vecinal</strong> — Mantén el reglamento de la convivencia actualizado y disponible para todos.</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-primary-container dark:bg-inverse-primary mt-2 shrink-0"></span>
+<span><strong class="font-semibold text-on-surface dark:text-inverse-on-surface">Encuestas</strong> — Crea encuestas y conoce la opinión de la comunidad.</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-primary-container dark:bg-inverse-primary mt-2 shrink-0"></span>
+<span><strong class="font-semibold text-on-surface dark:text-inverse-on-surface">Comunicados</strong> — Publica avisos del comité para los residentes de la privada.</span>
+</li>
+</ul>
+</article>
+<article class="bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant dark:border-outline rounded-lg p-6 md:p-8 shadow-sm flex flex-col">
+<div class="mb-6">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed/30 dark:bg-primary-container/30 flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-primary-container dark:text-inverse-primary text-[22px]">home</span>
+</div>
+<h2 class="text-xl font-bold text-on-surface dark:text-inverse-on-surface font-headline mb-2">
+            Residente
+          </h2>
+<p class="text-sm text-on-surface-variant dark:text-surface-variant leading-relaxed">
+            El que vive en la privada y quiere saber en qué estado está.
+          </p>
+</div>
+<ul class="space-y-4 text-sm text-on-surface-variant dark:text-surface-variant leading-relaxed mt-auto">
+<li class="flex items-start gap-2.5">
+<span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-primary-container dark:bg-inverse-primary mt-2 shrink-0"></span>
+<span><strong class="font-semibold text-on-surface dark:text-inverse-on-surface">Pagos y recibos</strong> — Consulta tus cuotas, paga y descarga tu recibo.</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-primary-container dark:bg-inverse-primary mt-2 shrink-0"></span>
+<span><strong class="font-semibold text-on-surface dark:text-inverse-on-surface">Reportes de proyectos</strong> — Consulta el avance de los proyectos de tu privada.</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-primary-container dark:bg-inverse-primary mt-2 shrink-0"></span>
+<span><strong class="font-semibold text-on-surface dark:text-inverse-on-surface">Inconformidades</strong> — Reporta una inconformidad y sigue su respuesta.</span>
+</li>
+</ul>
+</article>
+</section>
+<p class="text-center text-sm text-on-surface-variant dark:text-surface-variant mt-12 md:mt-16">
+      Cada función que aparece aquí es una capacidad real de Calzada App.
+    </p>
+</main>
+<footer class="w-full bg-surface-container-low dark:bg-inverse-surface mt-auto">
+<div class="flex flex-col md:flex-row justify-between items-center w-full max-w-7xl mx-auto px-4 md:px-8 py-8 gap-4"><p class="font-body text-sm text-on-surface-variant dark:text-surface-variant">© 2026 Calzada App</p><p class="font-body text-sm text-on-surface-variant dark:text-surface-variant">Hecho en México</p></div>
+</footer>
+<script>
+    (function () {
+      const toggleBtn = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      const themeLabel = document.getElementById('theme-label');
+      const htmlEl = document.documentElement;
+
+      toggleBtn.addEventListener('click', function () {
+        const isDark = htmlEl.classList.toggle('dark');
+        themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        themeLabel.textContent = isDark ? 'Tema claro' : 'Tema oscuro';
+      });
+    })();
+  </script>
+</body></html>

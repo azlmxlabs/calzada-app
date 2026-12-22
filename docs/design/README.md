@@ -1,6 +1,6 @@
 # Design workflow
 
-**Version**: 1.1.0 | **Date**: 2026-12-22
+**Version**: 1.2.0 | **Date**: 2026-12-22
 
 This document describes how the visual design of a feature is produced and reviewed in
 Google Stitch, and how it stays synchronized with the design system of the project.
@@ -10,10 +10,16 @@ states the rule; this document states the procedure.
 
 ## The rule, in one paragraph
 
-When a specification is approved, its screens are generated in Google Stitch against the
-approved design system and reviewed there, before the tasks are written and before any
-interface code is written. The screens are a design artifact. The code is written by
-hand in React with the components of the repository and the tokens of DESIGN.md.
+When a specification is approved, the plan, the checklists and the tasks are written, and
+the analysis confirms that they agree. Then its screens are generated in Google Stitch
+against the approved design system and reviewed there, before any interface code is
+written. The screens are a design artifact. The code is written by hand in React with
+the components of the repository and the tokens of DESIGN.md.
+
+This is the order that the constitution v1.9.0 fixes: the tasks are written before the
+screens, so a task never depends on the identifier of a screen. A task that needs a
+visual decision states what the screen must show, and the screen is the reference of
+that decision.
 
 ## The canonical project
 
@@ -36,27 +42,47 @@ the screens of a feature:
 
 ## The screens of feature 001
 
+Feature 001 is the public landing page of Calzada App.
+
 | Screen | Device | Theme | Stitch screen | Artifact in the repository |
 |---|---|---|---|---|
-| Administración de la privada — Privada del Roble | Desktop | Light | screens/e9290e7b567c4ef9bb4222ec4040431d | docs/design/screens/02-administracion-de-la-privada |
-| Administración de la privada — Privada del Roble (Móvil) | Mobile | Dark | screens/374f7807382e452bafffdc5623ab1dd0 | docs/design/screens/03-administracion-movil-tema-oscuro |
-| Alta de nueva privada | Desktop | Light | screens/8a493d8306a74f53a006be0d67f3dae1 | docs/design/screens/04-alta-nueva-privada |
+| Encabezado público — Calzada App | Desktop | Light | screens/cabb1d9c8e4a4a618d6b47b8fbf29ed3 | docs/design/screens/01-encabezado-publico-tema-claro |
+| Encabezado público — Calzada App (Móvil) | Mobile | Dark | screens/73f52225160c4c5b95c47954e8be7ac0 | docs/design/screens/02-encabezado-publico-movil-tema-oscuro |
+| Funciones — Calzada App | Desktop | Light | screens/6608286b17d243e5ba60a38449e2bbb9 | docs/design/screens/03-funciones-publico-tema-claro |
+| Cierre público — Calzada App (Móvil) | Mobile | Dark | screens/a1cf3641661649f3a34753c20006105a | docs/design/screens/04-cierre-publico-movil-tema-oscuro |
 
-Each artifact folder holds the exported HTML and the screenshot, so the screen can be
-reviewed without opening Stitch.
+Each screen keeps the exported HTML and the screenshot, so it can be reviewed without
+opening Stitch.
+
+Two of the four screens were rejected by the review and regenerated, and the reason is
+recorded in the task record:
+
+- The mobile header showed "Tema oscuro" in the switch while it was already in the dark
+  theme. The switch states the action it performs, so it was regenerated with "Tema
+  claro".
+- The features screen carried a footer with the links "Privacidad", "Términos" and
+  "Contacto". The page has no way to contact the company and the legal pages are out
+  of scope, so the footer was regenerated with only the copyright line and "Hecho en
+  México".
+
+The screens of the previous feature 001, the registration of a private development, no
+longer belong to any specification and were removed from the repository. They remain in
+the history of the repository.
 
 ## The order of work
 
-1. The specification is written and closed with /speckit-specify, as described in
-   docs/workflow.md.
-2. The screens are generated in Stitch, one per user story, using the template in
+1. The specification is written and closed with /speckit-specify, and the plan, the
+   checklists and the tasks are written, as described in docs/workflow.md.
+2. The analysis confirms that the specification, the plan and the tasks agree.
+3. The screens are generated in Stitch, one per user story, using the template in
    screen-prompt-template.md and the design system of the project.
-3. The screens are reviewed against the specification and against the accessibility
+4. The screens are reviewed against the specification and against the accessibility
    rules: contrast, visible focus, a label for every field, and status never carried by
    colour alone.
-4. The screens that fail the review are regenerated, and the reason is recorded in the
+5. The screens that fail the review are regenerated, and the reason is recorded in the
    task.
-5. The tasks are written (see /speckit-tasks), and the implementation follows.
+6. The reviewed screens are brought into the repository as artifacts, and the
+   implementation follows.
 
 ## How the screens are generated
 
@@ -107,3 +133,5 @@ names and the new content become available.
 - A screen is never programmed before it has been reviewed.
 - A colour, a spacing value or a radius that is not in DESIGN.md is never introduced,
   in Stitch or in the code.
+- A task never depends on the identifier of a screen, because the tasks are written
+  before the screens.

@@ -1,0 +1,14 @@
+# The files that are not part of the deployment.
+#
+# The build is made by Vercel from the source, so the local build, the reports of the
+# tools and the dependencies are never uploaded.
+
+.next
+node_modules
+.lighthouse
+coverage
+test-results
+playwright-report
+remotion/out
+.git
+.env*

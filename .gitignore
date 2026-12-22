@@ -34,3 +34,15 @@ desktop.ini
 logs/
 *.log
 tmp/
+
+# Agent tooling installed with the skills CLI (machine-level, not versioned)
+.agents/
+skills-lock.json
+.claude/skills/stitch-*/
+.claude/skills/design-md/
+.claude/skills/enhance-prompt/
+.claude/skills/react-vite-dashboard/
+.claude/skills/remotion/
+.claude/skills/shadcn-ui/
+.claude/skills/site-md/
+.claude/skills/taste-design/

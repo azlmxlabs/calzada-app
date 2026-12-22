@@ -2,7 +2,7 @@
 
 **Project**: Calzada App — multi-tenant SaaS for private developments (privadas) and
 apartment buildings (edificios departamentales) in Mexico
-**Constitution version**: 1.2.0
+**Constitution version**: 1.3.0
 **Status**: Approved
 **Approved**: 2026-12-22
 **Ratified**: 2026-12-22
@@ -357,6 +357,9 @@ Rules:
   changes, and the update MUST be reviewed together with the code.
 - A design system deviation MUST be recorded with its reason; silent deviation is
   prohibited.
+- The visual exploration of a feature MUST happen in Google Stitch, using the design
+  system that is synchronized with this document, so that the screens that are reviewed
+  are produced with the same tokens as the product.
 - Components MUST expose the states defined in DESIGN.md, including default, hover,
   focus, active, disabled, error, and loading, as applicable.
 - Every interactive component MUST define and implement its visible focus state.
@@ -778,6 +781,7 @@ the first feature and is recorded here by amendment.
 | Lint and format | ESLint 9 and Prettier 3 |
 | Continuous integration | GitHub Actions, whose results are required status checks for the protected branches |
 | Observability | Structured server-side logging and Sentry |
+| Design exploration | Google Stitch through its MCP server, with the design system synchronized with DESIGN.md |
 
 Rules:
 
@@ -790,6 +794,9 @@ Rules:
   them is a decision of the project lead and MUST be recorded in this document.
 - The design tokens are defined in DESIGN.md and implemented in the theme file of the
   application; a component MUST NOT define its own visual values.
+- The design system held in Google Stitch MUST be synchronized with DESIGN.md. A change
+  to one of them MUST be applied to the other in the same task, in both the light and
+  the dark theme.
 
 ### Architecture and Code Standards
 
@@ -1142,12 +1149,40 @@ acceptance criteria MUST be written in the plain-language form.
 ### Order of Work
 
 1. Define the task and its test scenarios, and obtain approval.
-2. Write the tests and confirm that they fail for the expected reason.
-3. Implement the minimum that satisfies the approved task.
-4. Make the tests pass, then refactor without changing behaviour.
-5. Verify every quality gate listed below.
-6. Update DESIGN.md, the documentation, and the constitution if the change affects
+2. Produce the screens of the feature in Google Stitch from the approved specification
+   and the approved design system, and review them as described in the design gate.
+3. Write the tests and confirm that they fail for the expected reason.
+4. Implement the minimum that satisfies the approved task.
+5. Make the tests pass, then refactor without changing behaviour.
+6. Verify every quality gate listed below.
+7. Update DESIGN.md, the documentation, and the constitution if the change affects
    them.
+
+### Design Before Implementation
+
+The visual design of a feature MUST be produced and reviewed in Google Stitch before the
+interface is programmed.
+
+- Once a specification is approved, the screens MUST be generated in Google Stitch from
+  that specification and from the approved design system, before the tasks are written
+  and before any interface code is written.
+- The prompt sent to Stitch MUST state the user, the flow, the content in Mexican
+  Spanish, and the tokens that apply, and it MUST follow the template recorded in
+  docs/design.
+- The generated screens are a design artifact for review. The implementation MUST be
+  written in React with the components of the repository and the tokens of DESIGN.md.
+- The code exported by Stitch MUST NOT be committed as production code, and MUST NOT be
+  treated as an implementation of the task.
+- The screens MUST be reviewed against the accessibility rules of principle VI before the
+  implementation starts: contrast, visible focus, labels for every field, status never
+  by colour alone, and a working order for the keyboard.
+- A screen that the review rejects MUST be regenerated, and the reason MUST be recorded
+  in the task.
+- The design system of the project in Google Stitch MUST be the one that was
+  synchronized with DESIGN.md, and the screens MUST be generated against it so that
+  every feature is reviewed under the same visual language.
+- A change of the design system that is not reflected in DESIGN.md is a defect, in the
+  same way that a component that ignores a token is a defect.
 
 ### Testing Strategy
 
@@ -1308,6 +1343,9 @@ The constitution uses MAJOR.MINOR.PATCH:
 
 - DESIGN.md — design tokens, components, and visual standards. Approved, and the only
   authority on visual style.
+- docs/design — the design workflow: the template for the prompts sent to Stitch, the
+  identifiers of the project and of the design systems, and the rules that apply to the
+  generated screens.
 - Architecture decision records — structural decisions and their rationale.
 - Interface contracts — the endpoints, events, and data structures published by the
   platform.
@@ -1319,6 +1357,7 @@ The constitution uses MAJOR.MINOR.PATCH:
 | Version | Date | Summary of the change |
 | --- | --- | --- |
 | 1.0.0 | 2026-12-22 | Initial adoption and ratification of the approved constitution: preamble (purpose, applicability, normative language, order of authority, principle index), twelve principles with enforceable rules, compliance evidence, and rationale, product scope covering the three cores, the roles, and the role toggle, technology and content constraints (architecture and code standards, API and data contracts, OWASP Top 10 control mapping, accessibility standard, design system rules, performance budgets, localization formats, observability and audit, domain vocabulary, version control and branch strategy), development workflow and quality gates (task authoring standard, order of work, testing strategy, code review standard, definition of done, release management, non-compliance handling), and governance (authority, responsibility, amendment procedure, versioning policy, compliance review, exceptions, related documents). |
+| 1.3.0 | 2026-12-22 | Added the design before implementation gate: the screens of a feature are produced and reviewed in Google Stitch from the approved specification and the approved design system before any interface code is written, the exported code is never treated as an implementation, the design system is synchronized with DESIGN.md in both themes, and the design exploration tool is recorded in the technology stack. |
 | 1.2.0 | 2026-12-22 | Added the technology stack section, recording the choices selected in the planning phase of the first feature: Next.js 16 on Vercel, Supabase with Row Level Security for the database, Tailwind CSS v4 with shadcn/ui, TanStack Query, Zod with react-hook-form, Vitest with Playwright, and GitHub Actions as the required status checks. DESIGN.md is approved, which resolves the design token question and unblocks interface work. The surcharge rules remain an open question. |
 | 1.1.0 | 2026-12-22 | Adapted the review requirement to a single-contributor project: added the solo-operation rule to principle XII, the solo operation subsection to the version control section, and the self-review rules to the code review standard, the responsibility matrix, and the compliance review. The pull request, linear history, force push, deletion, and conversation resolution requirements are unchanged. The reviewer independence rule is reinstated automatically when a second contributor with write access is added. |
 

@@ -18,8 +18,9 @@ import type { ClipContent } from "../content";
  */
 export function HeaderClip({ clip }: { clip: ClipContent }) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [started, setStarted] = useState(false);
+  const startedRef = useRef(false);
   const [playing, setPlaying] = useState(false);
+  const [hasPlayed, setHasPlayed] = useState(false);
 
   const prefersReducedMotion = useCallback(() => {
     return (
@@ -33,14 +34,24 @@ export function HeaderClip({ clip }: { clip: ClipContent }) {
     }
 
     function start() {
-      setStarted(true);
-      const video = videoRef.current;
-      if (video) {
-        void video.play().then(
-          () => setPlaying(true),
-          () => setPlaying(false)
-        );
+      // The clip starts once, after the first interaction of the person. When the
+      // person stops it, no other interaction starts it again (FR-009 and FR-010).
+      if (startedRef.current) {
+        return;
       }
+      startedRef.current = true;
+
+      const video = videoRef.current;
+      if (!video) {
+        return;
+      }
+      void video.play().then(
+        () => {
+          setPlaying(true);
+          setHasPlayed(true);
+        },
+        () => setPlaying(false)
+      );
     }
 
     const events = ["pointerdown", "keydown", "scroll", "touchstart"] as const;
@@ -87,7 +98,7 @@ export function HeaderClip({ clip }: { clip: ClipContent }) {
         <source src={clip.src} type="video/mp4" />
       </video>
 
-      {started && !prefersReducedMotion() && (
+      {hasPlayed && (
         <button
           type="button"
           onClick={togglePlayback}

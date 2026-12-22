@@ -7,8 +7,9 @@
 ## Summary
 
 Establish the first working slice of Calzada App: a platform operator registers a
-private development (or apartment building) with its basic details, and the first
-administrator completes its structure with streets or floors.
+private development (or apartment building) with its basic details and the account of
+its first administrator, and the first administrator completes its structure with
+streets or floors.
 
 The technical approach is a single Next.js 16 application on Vercel, with Supabase
 providing PostgreSQL, authentication and file storage. Tenant isolation is enforced by
@@ -36,7 +37,7 @@ single typed dictionary.
 
 **Constraints**: Mexican Spanish interface with English code; WCAG 2.1 AA; isolation between private developments enforced in the database; money as exact decimals; free-tier hosting (Vercel Hobby and Supabase free tier) during the first stages; a single maintainer, so the operational surface must stay small
 
-**Scale/Scope**: One private development per tenant, a first feature of 4 user stories, 22 functional requirements and roughly 12 screens; expected to grow to 200 streets or floors per private development in the first release
+**Scale/Scope**: One private development per tenant, a first feature of 4 user stories, 27 functional requirements and roughly 12 screens; expected to grow to 200 streets or floors per private development in the first release
 
 ## Constitution Check
 

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es-MX"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Calzada App — Administración de privadas y edificios</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed": "#b8ede2",
+            "on-secondary": "#003731",
+            "surface-container-low": "#151b2a",
+            "on-tertiary-fixed": "#2d1600",
+            "error-container": "#93000a",
+            "on-secondary-fixed-variant": "#1a4f47",
+            "surface-container-highest": "#2e3544",
+            "on-tertiary-container": "#744000",
+            "tertiary-fixed-dim": "#ffb875",
+            "surface": "#0c1321",
+            "on-secondary-container": "#8bbfb5",
+            "surface-container-high": "#232a39",
+            "on-surface": "#dce2f6",
+            "on-tertiary": "#4b2800",
+            "on-error": "#690005",
+            "on-tertiary-fixed-variant": "#6b3b00",
+            "primary-container": "#2dd4bf",
+            "on-primary": "#003731",
+            "surface-container": "#19202e",
+            "inverse-surface": "#dce2f6",
+            "secondary-fixed-dim": "#9cd1c6",
+            "tertiary": "#ffd1aa",
+            "background": "#0c1321",
+            "outline": "#859490",
+            "inverse-primary": "#006b5f",
+            "secondary": "#9cd1c6",
+            "on-surface-variant": "#bacac5",
+            "tertiary-container": "#ffac5a",
+            "outline-variant": "#3c4a46",
+            "tertiary-fixed": "#ffdcc0",
+            "surface-container-lowest": "#070e1c",
+            "on-error-container": "#ffdad6",
+            "on-primary-container": "#00574d",
+            "on-primary-fixed": "#00201c",
+            "surface-bright": "#323949",
+            "primary-fixed-dim": "#3cddc7",
+            "on-background": "#dce2f6",
+            "primary": "#57f1db",
+            "surface-dim": "#0c1321",
+            "inverse-on-surface": "#2a3040",
+            "surface-variant": "#2e3544",
+            "secondary-container": "#1a4f47",
+            "error": "#ffb4ab",
+            "on-secondary-fixed": "#00201c",
+            "primary-fixed": "#62fae3",
+            "surface-tint": "#3cddc7",
+            "on-primary-fixed-variant": "#005047"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Inter"
+            ],
+            "display": [
+              "Inter"
+            ],
+            "body": [
+              "Inter"
+            ],
+            "label": [
+              "Inter"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    @keyframes cardSettleTop {
+      0%, 100% { transform: translateY(0px); opacity: 0.92; }
+      50% { transform: translateY(-4px); opacity: 1; }
+    }
+
+    @keyframes barRegister {
+      0%, 15% { width: 28%; opacity: 0.65; }
+      50%, 80% { width: 72%; opacity: 1; }
+      100% { width: 28%; opacity: 0.65; }
+    }
+
+    @keyframes statusShift {
+      0%, 40% { transform: translateX(0px); opacity: 0.7; }
+      55%, 85% { transform: translateX(10px); opacity: 1; }
+      100% { transform: translateX(0px); opacity: 0.7; }
+    }
+
+    .anim-card-top {
+      animation: cardSettleTop 5.5s ease-in-out infinite;
+    }
+
+    .anim-bar-register {
+      animation: barRegister 5.5s ease-in-out infinite;
+    }
+
+    .anim-status-shift {
+      animation: statusShift 5.5s ease-in-out infinite;
+    }
+
+    .clip-paused .anim-card-top,
+    .clip-paused .anim-bar-register,
+    .clip-paused .anim-status-shift {
+      animation-play-state: paused;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen flex flex-col">
+<header class="sticky top-0 z-20 w-full bg-surface-container-lowest/95 backdrop-blur-sm shadow-sm">
+<div class="flex justify-between items-center w-full max-w-md mx-auto px-5 h-16">
+<a class="flex items-center gap-2.5 focus:outline-none focus:ring-2 focus:ring-primary rounded-lg py-1" href="#">
+<span class="flex items-center justify-center w-6 h-6 rounded-lg bg-primary-container/20 border border-primary-container/40">
+<span class="w-2.5 h-2.5 rounded-sm bg-primary-container"></span>
+</span>
+<span class="text-xl font-bold tracking-tight text-on-surface font-headline">Calzada App</span>
+</a>
+<button class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary" id="themeToggleBtn" type="button">
+<span class="material-symbols-outlined text-base" data-icon="dark_mode">dark_mode</span>
+<span>Tema claro</span>
+</button>
+</div>
+</header>
+<main class="flex-1 w-full max-w-md mx-auto px-5 pt-10 pb-10 flex flex-col justify-between gap-10">
+<section class="flex flex-col gap-6">
+<p class="text-sm font-medium text-on-surface-variant leading-relaxed">
+        La plataforma para administrar privadas y edificios departamentales en México
+      </p>
+<h1 class="text-3xl font-extrabold tracking-tight text-on-surface leading-[1.18] font-headline">
+        Administra tu privada con orden y en un solo lugar
+      </h1>
+<p class="text-base text-on-surface-variant leading-relaxed">
+        Calzada App reúne en un solo lugar la administración de cuotas, el comité de vecinos y los residentes de cada privada y cada edificio departamental de México.
+      </p>
+<div class="flex flex-col gap-3 pt-2">
+<button class="w-full py-3.5 px-5 rounded-lg bg-primary-container text-on-primary-fixed font-semibold text-sm tracking-tight hover:bg-primary transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary" type="button">
+          Registrar mi privada
+        </button>
+<button class="w-full py-3.5 px-5 rounded-lg bg-transparent border border-outline-variant text-on-surface font-semibold text-sm tracking-tight hover:bg-surface-container transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary" type="button">
+          Iniciar sesión
+        </button>
+</div>
+</section>
+<section aria-label="Ilustración abstracta de organización" class="relative w-full h-56 rounded-lg bg-surface-container border border-outline-variant p-5 overflow-hidden flex flex-col justify-between" id="abstractClip">
+<div class="flex flex-col gap-3">
+<div class="anim-card-top flex items-center justify-between bg-surface-container-high/80 border border-outline-variant/60 rounded-lg p-3">
+<div class="flex items-center gap-2.5">
+<span class="w-3 h-3 rounded-full bg-primary-container"></span>
+<span class="w-24 h-2.5 rounded-full bg-secondary-container"></span>
+</div>
+<span class="w-12 h-5 rounded-full bg-primary-container/25 border border-primary-container/40"></span>
+</div>
+<div class="bg-surface-container-low/90 border border-outline-variant/50 rounded-lg p-3 flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<span class="w-16 h-2 rounded-full bg-on-surface-variant/25"></span>
+<span class="anim-status-shift w-10 h-2 rounded-full bg-primary-container"></span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="anim-bar-register h-full rounded-full bg-primary-container"></div>
+</div>
+</div>
+<div class="flex items-center gap-2.5 pt-0.5">
+<span class="w-14 h-4 rounded-full bg-secondary-container/80"></span>
+<span class="w-20 h-4 rounded-full bg-surface-container-high"></span>
+<span class="w-8 h-4 rounded-full bg-primary-container/30"></span>
+</div>
+</div>
+<div class="flex justify-end">
+<button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface-container-low/95 border border-outline-variant text-xs font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary" id="toggleClipBtn" type="button">
+<span class="material-symbols-outlined text-sm" data-icon="pause" id="clipIcon">pause</span>
+<span id="clipLabel">Pausar el clip</span>
+</button>
+</div>
+</section>
+</main>
+<footer class="w-full bg-surface-container-low border-t border-outline-variant/50">
+<div class="w-full max-w-md mx-auto px-5 py-4">
+<p class="text-xs text-on-surface-variant leading-relaxed">
+        Cada persona ve solo lo que pertenece a su privada, y los datos de una privada nunca se muestran a otra.
+      </p>
+</div>
+</footer>
+<script>
+    const clipContainer = document.getElementById('abstractClip');
+    const toggleClipBtn = document.getElementById('toggleClipBtn');
+    const clipIcon = document.getElementById('clipIcon');
+    const clipLabel = document.getElementById('clipLabel');
+
+    let isPaused = false;
+
+    toggleClipBtn.addEventListener('click', () => {
+      isPaused = !isPaused;
+      clipContainer.classList.toggle('clip-paused', isPaused);
+
+      if (isPaused) {
+        clipIcon.textContent = 'play_arrow';
+        clipIcon.setAttribute('data-icon', 'play_arrow');
+        clipLabel.textContent = 'Reanudar el clip';
+      } else {
+        clipIcon.textContent = 'pause';
+        clipIcon.setAttribute('data-icon', 'pause');
+        clipLabel.textContent = 'Pausar el clip';
+      }
+    });
+  </script>
+</body></html>

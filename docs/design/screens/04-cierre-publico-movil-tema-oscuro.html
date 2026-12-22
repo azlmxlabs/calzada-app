@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es-MX"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Calzada App — Organiza tu privada desde hoy</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-background": "#dce2f6",
+            "inverse-primary": "#006b5f",
+            "on-tertiary-fixed-variant": "#6b3b00",
+            "on-secondary-fixed": "#00201c",
+            "on-primary": "#003731",
+            "primary-container": "#2dd4bf",
+            "on-error": "#690005",
+            "inverse-surface": "#dce2f6",
+            "inverse-on-surface": "#2a3040",
+            "primary-fixed-dim": "#3cddc7",
+            "tertiary-fixed-dim": "#ffb875",
+            "surface": "#0c1321",
+            "secondary-fixed": "#b8ede2",
+            "on-surface": "#dce2f6",
+            "on-tertiary-fixed": "#2d1600",
+            "outline-variant": "#3c4a46",
+            "surface-dim": "#0c1321",
+            "on-secondary": "#003731",
+            "outline": "#859490",
+            "on-secondary-container": "#8bbfb5",
+            "on-surface-variant": "#bacac5",
+            "primary-fixed": "#62fae3",
+            "surface-bright": "#323949",
+            "primary": "#57f1db",
+            "on-tertiary-container": "#744000",
+            "background": "#0c1321",
+            "secondary-container": "#1a4f47",
+            "surface-container-lowest": "#070e1c",
+            "surface-container-highest": "#2e3544",
+            "surface-container": "#19202e",
+            "on-secondary-fixed-variant": "#1a4f47",
+            "tertiary-container": "#ffac5a",
+            "on-primary-container": "#00574d",
+            "secondary-fixed-dim": "#9cd1c6",
+            "secondary": "#9cd1c6",
+            "tertiary": "#ffd1aa",
+            "error-container": "#93000a",
+            "surface-container-high": "#232a39",
+            "tertiary-fixed": "#ffdcc0",
+            "on-primary-fixed": "#00201c",
+            "on-error-container": "#ffdad6",
+            "surface-container-low": "#151b2a",
+            "surface-tint": "#3cddc7",
+            "surface-variant": "#2e3544",
+            "on-primary-fixed-variant": "#005047",
+            "error": "#ffb4ab",
+            "on-tertiary": "#4b2800"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Inter"
+            ],
+            "display": [
+              "Inter"
+            ],
+            "body": [
+              "Inter"
+            ],
+            "label": [
+              "Inter"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col justify-between selection:bg-primary-container selection:text-on-primary">
+<header class="w-full bg-surface-container-lowest/80 backdrop-blur-md sticky top-0 z-20">
+<div class="flex justify-between items-center w-full max-w-md mx-auto px-4 h-16">
+<a class="flex items-center gap-2.5 focus:outline-none focus:ring-2 focus:ring-primary rounded-lg py-1 pr-2 transition-colors duration-150" href="#">
+<span class="flex items-center justify-center w-8 h-8 rounded-lg bg-secondary-container text-primary">
+<span class="material-symbols-outlined text-xl" data-icon="apartment">apartment</span>
+</span>
+<span class="text-xl font-bold tracking-tight text-on-surface font-headline">Calzada App</span>
+</a>
+<button aria-label="Cambiar a tema claro" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary" id="theme-toggle" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="dark_mode">dark_mode</span>
+<span>Tema claro</span>
+</button>
+</div>
+</header>
+<main class="flex-1 flex items-center justify-center w-full max-w-md mx-auto px-4 py-12">
+<section class="w-full bg-surface-container border border-outline-variant rounded-lg p-6 sm:p-8 shadow-sm">
+<div class="space-y-4">
+<h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-on-surface font-headline leading-tight">
+          Organiza tu privada desde hoy
+        </h1>
+<p class="text-base text-on-surface-variant leading-relaxed font-body">
+          Registra tu privada en un minuto. La persona que la registra queda como su primer administrador.
+        </p>
+</div>
+<div class="mt-8 flex flex-col gap-3">
+<a class="w-full inline-flex items-center justify-center px-5 py-3.5 rounded-lg bg-primary-container text-on-primary font-semibold text-base tracking-tight hover:bg-primary transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-surface-container" href="#">
+          Registrar mi privada
+        </a>
+<a class="w-full inline-flex items-center justify-center px-5 py-3.5 rounded-lg border border-outline text-on-surface font-medium text-base hover:bg-surface-container-high transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-surface-container" href="#">
+          Iniciar sesión
+        </a>
+</div>
+</section>
+</main>
+<footer class="w-full">
+<div class="flex flex-row justify-between items-center w-full max-w-md mx-auto px-4 py-6 text-xs text-on-surface-variant font-body">
+<span>© 2026 Calzada App</span>
+<span>Hecho en México</span>
+</div>
+</footer>
+<script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const htmlEl = document.documentElement;
+    const iconEl = themeToggle.querySelector('.material-symbols-outlined');
+    const labelEl = themeToggle.querySelector('span:last-child');
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = htmlEl.classList.toggle('dark');
+      if (isDark) {
+        iconEl.textContent = 'dark_mode';
+        labelEl.textContent = 'Tema claro';
+        themeToggle.setAttribute('aria-label', 'Cambiar a tema claro');
+      } else {
+        iconEl.textContent = 'light_mode';
+        labelEl.textContent = 'Tema oscuro';
+        themeToggle.setAttribute('aria-label', 'Cambiar a tema oscuro');
+      }
+    });
+  </script>
+</body></html>

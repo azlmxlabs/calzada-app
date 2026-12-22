@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html lang="es-MX"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Calzada App — Administración de privadas y edificios en México</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed-dim": "#accdc8",
+            "surface-container-low": "#f3f3f4",
+            "on-secondary": "#ffffff",
+            "secondary-container": "#c5e6e1",
+            "on-tertiary-fixed-variant": "#72361b",
+            "secondary": "#466460",
+            "inverse-primary": "#80d5cb",
+            "surface-container": "#eeeeee",
+            "on-error": "#ffffff",
+            "inverse-surface": "#2f3131",
+            "surface": "#f9f9f9",
+            "surface-tint": "#006a63",
+            "surface-bright": "#f9f9f9",
+            "on-secondary-fixed": "#00201d",
+            "on-tertiary-container": "#ffe5db",
+            "surface-container-lowest": "#ffffff",
+            "background": "#f9f9f9",
+            "tertiary-fixed": "#ffdbce",
+            "tertiary": "#7f4025",
+            "on-tertiary-fixed": "#370e00",
+            "tertiary-container": "#9c573a",
+            "surface-dim": "#dadada",
+            "on-secondary-container": "#4a6864",
+            "outline-variant": "#bdc9c6",
+            "inverse-on-surface": "#f0f1f1",
+            "on-primary": "#ffffff",
+            "primary-container": "#0f766e",
+            "surface-variant": "#e2e2e2",
+            "on-background": "#1a1c1c",
+            "error": "#ba1a1a",
+            "on-primary-container": "#a3faef",
+            "surface-container-highest": "#e2e2e2",
+            "on-primary-fixed-variant": "#00504a",
+            "primary-fixed-dim": "#80d5cb",
+            "on-secondary-fixed-variant": "#2e4c48",
+            "outline": "#6e7977",
+            "tertiary-fixed-dim": "#ffb598",
+            "on-surface-variant": "#3e4947",
+            "on-primary-fixed": "#00201d",
+            "surface-container-high": "#e8e8e8",
+            "primary-fixed": "#9cf2e8",
+            "secondary-fixed": "#c8e9e4",
+            "error-container": "#ffdad6",
+            "on-tertiary": "#ffffff",
+            "primary": "#005c55",
+            "on-error-container": "#93000a",
+            "on-surface": "#1a1c1c"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Inter"
+            ],
+            "display": [
+              "Inter"
+            ],
+            "body": [
+              "Inter"
+            ],
+            "label": [
+              "Inter"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    @keyframes settleCardTop {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes settleCardBottom {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(5px); }
+    }
+    @keyframes barFill {
+      0%, 15% { width: 32%; opacity: 0.7; }
+      50%, 75% { width: 78%; opacity: 1; }
+      100% { width: 32%; opacity: 0.7; }
+    }
+    @keyframes pillShift {
+      0%, 30% { background-color: #c5e6e1; transform: scale(1); }
+      50%, 80% { background-color: #0f766e; transform: scale(1.04); }
+      100% { background-color: #c5e6e1; transform: scale(1); }
+    }
+    @keyframes dotPulse {
+      0%, 100% { opacity: 0.45; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.1); }
+    }
+
+    .anim-card-top {
+      animation: settleCardTop 6s ease-in-out infinite;
+    }
+    .anim-card-bottom {
+      animation: settleCardBottom 6.5s ease-in-out infinite;
+    }
+    .anim-bar-fill {
+      animation: barFill 5.5s ease-in-out infinite;
+    }
+    .anim-pill-shift {
+      animation: pillShift 5.5s ease-in-out infinite;
+    }
+    .anim-dot-pulse {
+      animation: dotPulse 4s ease-in-out infinite;
+    }
+
+    .animations-paused .anim-card-top,
+    .animations-paused .anim-card-bottom,
+    .animations-paused .anim-bar-fill,
+    .animations-paused .anim-pill-shift,
+    .animations-paused .anim-dot-pulse {
+      animation-play-state: paused !important;
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest dark:bg-inverse-surface text-on-surface dark:text-inverse-on-surface font-body antialiased min-h-screen flex flex-col justify-between">
+<!-- Barra superior minimalista -->
+<header class="docked full-width top-0 bg-surface-container-lowest dark:bg-inverse-surface shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-4 md:px-8 h-16">
+<div class="flex items-center gap-2.5">
+<span aria-hidden="true" class="w-7 h-7 rounded-lg bg-primary-container flex items-center justify-center shrink-0">
+<span class="grid grid-cols-2 gap-0.5 w-3.5 h-3.5">
+<span class="bg-on-primary rounded-sm"></span>
+<span class="bg-primary-fixed rounded-sm"></span>
+<span class="bg-primary-fixed rounded-sm"></span>
+<span class="bg-on-primary rounded-sm"></span>
+</span>
+</span>
+<span class="text-xl font-bold tracking-tight text-on-surface dark:text-inverse-on-surface font-headline">Calzada App</span>
+</div>
+<button class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-inverse-primary" id="theme-toggle" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="dark_mode">dark_mode</span>
+<span>Tema oscuro</span>
+</button>
+</div>
+</header>
+<!-- Bloque principal en dos columnas equilibradas -->
+<main class="flex-1 flex items-center w-full max-w-7xl mx-auto px-4 md:px-8 py-6 md:py-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center w-full">
+<!-- Columna izquierda -->
+<div class="lg:col-span-6 flex flex-col items-start">
+<p class="text-sm md:text-base font-medium text-on-surface-variant dark:text-surface-variant mb-3">
+          La plataforma para administrar privadas y edificios departamentales en México
+        </p>
+<h1 class="font-headline text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-on-surface dark:text-inverse-on-surface leading-[1.15] mb-4">
+          Administra tu privada con orden y en un solo lugar
+        </h1>
+<p class="text-base md:text-lg text-on-surface-variant dark:text-surface-variant leading-relaxed mb-7 max-w-xl">
+          Calzada App reúne en un solo lugar la administración de cuotas, el comité de vecinos y los residentes de cada privada y cada edificio departamental de México.
+        </p>
+<div class="flex flex-wrap items-center gap-3">
+<button class="px-5 py-3 rounded-lg bg-primary-container text-on-primary font-medium text-sm md:text-base hover:bg-primary transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" type="button">
+            Registrar mi privada
+          </button>
+<button class="px-5 py-3 rounded-lg border border-outline-variant bg-surface-container-lowest dark:bg-inverse-surface text-on-surface dark:text-inverse-on-surface font-medium text-sm md:text-base hover:bg-surface-container-low dark:hover:bg-surface-variant transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" type="button">
+            Iniciar sesión
+          </button>
+</div>
+</div>
+<!-- Columna derecha: Ilustración/animación abstracta puramente geométrica -->
+<div class="lg:col-span-6 w-full">
+<div aria-hidden="true" class="relative w-full h-[320px] sm:h-[360px] lg:h-[400px] bg-surface-container-low dark:bg-surface-variant/10 border border-outline-variant rounded-lg overflow-hidden p-6 sm:p-8 flex flex-col justify-center gap-4" id="abstract-canvas">
+<!-- Tarjeta geométrica superior -->
+<div class="anim-card-top bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant rounded-lg p-4 shadow-sm flex items-center justify-between gap-4">
+<div class="flex items-center gap-3 flex-1">
+<div class="w-9 h-9 rounded-lg bg-secondary-container flex items-center justify-center shrink-0">
+<div class="w-3.5 h-3.5 rounded-full bg-primary-container anim-dot-pulse"></div>
+</div>
+<div class="flex flex-col gap-2 flex-1 max-w-[180px]">
+<div class="h-2.5 w-3/4 rounded-full bg-surface-container-high"></div>
+<div class="h-2 w-1/2 rounded-full bg-surface-container"></div>
+</div>
+</div>
+<div class="h-6 w-16 rounded-full anim-pill-shift shrink-0"></div>
+</div>
+<!-- Tarjeta geométrica central (cuota que se registra) -->
+<div class="anim-card-bottom bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant rounded-lg p-4 shadow-sm flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="h-2.5 w-28 rounded-full bg-surface-container-high"></div>
+<div class="h-2.5 w-12 rounded-full bg-primary-fixed"></div>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full rounded-full bg-primary-container anim-bar-fill"></div>
+</div>
+<div class="flex items-center gap-2 pt-0.5">
+<div class="h-5 w-14 rounded-full bg-primary-fixed"></div>
+<div class="h-5 w-20 rounded-full bg-surface-container-low"></div>
+</div>
+</div>
+<!-- Tarjeta geométrica inferior -->
+<div class="anim-card-top bg-surface-container-lowest/80 dark:bg-inverse-surface/80 border border-outline-variant rounded-lg p-3.5 flex items-center justify-between gap-4">
+<div class="flex items-center gap-3 flex-1">
+<div class="w-7 h-7 rounded-lg bg-surface-container-high shrink-0"></div>
+<div class="h-2.5 w-32 rounded-full bg-surface-container-high"></div>
+</div>
+<div class="h-5 w-12 rounded-full bg-secondary-container shrink-0"></div>
+</div>
+<!-- Botón de pausa en esquina inferior derecha -->
+<button class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-lowest/95 dark:bg-inverse-surface/95 border border-outline-variant text-xs font-medium text-on-surface-variant dark:text-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary" id="pause-clip-btn" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="pause" id="pause-icon">pause</span>
+<span id="pause-label">Pausar el clip</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Franja delgada y discreta inferior -->
+<div class="w-full max-w-7xl mx-auto px-4 md:px-8 pb-5 pt-2">
+<p class="text-xs sm:text-sm text-on-surface-variant dark:text-surface-variant text-center lg:text-left">
+      Cada persona ve solo lo que pertenece a su privada, y los datos de una privada nunca se muestran a otra.
+    </p>
+</div>
+<script>
+    const pauseBtn = document.getElementById('pause-clip-btn');
+    const pauseIcon = document.getElementById('pause-icon');
+    const pauseLabel = document.getElementById('pause-label');
+    const abstractCanvas = document.getElementById('abstract-canvas');
+    let isPaused = false;
+
+    pauseBtn.addEventListener('click', () => {
+      isPaused = !isPaused;
+      abstractCanvas.classList.toggle('animations-paused', isPaused);
+      pauseIcon.textContent = isPaused ? 'play_arrow' : 'pause';
+      pauseLabel.textContent = isPaused ? 'Reanudar el clip' : 'Pausar el clip';
+    });
+
+    const themeToggle = document.getElementById('theme-toggle');
+    themeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+  </script>
+</body></html>

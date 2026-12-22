@@ -1,12 +1,12 @@
 # Feature Specification: Private Development Registration and Structure
 
-**Feature Branch**: feature/TK-003-private-development-onboarding
+**Feature Branch**: `feature/TK-009-refresh-feature-001-spec`
 
 **Created**: 2026-12-22
 
 **Status**: Draft
 
-**Input**: User description: "As the first feature of Calzada App, the platform operator registers a new private development or apartment building with its basic details, and the first administrator registers the streets or floors that make up its structure. This is the foundation of the Administration core."
+**Input**: User description: "As the first feature of Calzada App, the platform operator registers a new private development or apartment building with its basic details and the account of its first administrator, and the first administrator registers the streets or floors that make up its structure. This is the foundation of the Administration core."
 
 ## Context and boundaries
 
@@ -25,6 +25,7 @@ constitution. This specification, the code, and the identifiers are in English.
 ### Session 2026-12-22
 
 - Q: How does the administrator designated at registration access the product for the first time? → A: The operator registers the administrator's account directly, in the same form: the full name, the email address and the password with its confirmation are asked for. The account is ready to sign in as soon as the registration is saved, and no invitation email is sent for this feature.
+- Q: The first answer to the question above was an invitation by email with a link to set the password. Why did it change? → A: The platform operator registers the first administrator face to face with the people of the private development, so the account is created complete at that moment and no email is needed. The invitation flow remains for residents and committee members, who are not in the same room as the administrator; that is a later feature.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -276,6 +277,7 @@ recorded.
   sign-in service that protects it.
 - **FR-027**: The full name of the first administrator MUST NOT be empty and MUST NOT
   exceed 120 characters, and MUST be recorded together with the account.
+
 ### Key Entities
 
 - **Private development (Privada)**: The tenant. Holds the name, postal code, address,
@@ -319,8 +321,6 @@ The following belong to later features and MUST NOT be built as part of this one
 - **SC-002**: The first administrator can sign in with the email address and the
   password given at registration, and see the name, location and structure of their
   private development, within 60 seconds of the registration.
-- **SC-009**: 100% of the registrations whose two passwords do not match are refused
-  with a message that states the mismatch, and no account is created in those cases.
 - **SC-003**: 100% of attempts to register a duplicate street name or duplicate floor
   number within the same private development are refused with a message that names the
   conflicting element.
@@ -334,6 +334,8 @@ The following belong to later features and MUST NOT be built as part of this one
   element they need within 3 seconds.
 - **SC-008**: No screen of this feature shows an empty state without an explanation of
   what is missing and how to add it.
+- **SC-009**: 100% of the registrations whose two passwords do not match are refused
+  with a message that states the mismatch, and no account is created in those cases.
 
 ### Quality gates inherited from the constitution
 

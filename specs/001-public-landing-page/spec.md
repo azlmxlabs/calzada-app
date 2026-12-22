@@ -26,6 +26,7 @@ constitution. This specification, the code, and the identifiers are in English.
 ### Session 2026-12-22
 
 - Q: Who is the visitor of the landing page, and what are they expected to do? → A: The visitor is the administrator of a private development or an apartment building who is looking for a way to organize the operation of their home. The page ends in a clear invitation to register the private development. The visitor is not a resident and not a committee member: they arrive before any of them exist in the product.
+- Q: What does the visitor do at the end of the page? → A: The visitor registers the private development by themselves, and that person becomes its first administrator. The page says so plainly, so that nobody expects to be signed up for a service that only the operating company can provide. The page is published together with the screen of the public registration, so that its primary action always leads somewhere.
 - Q: How is the motion of the page decided? → A: The movement is decoration. It never carries information that the text does not already carry, it never blocks the reading of the page, and the page stays completely usable and complete when the movement is not shown.
 - Q: What is the video in the header? → A: A short, silent, looping clip that shows the product without sound, with a still image as its fallback. It is decoration and it is never the only way to understand the page.
 
@@ -97,8 +98,9 @@ would take off their plate.
 ### User Story 3 - Reach the next step (Priority: P2)
 
 A person who is convinced wants to start. The page offers them a clear way forward:
-register their private development, or ask a question when they are not ready yet.
-The person never has to search the page for what to do next.
+register their private development, and in doing so become its first administrator. A
+person who is not ready yet finds, in the same place, a way to ask a question. The
+person never has to search the page for what to do next.
 
 **Why this priority**: The page has one purpose beyond informing: it starts the
 relationship. It matters, but it only matters once the visitor understands the
@@ -113,8 +115,8 @@ happens after they take it.
 1. **Given** a person on the page, **When** they activate the primary action, **Then**
    they are taken to the place where they register their private development.
 2. **Given** a person who is not ready to register, **When** they look for a way to
-   ask a question, **Then** they find a way to get in touch and they know what to
-   expect from it.
+   ask a question, **Then** they find a way to get in touch, in the same place as the
+   primary action, and they know what to expect from it.
 3. **Given** a person who comes from a link to a specific part of the page, **When**
    the page opens, **Then** they arrive at that part and the rest of the page is
    available to them.
@@ -179,7 +181,8 @@ that nothing is lost in any of the three.
   private development, and that the data of one private development is never shown to
   another.
 - **FR-006**: The page MUST offer one primary action that takes the visitor to the
-  place where a private development is registered.
+  place where a private development is registered, and MUST state that the person who
+  registers it becomes its first administrator.
 - **FR-007**: The page MUST offer a way to get in touch for a visitor who is not ready
   to register, and MUST state what to expect from it.
 - **FR-008**: The page MUST be complete and usable when the movement is not shown, and
@@ -230,7 +233,8 @@ that nothing is lost in any of the three.
 The following belong to later features and MUST NOT be built as part of this one:
 
 - The registration of the private development itself, the sign-in screen and the
-  session.
+  session. The page points at the registration, so the page and that screen are
+  published together.
 - The screens of the administration, committee and resident cores.
 - A public blog, a news section, a page of frequently asked questions, and a page of
   terms and conditions.
@@ -285,8 +289,11 @@ The following belong to later features and MUST NOT be built as part of this one
 - The page describes the product as the constitution defines it today. The features
   that are not built yet are described as what the product will offer, and the wording
   of the page is reviewed against the state of the product before it is published.
-- The primary action leads to the registration of a private development. The sign-in
-  screen and the session belong to a separate feature.
+- The primary action leads to the public registration of a private development, and
+  the person who registers it becomes the first administrator of that private
+  development. The registration screen, the sign-in screen and the session belong to
+  separate features, and the page is published together with the registration screen
+  so that its primary action never leads to a page that does not exist.
 - The way to get in touch is decided by the operating company, and the page states it
   plainly.
 - The movement and the video are built with the capabilities the project already has,

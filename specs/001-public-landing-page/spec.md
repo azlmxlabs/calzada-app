@@ -1,0 +1,298 @@
+# Feature Specification: Public Landing Page
+
+**Feature Branch**: `feature/TK-001-public-landing-page`
+
+**Created**: 2026-12-22
+
+**Status**: Draft
+
+**Input**: User description: "A public landing page for Calzada App that explains what the SaaS is and the features it offers, with animation and a video in the header."
+
+## Context and boundaries
+
+This feature delivers the public face of Calzada App: the page a person reaches before
+they have an account. It explains what the product is, who it is for, and what it
+offers, and it invites the visitor to take the next step.
+
+The page belongs to no private development and shows no information of any private
+development. It is written for a person who does not know the product yet, so it
+carries no jargon and no internal vocabulary of the product.
+
+The user interface of this feature is in Mexican Spanish, as required by the
+constitution. This specification, the code, and the identifiers are in English.
+
+## Clarifications
+
+### Session 2026-12-22
+
+- Q: Who is the visitor of the landing page, and what are they expected to do? → A: The visitor is the administrator of a private development or an apartment building who is looking for a way to organize the operation of their home. The page ends in a clear invitation to register the private development. The visitor is not a resident and not a committee member: they arrive before any of them exist in the product.
+- Q: How is the motion of the page decided? → A: The movement is decoration. It never carries information that the text does not already carry, it never blocks the reading of the page, and the page stays completely usable and complete when the movement is not shown.
+- Q: What is the video in the header? → A: A short, silent, looping clip that shows the product without sound, with a still image as its fallback. It is decoration and it is never the only way to understand the page.
+
+## User Scenarios & Testing *(mandatory)*
+
+### User Story 1 - Understand what Calzada App is (Priority: P1)
+
+A person lands on the page and understands, in the first seconds, that Calzada App is
+a platform to administer private developments and apartment buildings in Mexico, and
+that it exists to serve the administrator, the residents' committee and the residents
+of one home. The person understands this from the headline and the supporting text,
+without scrolling and without any motion playing.
+
+**Why this priority**: If a visitor does not understand what the product is in the
+first seconds, nothing else on the page matters. This is the one thing the page must
+achieve on its own.
+
+**Independent Test**: Can be fully tested by showing the first screen of the page to a
+person who has never heard of the product and asking them to say what the product
+does and who it is for.
+
+**Acceptance Scenarios**:
+
+1. **Given** a person who opens the page for the first time, **When** the page
+   finishes loading, **Then** they can read a headline that says what Calzada App is,
+   a supporting text that says who it serves, and a single primary action, without
+   scrolling.
+2. **Given** a person reading the first screen, **When** the page is shown with the
+   motion and the video turned off, **Then** the headline, the supporting text and the
+   primary action are all present and readable.
+3. **Given** a person who reads the whole page, **When** they reach the end, **Then**
+   they find a clear invitation to register their private development, and a way to
+   get in touch if they have a question.
+
+---
+
+### User Story 2 - See what the product offers (Priority: P1)
+
+A person who wants to know whether the product fits their private development reads
+the features the page presents, and finds the ones that matter to them: the
+collection of quotas and the receipts, the expenses, the delinquency status, the
+surveys and announcements, the projects, the amenity rentals, the complaints, the
+monthly report, the by-laws, and the separation between the administrator, the
+committee and the residents. The person recognizes at least one thing that they
+already do by hand, and sees that the product does it for them.
+
+**Why this priority**: A visitor comparing Calzada App with what they do today is
+deciding whether to keep reading. The features are the substance of that decision.
+
+**Independent Test**: Can be fully tested by showing the features section to a person
+who administers a private development and asking them to name the tasks the product
+would take off their plate.
+
+**Acceptance Scenarios**:
+
+1. **Given** a person reading the features, **When** they reach that section, **Then**
+   they find the features of the product, each with a title in Mexican Spanish and a
+   short explanation of what it does for the person.
+2. **Given** a person reading the features, **When** they look for the operation of
+   the committee and of the residents, **Then** they find a section that explains the
+   three groups the product serves: the administrator, the committee of neighbors and
+   the residents.
+3. **Given** a person who is still deciding, **When** they read the section that
+   explains how the three groups work together, **Then** they understand that each
+   person sees only what belongs to their private development.
+
+---
+
+### User Story 3 - Reach the next step (Priority: P2)
+
+A person who is convinced wants to start. The page offers them a clear way forward:
+register their private development, or ask a question when they are not ready yet.
+The person never has to search the page for what to do next.
+
+**Why this priority**: The page has one purpose beyond informing: it starts the
+relationship. It matters, but it only matters once the visitor understands the
+product.
+
+**Independent Test**: Can be fully tested by showing the page to a person who wants to
+use the product and confirming that they find the action to take and can say what
+happens after they take it.
+
+**Acceptance Scenarios**:
+
+1. **Given** a person on the page, **When** they activate the primary action, **Then**
+   they are taken to the place where they register their private development.
+2. **Given** a person who is not ready to register, **When** they look for a way to
+   ask a question, **Then** they find a way to get in touch and they know what to
+   expect from it.
+3. **Given** a person who comes from a link to a specific part of the page, **When**
+   the page opens, **Then** they arrive at that part and the rest of the page is
+   available to them.
+
+---
+
+### User Story 4 - Read the page on any device and with the motion turned off (Priority: P2)
+
+A person reads the page on a phone, on a tablet or on a computer, and a person whose
+system asks for less movement reads it without the movement. In every case, the page
+is complete, legible and usable, and the video and the movement never stand between
+the person and the content.
+
+**Why this priority**: Many of the people who administer a private development read
+from a phone, and some of them get motion sick or simply prefer less movement. It is
+part of the product being trustworthy.
+
+**Independent Test**: Can be fully tested by reading the page on a phone, on a
+desktop, and with the system preference for less movement turned on, and confirming
+that nothing is lost in any of the three.
+
+**Acceptance Scenarios**:
+
+1. **Given** a person on a phone, **When** the page is opened, **Then** the content
+   is readable, the actions can be reached, and the page does not scroll sideways.
+2. **Given** a person whose system asks for less movement, **When** the page is
+   opened, **Then** the movement and the video do not play, and the page is complete
+   without them.
+3. **Given** a person who navigates with the keyboard alone, **When** they move
+   through the page, **Then** they can reach every link and every action, and they can
+   always see where they are.
+
+### Edge Cases
+
+- What happens when the video cannot be played, because the connection is slow or the
+  device does not support the format? The still image stays in its place, the layout
+  does not move, and the person reads the same content.
+- What happens when the person reaches the page with the motion turned off? Nothing
+  is missing: the movement never carried content of its own.
+- What happens when the page is printed? The person gets a readable document with the
+  content in a sensible order, without the video and without the movement.
+- What happens when the text is enlarged to 200 percent? The content stays readable and
+  usable, and the actions are still reachable.
+- What happens when a person arrives from a search engine or from a shared link? They
+  arrive at the beginning of the page and understand the product without any
+  previous context.
+
+## Requirements *(mandatory)*
+
+### Functional Requirements
+
+- **FR-001**: The platform MUST provide a public page that any person can open
+  without an account.
+- **FR-002**: The page MUST state what Calzada App is, in a headline and a supporting
+  text that are readable without scrolling.
+- **FR-003**: The page MUST state who the product serves: the administrator, the
+  committee of neighbors and the residents of a private development or an apartment
+  building.
+- **FR-004**: The page MUST present the features of the product, each with a title
+  and a short explanation written for a person who does not know the product.
+- **FR-005**: The page MUST explain that each person sees only what belongs to their
+  private development, and that the data of one private development is never shown to
+  another.
+- **FR-006**: The page MUST offer one primary action that takes the visitor to the
+  place where a private development is registered.
+- **FR-007**: The page MUST offer a way to get in touch for a visitor who is not ready
+  to register, and MUST state what to expect from it.
+- **FR-008**: The page MUST be complete and usable when the movement is not shown, and
+  MUST NOT hide content behind the movement.
+- **FR-009**: The movement of the page MUST respect the preference of the operating
+  system of the person, MUST NOT move more than 5 seconds without the person being
+  able to stop it, and MUST NOT flash.
+- **FR-010**: The video of the header MUST be silent, MUST NOT be the only way to
+  understand the page, and MUST show a still image while it is not playing or when it
+  cannot be played.
+- **FR-011**: The video MUST NOT start playing on its own before the person has
+  interacted with the page, and MUST NOT carry sound.
+- **FR-012**: Every image and every video MUST have a text alternative that describes
+  what it shows, and the alternative MUST be written for a person who cannot see it.
+- **FR-013**: The page MUST be fully operable with the keyboard alone, MUST show a
+  visible focus on every element a person can reach, and MUST pass the automated
+  accessibility check with no serious or critical violations.
+- **FR-014**: The page MUST be readable and usable at 200 percent zoom and at a
+  viewport width of 320 pixels, without sideways scrolling of the main content.
+- **FR-015**: Every text of the page MUST be written in Mexican Spanish, and every
+  error or empty state MUST state what happened and what the person can do about it.
+- **FR-016**: The page MUST NOT show any information of a private development, any
+  real name, any amount of money of a person, and any screen of the product that
+  contains data of a person.
+- **FR-017**: The page MUST reach the performance budgets of the project on a mobile
+  connection with throttling, measured with the automated audit of the project.
+- **FR-018**: The page MUST offer the same content and the same actions to a person
+  who arrives through a link to a specific part of the page.
+- **FR-019**: The page MUST have a printed version that keeps the content in a
+  sensible order, without the video and without the movement.
+
+### Key Entities
+
+- **Landing section**: A part of the page with a purpose of its own: the header, the
+  features, the three groups the product serves, and the closing invitation. Each one
+  states what it wants the visitor to understand.
+- **Feature of the product**: A capability that the page presents, with the title and
+  the short explanation that are shown, and the group of the product it belongs to.
+- **Call to action**: An action that the page offers, with the text that describes it
+  and where it takes the visitor.
+- **Motion**: A decoration that the page shows to guide the eye, with its duration and
+  its condition of being shown. It never carries information of its own.
+- **Header clip**: The short silent video of the header, with its still image as the
+  fallback.
+
+## Out of Scope
+
+The following belong to later features and MUST NOT be built as part of this one:
+
+- The registration of the private development itself, the sign-in screen and the
+  session.
+- The screens of the administration, committee and resident cores.
+- A public blog, a news section, a page of frequently asked questions, and a page of
+  terms and conditions.
+- A contact form that stores messages: the page only offers the way to get in touch
+  that the operating company decides.
+- The pricing of the product and any plan comparison.
+- Any translation of the page into a language other than Mexican Spanish.
+- Tracking of the visitor's behavior.
+
+## Success Criteria *(mandatory)*
+
+### Measurable Outcomes
+
+- **SC-001**: 90% of the people who see the page for the first time can say what the
+  product does and who it is for, without scrolling and with the movement turned off.
+- **SC-002**: 90% of the people who reach the features section name at least one task
+  the product would take off their plate.
+- **SC-003**: 100% of the people who activate the primary action reach the
+  registration of a private development.
+- **SC-004**: The page presents every feature of the product that the constitution
+  describes, without omitting any and without presenting one that does not exist.
+- **SC-005**: The page passes the automated accessibility check with zero serious and
+  zero critical violations, and every flow is completable with the keyboard alone.
+- **SC-006**: The page keeps the content readable at 200 percent zoom and at a
+  viewport width of 320 pixels, with no sideways scrolling of the main content.
+- **SC-007**: 100% of the pages show the same content and the same actions to a
+  visitor who asks for less movement.
+- **SC-008**: The page shows no information of any private development and no data of
+  any person, and this is verified by the automated checks of the project.
+- **SC-009**: The page meets the performance budgets of the project on a mobile
+  connection with throttling.
+
+### Quality gates inherited from the constitution
+
+- The change is reviewed against the OWASP Top 10 and every applicable control is in
+  place.
+- Every interface text is Mexican Spanish; every identifier and comment is English.
+- The visual style comes from DESIGN.md, and the screen is generated and reviewed in
+  Stitch before it is programmed.
+- The performance budgets of the constitution are met, with the Lighthouse audit run
+  for the interface changes.
+- The motion and the video respect the operating system preferences of the person, as
+  principle VI requires.
+
+## Assumptions
+
+- The page is public: it is readable by anyone, and it is the only page of the
+  product that does not require an account.
+- The visitor is the administrator of a private development or an apartment building.
+  The resident and the committee member are described in the page, but they arrive at
+  the product through their own administrator.
+- The page describes the product as the constitution defines it today. The features
+  that are not built yet are described as what the product will offer, and the wording
+  of the page is reviewed against the state of the product before it is published.
+- The primary action leads to the registration of a private development. The sign-in
+  screen and the session belong to a separate feature.
+- The way to get in touch is decided by the operating company, and the page states it
+  plainly.
+- The movement and the video are built with the capabilities the project already has,
+  and the tools that produce them are part of the implementation phase of this
+  feature.
+- The page is published at the address the operating company decides, and it is the
+  address that the shared links point to.
+- The illustrations and the clip of the header are made for this product and do not
+  show real people, real private developments or real amounts of money.

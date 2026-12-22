@@ -29,6 +29,36 @@
 - [x] Feature meets measurable outcomes defined in Success Criteria
 - [x] No implementation details leak into specification
 
+## Closure Runs
+
+A closure run is the confirmation that a specification still holds together. It is
+performed with the `/speckit-specify` command, and the result is recorded here.
+
+| Date | Trigger | Result |
+|---|---|---|
+| 2026-12-22 | Specification written | 16 of 16 items pass |
+| 2026-12-22 | Change to the registration of the first administrator | 16 of 16 items pass |
+| 2026-12-22 | Clarification session of five open points | 16 of 16 items pass |
+| 2026-12-22 | Closure run after the clarification session | 16 of 16 items pass |
+
+### Closure run of 2026-12-22, after the clarification session
+
+Run with `/speckit-specify` against this feature, as required by the specification
+closure gate of the constitution.
+
+| Check | Result |
+|---|---|
+| No placeholder left from the template | Pass |
+| Functional requirements numbered in a single sequence, without duplicates | Pass, FR-001 to FR-031 |
+| Measurable outcomes numbered in a single sequence, without duplicates | Pass, SC-001 to SC-009 |
+| No requirement contradicts another, and none promises what nothing else delivers | Pass |
+| Every requirement an outcome depends on has a scenario | Pass, 18 acceptance scenarios |
+| The data model, the database contract, the HTTP contract and the quickstart say the same thing | Pass |
+| The screens show the fields the specification asks for, and no field that it does not | Pass, the screen shows the dropdown of municipalities, the derived state and the four fields of the administrator |
+| The checklist is complete | Pass |
+
+No open decision was found by this run, so no clarification was needed.
+
 ## Validation Notes
 
 Validation run on 2026-12-22 against the specification in this directory, after the

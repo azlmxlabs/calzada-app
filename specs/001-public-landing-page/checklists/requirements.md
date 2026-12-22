@@ -39,14 +39,16 @@ specification is closed. Every run is recorded here, with the date and the resul
 |---|---|---|---|
 | 2026-12-22 | `/speckit-specify` | Specification written | 16 of 16 items pass |
 | 2026-12-22 | `/speckit-clarify` | Five open decisions settled | Five decisions written into the specification; 16 of 16 items pass |
+| 2026-12-22 | `/speckit-clarify` | Behavior of the two actions of the page settled | Decision written into the specification; 16 of 16 items pass |
 
 ### Clarification run of 2026-12-22
 
 Five decisions were open and all five were settled:
 
 1. The visitor registers the private development by themselves and becomes its first
-   administrator. The page is published together with the screen of the public
-   registration, so that its only action always leads somewhere.
+   administrator. The registration of the private development is a separate feature
+   that is still to be written, and the action of the page is connected to it when
+   that screen exists.
 2. The clip of the header is an abstract animation that evokes the operation of a
    private development, without showing any screen of the product, any name or any
    amount of money of a person.
@@ -64,6 +66,29 @@ After the integration, the specification was validated again: 22 functional
 requirements numbered in a single sequence, 9 measurable outcomes numbered in a single
 sequence, 14 acceptance scenarios, no placeholder left from the template, and no
 requirement that contradicts another.
+
+### Clarification run of 2026-12-22 (second)
+
+One decision was open and was settled by the person:
+
+6. The registration and the sign-in are carried by the page from the beginning. They
+   look like the other actions of the page and can be pressed, but pressing them does
+   not take the visitor anywhere, does not ask for anything, and does not change the
+   content of the page. They are connected when the screens they point to are built.
+
+The decision was written into the clarification session, the user story 3, the
+assumption about the separate features, and the requirement FR-023. The success
+criterion SC-003 was written to measure it: the two actions are found by every
+person who looks for them, and pressing them never leaves the visitor on a page
+that does not exist and never asks them for anything.
+
+The specification was validated again after the integration: 23 functional
+requirements numbered in a single sequence, 9 measurable outcomes numbered in a
+single sequence, 14 acceptance scenarios, no placeholder left from the template, and
+no requirement that contradicts another.
+
+The known risk of this decision is that a visitor may read the page as broken. It
+is accepted knowingly and it is reviewed in the design screens of the feature.
 
 ## Validation Notes
 

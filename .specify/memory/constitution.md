@@ -2,7 +2,7 @@
 
 **Project**: Calzada App — multi-tenant SaaS for private developments (privadas) and
 apartment buildings (edificios departamentales) in Mexico
-**Constitution version**: 1.8.0
+**Constitution version**: 1.9.0
 **Status**: Approved
 **Approved**: 2026-12-22
 **Ratified**: 2026-12-22
@@ -1181,6 +1181,10 @@ until the current one has finished.
 | 8 | `/speckit-implement` | Implements the tasks, in the order the tasks define. |
 | 9 | `/speckit-converge` | Compares what was built against the specification, the plan and the tasks, and appends the work that is still missing. |
 
+Between the analysis and the implementation, the screens of the feature are generated
+in Google Stitch from the refined specification, and they are reviewed before any
+interface code is written, as the design gate requires.
+
 - The constitution is the only step that is not per specification. It is run once when
   the project starts, and again whenever the rules of the project change.
 - One specification is finished before the next one begins. Two specifications MUST NOT
@@ -1273,9 +1277,15 @@ gate is a requirement of this constitution and applies to every feature.
 The visual design of a feature MUST be produced and reviewed in Google Stitch before the
 interface is programmed.
 
-- Once a specification is approved, the screens MUST be generated in Google Stitch from
-  that specification and from the approved design system, before the tasks are written
-  and before any interface code is written.
+- The screens MUST be generated in Google Stitch from the refined specification and
+  from the approved design system, after the analysis of the specification, the plan
+  and the tasks has confirmed that they agree, and before any interface code is
+  written.
+- The refinement of the specification is what the screens are made from: the
+  specification is closed by the clarification before the screens are produced.
+- The tasks are written before the screens, so a task MUST NOT depend on the
+  identifier of a screen. A task that needs a visual decision states what the screen
+  must show, and the screen is the reference of that decision.
 - The prompt sent to Stitch MUST state the user, the flow, the content in Mexican
   Spanish, and the tokens that apply, and it MUST follow the template recorded in
   docs/design.
@@ -1469,6 +1479,7 @@ The constitution uses MAJOR.MINOR.PATCH:
 | Version | Date | Summary of the change |
 | --- | --- | --- |
 | 1.0.0 | 2026-12-22 | Initial adoption and ratification of the approved constitution: preamble (purpose, applicability, normative language, order of authority, principle index), twelve principles with enforceable rules, compliance evidence, and rationale, product scope covering the three cores, the roles, and the role toggle, technology and content constraints (architecture and code standards, API and data contracts, OWASP Top 10 control mapping, accessibility standard, design system rules, performance budgets, localization formats, observability and audit, domain vocabulary, version control and branch strategy), development workflow and quality gates (task authoring standard, order of work, testing strategy, code review standard, definition of done, release management, non-compliance handling), and governance (authority, responsibility, amendment procedure, versioning policy, compliance review, exceptions, related documents). |
+| 1.9.0 | 2026-12-22 | Moved the design gate inside the canonical flow: the screens of a feature are generated in Google Stitch from the refined specification after the analysis of the specification, the plan and the tasks has confirmed that they agree, and before any interface code is written. Because the tasks are written before the screens, a task MUST NOT depend on the identifier of a screen; it states what the screen must show instead. |
 | 1.8.0 | 2026-12-22 | Added the rule that the flow is consumed one specification at a time: a specification runs from /speckit-specify to /speckit-converge, and the next specification does not begin until the current one has finished. Two specifications MUST NOT be worked on at the same time, because the decisions of one would shape the assumptions of the other and neither would be verifiable on its own. |
 | 1.7.0 | 2026-12-22 | Corrected the model of the specification and the clarification: /speckit-specify is run once for each specification, and from the moment the specification is written the clarification is what confirms it. Every update to a specification is followed by a clarification run, and the specification is not merged until that run reports that no decision is open. The specification closure gate no longer asks for a second run of the specification command; it asks for the clarification run that confirms the specification holds together, with the same checks and the same record in the quality checklist. |
 | 1.6.0 | 2026-12-22 | Added the clarification requirement: every run of /speckit-specify MUST be followed by a run of /speckit-clarify before the specification goes to /speckit-plan, and every update to a specification MUST be followed by a clarification run as well, because an update can open a decision that nobody noticed. The specification MUST NOT go to the planning phase while a decision is open, and a clarification run that finds no open decision is still a valid run and is recorded like any other. The clarification and the closure run alternate, and the cycle ends with the closure run that reports no open decision, so that it can never loop forever. The clarification MUST NOT decide a question on its own. |

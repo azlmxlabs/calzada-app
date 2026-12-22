@@ -1,6 +1,6 @@
 # Feature workflow
 
-**Version**: 4.0.0 | **Date**: 2026-12-22
+**Version**: 5.0.0 | **Date**: 2026-12-22
 
 This document states the procedure that takes a project and a feature from their first
 sentence to their last task. It is the operational companion of the canonical flow and
@@ -66,6 +66,24 @@ Three more things follow from the order:
   specification.
 - The record lives in the quality checklist of the feature, with the date and the
   result of every run.
+
+## Where the screens are made
+
+Between `/speckit-analyze` and `/speckit-implement`, the screens of the feature are
+generated in Google Stitch from the refined specification, and they are reviewed
+before any interface code is written.
+
+```text
+/speckit-tasks  ->  /speckit-analyze  ->  [ screens in Stitch ]  ->  /speckit-implement
+```
+
+- The specification is already closed by the clarification when the screens are
+  produced, so the screens are made from the refined text and not from a draft.
+- The tasks are written before the screens, so a task states what the screen must
+  show and never depends on the identifier of a screen.
+- The review of the screens follows the accessibility rules of the constitution, and
+  a screen that the review rejects is regenerated and the reason is recorded.
+- The procedure is described in docs/design.
 
 ## The closure gate
 
@@ -137,5 +155,10 @@ specs/<number>-<short-name>/
 - The specification is closed, and the record of the confirmation run is in the
   checklist.
 - The open decisions are settled.
-- The screens are generated in Stitch and reviewed, as described in docs/design.
 - The contracts describe the same feature as the specification.
+
+## Before the implementation
+
+- The analysis of the specification, the plan and the tasks reports that they agree.
+- The screens are generated in Stitch from the refined specification and reviewed, as
+  described in docs/design.

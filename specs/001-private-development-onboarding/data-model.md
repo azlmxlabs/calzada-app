@@ -34,7 +34,7 @@ platform.
 | id | identifier | Generated automatically; never shown in a readable form and never sequential |
 | name | text | Required; trimmed; between 1 and 120 characters |
 | postal_code | text | Required; exactly five digits |
-| address | structured value | Required: street, number, interior (optional), colony, municipality, state |
+| location | structured value | Required at registration: municipality, state. Completed later by the administrator: street, number, interior, colony |
 | structure_type | enumeration | Required; exactly one of: private development made of streets, or apartment building made of floors; never changes after registration |
 | time_zone | text | Required; decides how dates are displayed to the people of this private development |
 | created_at / updated_at | moment in time | Recorded automatically in UTC |
@@ -42,6 +42,8 @@ platform.
 
 Validation rules from the specification:
 
+- FR-002: the street, the number, the interior and the colony are not requested at
+  registration; they are completed later by the administrator.
 - FR-004: the postal code must be exactly five digits.
 - FR-005: the name must not be empty and must not exceed 120 characters.
 - FR-006: a private development cannot repeat the combination of name and postal code.

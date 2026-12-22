@@ -2,7 +2,7 @@
 
 **Project**: Calzada App — multi-tenant SaaS for private developments (privadas) and
 apartment buildings (edificios departamentales) in Mexico
-**Constitution version**: 1.7.0
+**Constitution version**: 1.8.0
 **Status**: Approved
 **Approved**: 2026-12-22
 **Ratified**: 2026-12-22
@@ -1165,6 +1165,10 @@ acceptance criteria MUST be written in the plain-language form.
 The work of the project follows this flow, and no other. Each command is run in the
 order shown, and a step MUST NOT begin before the previous one has closed.
 
+The flow is consumed one specification at a time. A specification runs from
+`/speckit-specify` to `/speckit-converge`, and the next specification does not begin
+until the current one has finished.
+
 | Step | Command | What it does |
 | --- | --- | --- |
 | 1 | `/speckit-constitution` | Creates the constitution of the project. It is run once per project, and it is run again to amend it. |
@@ -1177,8 +1181,11 @@ order shown, and a step MUST NOT begin before the previous one has closed.
 | 8 | `/speckit-implement` | Implements the tasks, in the order the tasks define. |
 | 9 | `/speckit-converge` | Compares what was built against the specification, the plan and the tasks, and appends the work that is still missing. |
 
-- The constitution is the only step that is not per feature. It is run once when the
-  project starts, and again whenever the rules of the project change.
+- The constitution is the only step that is not per specification. It is run once when
+  the project starts, and again whenever the rules of the project change.
+- One specification is finished before the next one begins. Two specifications MUST NOT
+  be worked on at the same time, because the decisions of one would shape the
+  assumptions of the other and neither would be verifiable on its own.
 - The flow MAY be restarted at any point: a change to the specification returns to
   `/speckit-specify`, as the specification closure gate requires.
 - `/speckit-converge` is the step that closes the loop. A feature is not done until
@@ -1462,6 +1469,7 @@ The constitution uses MAJOR.MINOR.PATCH:
 | Version | Date | Summary of the change |
 | --- | --- | --- |
 | 1.0.0 | 2026-12-22 | Initial adoption and ratification of the approved constitution: preamble (purpose, applicability, normative language, order of authority, principle index), twelve principles with enforceable rules, compliance evidence, and rationale, product scope covering the three cores, the roles, and the role toggle, technology and content constraints (architecture and code standards, API and data contracts, OWASP Top 10 control mapping, accessibility standard, design system rules, performance budgets, localization formats, observability and audit, domain vocabulary, version control and branch strategy), development workflow and quality gates (task authoring standard, order of work, testing strategy, code review standard, definition of done, release management, non-compliance handling), and governance (authority, responsibility, amendment procedure, versioning policy, compliance review, exceptions, related documents). |
+| 1.8.0 | 2026-12-22 | Added the rule that the flow is consumed one specification at a time: a specification runs from /speckit-specify to /speckit-converge, and the next specification does not begin until the current one has finished. Two specifications MUST NOT be worked on at the same time, because the decisions of one would shape the assumptions of the other and neither would be verifiable on its own. |
 | 1.7.0 | 2026-12-22 | Corrected the model of the specification and the clarification: /speckit-specify is run once for each specification, and from the moment the specification is written the clarification is what confirms it. Every update to a specification is followed by a clarification run, and the specification is not merged until that run reports that no decision is open. The specification closure gate no longer asks for a second run of the specification command; it asks for the clarification run that confirms the specification holds together, with the same checks and the same record in the quality checklist. |
 | 1.6.0 | 2026-12-22 | Added the clarification requirement: every run of /speckit-specify MUST be followed by a run of /speckit-clarify before the specification goes to /speckit-plan, and every update to a specification MUST be followed by a clarification run as well, because an update can open a decision that nobody noticed. The specification MUST NOT go to the planning phase while a decision is open, and a clarification run that finds no open decision is still a valid run and is recorded like any other. The clarification and the closure run alternate, and the cycle ends with the closure run that reports no open decision, so that it can never loop forever. The clarification MUST NOT decide a question on its own. |
 | 1.5.0 | 2026-12-22 | Added the canonical flow of the project: the constitution, the specification, the clarification, the plan, the checklists, the tasks, the analysis, the implementation, and the convergence, in that order and with no other. The constitution is the only step that is not per feature. A step MUST NOT begin before the previous one has closed, the flow MAY be restarted at any point, and a feature is not done until the convergence reports that nothing remains to be built. |

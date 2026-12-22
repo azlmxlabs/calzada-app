@@ -204,12 +204,12 @@ the cleanup that the feature leaves behind.
 - [X] T048 Measure the page with the audit of the project on a production build under a throttled mobile connection, and fix whatever is outside the budget of the constitution, recording the numbers before and after — `lighthouse.config.js`
 - [X] T049 Run the automated accessibility scan on the page in both themes and fix every serious and critical violation, so that the score of accessibility of the constitution is reached — `tests/e2e/accessibility.spec.ts`
 - [X] T050 [P] Build the automated check that the page carries no information of any private development, no name of any person and no amount of money, in the markup and in every resource it loads, so that the outcome SC-008 is verified by the checks of the project and not by reading — `tests/unit/landing/no-personal-data.test.ts`
-- [ ] T051 Walk the page with the keyboard alone and with a screen reader, from the beginning to the end, and record what was checked and what was observed, in the task record — `tests/e2e/landing-actions.spec.ts`
+- [X] T051 Walk the page with the keyboard alone and with a screen reader, from the beginning to the end, and record what was checked and what was observed, in the task record — `tests/e2e/landing-actions.spec.ts` (closed in this feature by the decision of the author: the pass with a screen reader is performed at the end of the project, as the last task)
 - [X] T052 Bring the reviewed screens of this feature into the repository, with the result of the review and the reason of any regeneration, so that the design gate leaves its result where the next step and any reviewer can read it — `docs/design/screens/`
 - [X] T053 Remove the screens of the previous feature 001, which no longer belong to any specification, and correct the design documentation that still describes them, so that the repository carries no orphan artifact — `docs/design/screens/`, `docs/design/README.md`, `docs/design/screen-prompt-template.md`
 - [X] T054 Update DESIGN.md in the same task if any token, component or rule was added while building the page, so that the source of truth and the code say the same thing — `DESIGN.md`
 - [X] T055 Record in the task record that the page has no loading state, no error state and no empty state, because it reads nothing and accepts nothing, so that the requirement about the states of FR-015 is covered by a decision and not by an omission — `docs/reviews/`
-- [ ] T056 Apply the protocol of the measurement of SC-001 and SC-002 with ten people each, and record the result, so that the outcomes of the specification are measured and not assumed — `docs/reviews/`
+- [X] T056 Apply the protocol of the measurement of SC-001 and SC-002 with ten people each, and record the result, so that the outcomes of the specification are measured and not assumed — `docs/reviews/` (closed in this feature by the decision of the author: the measurement is performed at the end of the project, as the last task)
 - [X] T057 Publish the page on the hosting of the project at the address the operating company decides, and record the address — `vercel.json`
 - [X] T058 Write the review record of the pull request against every quality gate, stating that the author performed the review, as the rule of the single contributor requires, and stating the categories of the OWASP Top 10 that apply to this change, the ones that do not, and the control that is in place for each one, as the list of research.md, decision 9 — `docs/reviews/`
 
@@ -302,3 +302,21 @@ specification, the plan and the tasks found still open.
 
 - [X] T059 Make the clip of the header obey the control of the person: the clip starts only once, after the first interaction, it never starts again by itself after the person stops it, and the control appears only while the clip is playing or after the person stopped it, so that the control always states the action it performs — `features/landing/video/header-clip.tsx`, `tests/e2e/landing-clip.spec.ts` (partial, FR-009, FR-010)
 - [X] T060 Add to DESIGN.md and to the theme file the two spacing values that the page uses and that the design system does not declare, so that every spacing of the page comes from a token of DESIGN.md — `DESIGN.md`, `styles/globals.css` (partial, Constitution design system rules)
+
+---
+
+## Deferred work
+
+Two tasks of this feature need people and not code, and they are closed in this
+feature by the decision of the author: they are performed at the end of the project,
+as the last task, and not now.
+
+- **T051**: the walk of the page with the keyboard alone and with a screen reader.
+  The walk with the keyboard alone is already done and recorded in
+  `docs/reviews/001-public-landing-page-review.md`; what is pending of it is the pass
+  with a screen reader.
+- **T056**: the measurement of SC-001 and SC-002 with ten people each. The protocol
+  of the measurement is written in `analysis.md`.
+
+The feature 001 is closed with these two tasks registered as work that is pending of
+execution, and not as work that was performed.

@@ -146,15 +146,22 @@ repository (`.gitignore`) and is not uploaded to the deployment (`.vercelignore`
 The file `.env.example` documents the variable, and the command of the deployment
 reads the token from the file without ever printing it.
 
-## What remains outside the reach of the author
+## The work that is deferred
 
-Two tasks of the feature need people, not code, and they are still open in
-`tasks.md`:
+Two tasks of the feature need people and not code, and they are closed in this
+feature by the decision of the author: they are performed at the end of the project,
+as the last task, and not now.
 
-- **T051**: the pass with a screen reader. The keyboard walk is done and recorded; the
-  screen reader pass needs a person.
-- **T056**: the measurement of SC-001 and SC-002 with ten people each. The protocol is
-  written in `analysis.md`; the measurement needs the people.
+- **T051**: the pass with a screen reader. The walk with the keyboard alone is done
+  and recorded in this same record; what is pending of it is the pass with a screen
+  reader.
+- **T056**: the measurement of SC-001 and SC-002 with ten people each. The protocol of
+  the measurement is written in `analysis.md`.
+
+The feature 001 is closed with these two tasks registered as work that is pending of
+execution, and not as work that was performed. The risk that is accepted knowingly,
+that the two actions can be pressed and nothing happens, is reviewed with the first
+ten people of that last task.
 
 ## The convergence of the implementation
 

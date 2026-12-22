@@ -2,7 +2,7 @@
 
 **Project**: Calzada App — multi-tenant SaaS for private developments (privadas) and
 apartment buildings (edificios departamentales) in Mexico
-**Constitution version**: 1.3.0
+**Constitution version**: 1.4.0
 **Status**: Approved
 **Approved**: 2026-12-22
 **Ratified**: 2026-12-22
@@ -96,6 +96,11 @@ justifies it.
 | X | Language and Market | Spanish (Mexico) interface, English code. |
 | XI | Necessary Comments | Critical logic carries an explanation of its intent. |
 | XII | Version Control and Branch Strategy | Every change travels through a protected branch, a reviewed pull request, and a named release. |
+
+A specification is not a document but a gate: it is written with the `/speckit-specify`
+command and closed with it, and no feature advances while an open decision remains in
+it. The rule is stated in full in the specification closure gate, in the development
+workflow section.
 
 ## Core Principles
 
@@ -979,6 +984,12 @@ requirement.
   publish a tag or a release without explicit authorisation.
 - An agent MUST report the branch it used, the commits it created, and the checks it
   ran, so that the work can be reviewed by a person.
+- An agent that changes a specification MUST run `/speckit-specify` on that feature
+  before it reports the work as finished, and MUST report the result of the run and
+  the date of it.
+- An agent that finds an open decision in a specification MUST NOT decide it on its
+  own and MUST NOT report the specification as complete; it MUST take the decision to
+  the person through `/speckit-clarify`.
 
 ### Application Programming Interface and Data Contracts
 
@@ -1148,15 +1159,43 @@ acceptance criteria MUST be written in the plain-language form.
 
 ### Order of Work
 
-1. Define the task and its test scenarios, and obtain approval.
-2. Produce the screens of the feature in Google Stitch from the approved specification
+1. Write the specification of the feature with the `/speckit-specify` command, and
+   confirm it against the specification closure gate described below.
+2. Define the task and its test scenarios, and obtain approval.
+3. Produce the screens of the feature in Google Stitch from the approved specification
    and the approved design system, and review them as described in the design gate.
-3. Write the tests and confirm that they fail for the expected reason.
-4. Implement the minimum that satisfies the approved task.
-5. Make the tests pass, then refactor without changing behaviour.
-6. Verify every quality gate listed below.
-7. Update DESIGN.md, the documentation, and the constitution if the change affects
+4. Write the tests and confirm that they fail for the expected reason.
+5. Implement the minimum that satisfies the approved task.
+6. Make the tests pass, then refactor without changing behaviour.
+7. Verify every quality gate listed below.
+8. Update DESIGN.md, the documentation, and the constitution if the change affects
    them.
+
+### Specification Closure Gate
+
+No specification is complete until it has been written and then closed. The closure
+gate is a requirement of this constitution and applies to every feature.
+
+- Every feature MUST have its specification written with the `/speckit-specify`
+  command. A specification that was written by hand, or that was carried over from
+  another feature, does not satisfy this gate.
+- Every change to an existing specification MUST be followed by a run of
+  `/speckit-specify` against that feature, before the change is merged. The run MUST
+  confirm that the specification still holds together: that it has no placeholder left
+  over, that no requirement contradicts another, that every requirement and every
+  measurable outcome is testable, and that the derived artifacts that depend on it —
+  the data model, the database contract, the HTTP contract, the quickstart, and the
+  screens — say the same thing as the specification.
+- The run MUST be recorded. The specification quality checklist of the feature MUST
+  state the date of the run, the questions that were answered in it, and the result of
+  each item of the checklist.
+- A specification change that does not carry the result of a closure run MUST NOT be
+  merged.
+- The closure gate does not replace the clarification command. A specification whose
+  closure run finds an open decision MUST be taken through `/speckit-clarify`, and
+  the closure run is repeated until no open decision remains.
+- The evidence of the gate is the checklist of the feature and the history of the
+  repository, which MUST show the run for every specification change.
 
 ### Design Before Implementation
 
@@ -1346,6 +1385,8 @@ The constitution uses MAJOR.MINOR.PATCH:
 - docs/design — the design workflow: the template for the prompts sent to Stitch, the
   identifiers of the project and of the design systems, and the rules that apply to the
   generated screens.
+- docs/workflow.md — the feature workflow: the order of the Spec Kit commands, what a
+  closure run of the specification checks, and the artifacts of a feature.
 - Architecture decision records — structural decisions and their rationale.
 - Interface contracts — the endpoints, events, and data structures published by the
   platform.
@@ -1357,6 +1398,7 @@ The constitution uses MAJOR.MINOR.PATCH:
 | Version | Date | Summary of the change |
 | --- | --- | --- |
 | 1.0.0 | 2026-12-22 | Initial adoption and ratification of the approved constitution: preamble (purpose, applicability, normative language, order of authority, principle index), twelve principles with enforceable rules, compliance evidence, and rationale, product scope covering the three cores, the roles, and the role toggle, technology and content constraints (architecture and code standards, API and data contracts, OWASP Top 10 control mapping, accessibility standard, design system rules, performance budgets, localization formats, observability and audit, domain vocabulary, version control and branch strategy), development workflow and quality gates (task authoring standard, order of work, testing strategy, code review standard, definition of done, release management, non-compliance handling), and governance (authority, responsibility, amendment procedure, versioning policy, compliance review, exceptions, related documents). |
+| 1.4.0 | 2026-12-22 | Added the specification closure gate: every feature MUST have its specification written with the /speckit-specify command, every change to a specification MUST be followed by a run of that command against the same feature before the change is merged, the run MUST be recorded in the specification quality checklist, a specification change without the result of a closure run MUST NOT be merged, and an open decision found by the run MUST be taken through /speckit-clarify. The rules for AI agents were extended so that an agent that changes a specification runs the closure gate and reports its result, and so that it never decides an open specification question on its own. |
 | 1.3.0 | 2026-12-22 | Added the design before implementation gate: the screens of a feature are produced and reviewed in Google Stitch from the approved specification and the approved design system before any interface code is written, the exported code is never treated as an implementation, the design system is synchronized with DESIGN.md in both themes, and the design exploration tool is recorded in the technology stack. |
 | 1.2.0 | 2026-12-22 | Added the technology stack section, recording the choices selected in the planning phase of the first feature: Next.js 16 on Vercel, Supabase with Row Level Security for the database, Tailwind CSS v4 with shadcn/ui, TanStack Query, Zod with react-hook-form, Vitest with Playwright, and GitHub Actions as the required status checks. DESIGN.md is approved, which resolves the design token question and unblocks interface work. The surcharge rules remain an open question. |
 | 1.1.0 | 2026-12-22 | Adapted the review requirement to a single-contributor project: added the solo-operation rule to principle XII, the solo operation subsection to the version control section, and the self-review rules to the code review standard, the responsibility matrix, and the compliance review. The pull request, linear history, force push, deletion, and conversation resolution requirements are unchanged. The reviewer independence rule is reinstated automatically when a second contributor with write access is added. |

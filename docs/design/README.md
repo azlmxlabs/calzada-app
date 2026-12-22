@@ -47,7 +47,8 @@ reviewed without opening Stitch.
 
 ## The order of work
 
-1. The specification is approved (see /speckit-specify).
+1. The specification is written and closed with /speckit-specify, as described in
+   docs/workflow.md.
 2. The screens are generated in Stitch, one per user story, using the template in
    screen-prompt-template.md and the design system of the project.
 3. The screens are reviewed against the specification and against the accessibility

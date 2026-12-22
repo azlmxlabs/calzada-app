@@ -32,7 +32,7 @@ constitution. This specification, the code, and the identifiers are in English.
 - Q: In which theme is the page published? → A: In both, light and dark. The page follows the preference of the operating system of the visitor, and it offers a switch to choose the other theme. Both themes use the tokens of the design system, and the page is reviewed in both before it is published.
 - Q: How complete is the list of features the page presents? → A: Curated. The page presents the features that matter to a person deciding whether the product fits their private development, grouped by the three groups the product serves: what the administrator does, what the committee of neighbors does, and what the resident sees. Every feature the page presents is a real capability of the product, and the page says that the product has more than what it shows.
 - Q: How is the motion of the page decided? → A: The movement is decoration. It never carries information that the text does not already carry, it never blocks the reading of the page, and the page stays completely usable and complete when the movement is not shown.
-- Q: What is the video in the header? → A: A short, silent, looping clip with an abstract animation that evokes the operation of a private development: cards settling into place, a quota being recorded, a status changing. It shows no screen of the product and no data of any person, it has no sound, and it has a still image as its fallback. It is decoration and it is never the only way to understand the page.
+- Q: What is the video in the header? → A: A short, silent, looping clip with an abstract animation that evokes the operation of a private development: cards settling into place, a quota being recorded, a status changing. It shows no screen of the product and no data of any person, it has no sound, and it has a still image as its fallback. It loops, and the page offers a visible control that pauses it, because the movement of the page may not go on for more than five seconds without the person being able to stop it. It is decoration and it is never the only way to understand the page.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -173,6 +173,9 @@ that nothing is lost in any of the three.
   never shows a name, and never shows an amount of money of a person.
 - What happens when the person reaches the page with the motion turned off? Nothing
   is missing: the movement never carried content of its own.
+- What happens when the person pauses the clip of the header? The animation stops on
+  the frame it shows, the still image stays available, and the control lets the person
+  start it again. The page is complete with the clip paused.
 - What happens when the page is printed? The person gets a readable document with the
   content in a sensible order, without the video and without the movement.
 - What happens when the text is enlarged to 200 percent? The content stays readable and
@@ -212,8 +215,9 @@ that nothing is lost in any of the three.
 - **FR-010**: The video of the header MUST be silent, MUST show an abstract animation
   that evokes the operation of a private development without showing any screen of the
   product, any name or any amount of money of a person, MUST NOT be the only way to
-  understand the page, and MUST show a still image while it is not playing or when it
-  cannot be played.
+  understand the page, MUST show a still image while it is not playing or when it
+  cannot be played, and, while it is playing, MUST offer a visible control that pauses
+  it, operable with the keyboard alone and labelled in Mexican Spanish.
 - **FR-011**: The video MUST NOT start playing on its own before the person has
   interacted with the page, and MUST NOT carry sound.
 - **FR-012**: Every image and every video MUST have a text alternative that describes
@@ -262,15 +266,16 @@ that nothing is lost in any of the three.
   its condition of being shown. It never carries information of its own.
 - **Header clip**: The short silent video of the header, an abstract animation that
   evokes the operation of a private development without showing any screen of the
-  product, with its still image as the fallback.
+  product, with its still image as the fallback, and with a visible control that pauses
+  it while it plays.
 
 ## Out of Scope
 
 The following belong to later features and MUST NOT be built as part of this one:
 
 - The registration of the private development itself, the sign-in screen and the
-  session. The page points at the registration, so the page and that screen are
-  published together.
+  session. The two actions of the page are built and reviewed with this feature and
+  they are connected to those screens when those screens are built.
 - The screens of the administration, committee and resident cores.
 - A public blog, a news section, a page of frequently asked questions, and a page of
   terms and conditions.
@@ -286,8 +291,15 @@ The following belong to later features and MUST NOT be built as part of this one
 
 - **SC-001**: 90% of the people who see the page for the first time can say what the
   product does and who it is for, without scrolling and with the movement turned off.
+  The outcome is measured by showing the first screen, with the movement turned off and
+  without scrolling, to ten people who have never heard of the product, and asking
+  each of them to say in one sentence what the product does and who it is for. The
+  outcome is met when at least nine of the ten answers are correct.
 - **SC-002**: 90% of the people who reach the features section name at least one task
-  the product would take off their plate.
+  the product would take off their plate. The outcome is measured by showing the
+  features section to ten people who have never heard of the product, and asking each
+  of them to name one task the product would take off their plate. The outcome is met
+  when at least nine of the ten answers name a real task of the product.
 - **SC-003**: The two actions of the product, the registration and the sign-in, are
   found by every person who looks for them, and pressing them never leaves the
   visitor on a page that does not exist and never asks them for anything.

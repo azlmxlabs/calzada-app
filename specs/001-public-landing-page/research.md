@@ -89,8 +89,13 @@ clip has to be editable).
 
 **Decision**: The header shows the still image. The clip starts the first time the
 person does anything on the page — a click, a tap, a scroll or a key press — and then
-it loops silently. If the operating system asks for reduced motion, the clip never
-plays and the still image stays.
+it loops silently. While it plays, the page shows a visible control that pauses it,
+because FR-009 forbids a movement that goes on for more than five seconds without the
+person being able to stop it. If the operating system asks for reduced motion, the
+clip never plays and the still image stays.
+
+The control was decided by the person on 2026-12-22, when the analysis of the feature
+found the conflict between the loop of the clip and FR-009.
 
 **Rationale**: FR-011 forbids the video from starting on its own before the person has
 interacted with the page, and FR-009 requires the page to respect the preference of

@@ -93,7 +93,8 @@ specs/001-public-landing-page/
 ├── quickstart.md        # Phase 1 output (/speckit-plan command)
 ├── contracts/           # Phase 1 output (/speckit-plan command)
 │   └── interface-contract.md
-└── tasks.md             # Phase 2 output (/speckit-tasks command - NOT created by /speckit-plan)
+├── tasks.md             # Phase 2 output (/speckit-tasks command - NOT created by /speckit-plan)
+└── analysis.md          # The report of /speckit-analyze, with its findings and their resolution
 ```
 
 ### Source Code (repository root)
@@ -102,7 +103,6 @@ specs/001-public-landing-page/
 src/
 ├── app/
 │   ├── layout.tsx              # Root layout: fonts, theme script, metadata
-│   ├── globals.css             # The theme file with the tokens of DESIGN.md
 │   └── (public)/
 │       └── page.tsx            # The landing page (the only route of this feature)
 ├── components/
@@ -117,9 +117,11 @@ src/
 │       └── video/
 │           └── header-clip.tsx # The clip of the header and its poster
 ├── lib/
-│   └── ...                     # Shared utilities of the application
+│   ├── config.ts         # The configuration of the application, validated at startup
+│   └── observability/    # The structured logging and the observation of the project
 └── styles/
-    └── globals.css             # Tailwind v4 theme with the tokens of DESIGN.md
+    ├── globals.css       # Tailwind v4 theme with the tokens of DESIGN.md
+    └── print.css         # The printed version of the page
 
 public/
 ├── media/
@@ -135,9 +137,24 @@ tests/
 ├── e2e/                 # Playwright, including the accessibility scan
 └── fixtures/
 
-docs/design/
-└── screens/             # The reviewed screens of this feature, brought back from Stitch
+docs/
+├── design/
+│   └── screens/         # The reviewed screens of this feature, brought back from Stitch
+└── reviews/             # The review record of every pull request
+
+lighthouse.config.js     # The audit of the performance, with the budgets of the constitution
+vercel.json              # The deployment of the page
 ```
+
+**Structure Decision**: a single Next.js application at the root of the repository,
+with the three cores separable inside `src/features` as they arrive. The landing page
+is its own feature module (`src/features/landing`), because it belongs to no core:
+it is public and it is not scoped to a private development. The shadcn/ui primitives
+live in `src/components/ui` so that every later feature reuses them. The repository
+holds no code today, so this feature scaffolds the application and the CI pipeline
+that the constitution requires. The theme file lives in `src/styles/globals.css`, the
+only place where the tokens of DESIGN.md are written, and the printed version of the
+page lives in `src/styles/print.css`.
 
 **Structure Decision**: a single Next.js application at the root of the repository,
 with the three cores separable inside `src/features` as they arrive. The landing page

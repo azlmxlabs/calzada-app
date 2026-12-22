@@ -41,6 +41,7 @@ specification is closed. Every run is recorded here, with the date and the resul
 | 2026-12-22 | `/speckit-clarify` | Five open decisions settled | Five decisions written into the specification; 16 of 16 items pass |
 | 2026-12-22 | `/speckit-clarify` | Behavior of the two actions of the page settled | Decision written into the specification; 16 of 16 items pass |
 | 2026-12-22 | `/speckit-clarify` | Plan and derived artifacts written, checked against the specification | No decision open; two corrections made in the derived artifacts; 16 of 16 items pass |
+| 2026-12-22 | `/speckit-clarify` | Analysis of the feature: the contradiction and the decision about the clip | One contradiction corrected, one decision taken by the person, twelve findings applied; 16 of 16 items pass |
 
 ### Clarification run of 2026-12-22
 
@@ -117,6 +118,41 @@ numbered in a single sequence, nine measurable outcomes numbered in a single seq
 fourteen acceptance scenarios, every requirement traceable to an artifact and every
 measurable outcome traceable to a journey, no placeholder left from the template, and
 no requirement that contradicts another.
+
+### Clarification run of 2026-12-22 (fourth)
+
+The run was made after the analysis of the feature, which found thirteen findings and
+one decision that belonged to the person.
+
+One decision was open and was taken by the person on 2026-12-22:
+
+7. The clip of the header keeps its loop and gains a visible control that pauses it,
+   operable with the keyboard and labelled in Mexican Spanish. The decision answers the
+   conflict between the loop of the clip and the rule that the movement of the page may
+   not go on for more than five seconds without the person being able to stop it.
+
+The contradiction that the analysis found was corrected: the out-of-scope section no
+longer says that the page and the registration are published together, which is the
+wording of the decision that was replaced.
+
+The decision was written into the clarification session, the requirement FR-010, the
+entity of the header clip, the edge case of the person who pauses it, the decision five
+of the research, the contract of the clip and the content model. The measurement of the
+outcomes SC-001 and SC-002 was written down at the same time, so that the ninety
+percent of the specification can be measured and not assumed.
+
+The remaining twelve findings were applied to the plan and to the tasks: the coverage
+of FR-018, the citations of the fields of the content model, the automated check of the
+absence of data, the record of the categories of the OWASP Top 10, the pass with a
+screen reader, the statement of the regression scenarios, the structure of the plan,
+the path of the theme file, the task that brings the reviewed screens into the
+repository, and the record of the absence of states of the page.
+
+After the corrections, the validation confirmed: twenty-three functional requirements
+numbered in a single sequence, nine measurable outcomes numbered in a single sequence,
+fourteen acceptance scenarios, every requirement with a task, every measurable outcome
+with a journey, no placeholder left from the template, and no requirement that
+contradicts another.
 
 ## Validation Notes
 

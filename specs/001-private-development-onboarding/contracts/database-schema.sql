@@ -5,6 +5,11 @@
 -- This file is the executable form of data-model.md. It is the source of truth for the
 -- shape of the data and for the isolation between private developments, which the
 -- constitution requires to be enforced by construction.
+--
+-- The registration captures the name, the postal code, the municipality and the state.
+-- The street, the number, the interior and the colony are completed later by the
+-- administrator from Editar datos, so only the municipality and the state are required
+-- in the location.
 
 create extension if not exists pgcrypto;
 
@@ -29,9 +34,8 @@ create table public.private_developments (
   created_by uuid references auth.users (id) on delete set null,
   constraint private_developments_name_length check (char_length(btrim(name)) between 1 and 120),
   constraint private_developments_postal_code_format check (postal_code ~ '^[0-9]{5}$'),
-  constraint private_developments_address_present check (
-    address ? 'street' and address ? 'number' and address ? 'colony'
-    and address ? 'municipality' and address ? 'state'
+  constraint private_developments_location_present check (
+    address ? 'municipality' and address ? 'state'
   )
 );
 

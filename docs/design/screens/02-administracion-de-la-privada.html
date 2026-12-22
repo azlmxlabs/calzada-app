@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+
+<html lang="es-MX"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Calzada App — Administración de la Privada</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed": "#9cf2e8",
+            "outline-variant": "#bdc9c6",
+            "surface-container-high": "#e8e8e8",
+            "on-primary-fixed-variant": "#00504a",
+            "surface-tint": "#006a63",
+            "surface-dim": "#dadada",
+            "on-tertiary-fixed-variant": "#72361b",
+            "on-surface-variant": "#3e4947",
+            "outline": "#6e7977",
+            "inverse-primary": "#80d5cb",
+            "on-secondary-fixed": "#00201d",
+            "error": "#ba1a1a",
+            "on-background": "#1a1c1c",
+            "error-container": "#ffdad6",
+            "surface-container-low": "#f3f3f4",
+            "surface-container": "#eeeeee",
+            "on-secondary-fixed-variant": "#2e4c48",
+            "on-tertiary-container": "#ffe5db",
+            "tertiary-fixed": "#ffdbce",
+            "inverse-surface": "#2f3131",
+            "secondary-fixed": "#c8e9e4",
+            "on-error-container": "#93000a",
+            "tertiary-container": "#9c573a",
+            "primary": "#005c55",
+            "inverse-on-surface": "#f0f1f1",
+            "primary-container": "#0f766e",
+            "on-primary-container": "#a3faef",
+            "surface-variant": "#e2e2e2",
+            "secondary-container": "#c5e6e1",
+            "on-tertiary": "#ffffff",
+            "on-error": "#ffffff",
+            "surface-bright": "#f9f9f9",
+            "tertiary": "#7f4025",
+            "on-primary-fixed": "#00201d",
+            "background": "#f9f9f9",
+            "on-secondary": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "secondary-fixed-dim": "#accdc8",
+            "secondary": "#466460",
+            "on-primary": "#ffffff",
+            "on-surface": "#1a1c1c",
+            "primary-fixed-dim": "#80d5cb",
+            "on-secondary-container": "#4a6864",
+            "on-tertiary-fixed": "#370e00",
+            "surface": "#f9f9f9",
+            "tertiary-fixed-dim": "#ffb598",
+            "surface-container-highest": "#e2e2e2"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Inter"
+            ],
+            "display": [
+              "Inter"
+            ],
+            "body": [
+              "Inter"
+            ],
+            "label": [
+              "Inter"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest shadow-sm sticky top-0 z-30 w-full">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-6 h-16">
+<div class="flex items-center gap-8">
+<a class="text-xl font-bold font-headline text-primary tracking-tight" href="#">Calzada App</a>
+<nav class="hidden md:flex items-center gap-6">
+<a class="border-b-2 border-primary text-primary font-semibold pb-1 text-sm hover:text-primary transition-colors duration-150" href="#">Inicio</a>
+<a class="text-on-surface-variant pb-1 text-sm hover:text-primary transition-colors duration-150" href="#">Calles y Pisos</a>
+<a class="text-on-surface-variant pb-1 text-sm hover:text-primary transition-colors duration-150" href="#">Residentes</a>
+<a class="text-on-surface-variant pb-1 text-sm hover:text-primary transition-colors duration-150" href="#">Pagos</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button aria-label="Notificaciones" class="p-2 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="notifications">notifications</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center text-xs font-semibold" title="Avatar del administrador de la privada">
+          AD
+        </div>
+</div>
+</div>
+</header>
+<div class="flex flex-1 max-w-7xl w-full mx-auto">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col justify-between w-64 shrink-0 bg-surface-container-low py-6 px-4">
+<div class="space-y-6">
+<!-- Header Privada -->
+<div class="px-3">
+<div class="text-lg font-bold font-headline text-on-surface leading-snug">Privada del Roble</div>
+<div class="text-xs text-on-surface-variant mt-0.5 tabular-nums">C.P. 06700 · Activa</div>
+</div>
+<!-- Navigation Tabs -->
+<nav class="space-y-1">
+<a class="flex items-center gap-3 py-2 text-primary font-semibold border-l-2 border-primary pl-3 text-sm transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="apartment">apartment</span>
+<span>Privada</span>
+</a>
+<a class="flex items-center gap-3 py-2 text-on-surface-variant pl-3 text-sm hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="map">map</span>
+<span>Calles y Pisos</span>
+</a>
+<a class="flex items-center gap-3 py-2 text-on-surface-variant pl-3 text-sm hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="group">group</span>
+<span>Residentes</span>
+</a>
+<a class="flex items-center gap-3 py-2 text-on-surface-variant pl-3 text-sm hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="payments">payments</span>
+<span>Pagos</span>
+</a>
+</nav>
+</div>
+<!-- Footer Tab -->
+<div class="pt-4">
+<a class="flex items-center gap-3 py-2 text-on-surface-variant pl-3 text-sm hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+<span>Configuración</span>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 bg-surface-container-lowest p-6 md:p-8 space-y-6">
+<!-- 1. Barra superior de contexto -->
+<div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-outline-variant/50">
+<div class="text-sm font-medium text-on-surface">Privada del Roble</div>
+<div class="flex items-center gap-3">
+<span class="text-sm text-on-surface-variant tabular-nums">C.P. 06700</span>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary-container text-primary">
+            Activa
+          </span>
+</div>
+</div>
+<!-- 2. Encabezado de sección -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div>
+<h1 class="text-2xl font-bold font-headline text-on-surface tracking-tight">Privada del Roble</h1>
+<p class="text-sm text-on-surface-variant mt-1">
+            Avenida Roble 120, Roma Norte, Álvaro Obregón, Ciudad de México
+          </p>
+</div>
+<div>
+<button class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-sm font-medium bg-primary-container text-on-primary hover:bg-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-colors duration-150" type="button">
+            Editar datos
+          </button>
+</div>
+</div>
+<!-- 3. Interruptor de pestañas -->
+<div class="border-b border-outline-variant/50">
+<nav aria-label="Pestañas de la privada" class="flex gap-6">
+<button class="pb-3 text-sm font-semibold text-primary border-b-2 border-primary transition-colors duration-150" id="tab-calles" onclick="switchTab('calles')" type="button">
+            Calles
+          </button>
+<button class="pb-3 text-sm font-medium text-on-surface-variant border-b-2 border-transparent hover:text-on-surface transition-colors duration-150" id="tab-pisos" onclick="switchTab('pisos')" type="button">
+            Pisos
+          </button>
+</nav>
+</div>
+<!-- 4. Diseño de dos columnas -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+<!-- Columna principal (izquierda) -->
+<section class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant/60 rounded-lg overflow-hidden">
+<div class="px-6 py-4 border-b border-outline-variant/50">
+<h2 class="text-base font-semibold font-headline text-on-surface" id="card-title">Calles de la privada</h2>
+</div>
+<!-- Contenido Calles -->
+<div id="panel-calles">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<tbody class="divide-y divide-outline-variant/40">
+<tr class="hover:bg-surface-container-low/50 transition-colors duration-150">
+<td class="px-6 py-3.5 text-sm font-medium text-on-surface">Avenida Roble</td>
+<td class="px-6 py-3.5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary-container text-primary">
+                        Activa
+                      </span>
+</td>
+<td class="px-6 py-3.5 text-right">
+<button aria-label="Acciones para Avenida Roble" class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors duration-150">
+<td class="px-6 py-3.5 text-sm font-medium text-on-surface">Calle Cedro</td>
+<td class="px-6 py-3.5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary-container text-primary">
+                        Activa
+                      </span>
+</td>
+<td class="px-6 py-3.5 text-right">
+<button aria-label="Acciones para Calle Cedro" class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors duration-150">
+<td class="px-6 py-3.5 text-sm font-medium text-on-surface">Calle Fresno</td>
+<td class="px-6 py-3.5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary-container text-primary">
+                        Activa
+                      </span>
+</td>
+<td class="px-6 py-3.5 text-right">
+<button aria-label="Acciones para Calle Fresno" class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pie de tarjeta -->
+<div class="px-6 py-4 bg-surface-container-low/40 border-t border-outline-variant/50 flex flex-wrap items-center justify-between gap-4">
+<span class="text-sm text-on-surface-variant tabular-nums">3 calles registradas</span>
+<button class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-sm font-medium border border-outline-variant text-on-surface bg-surface-container-lowest hover:bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-colors duration-150" type="button">
+                Registrar calle
+              </button>
+</div>
+</div>
+<!-- Contenido Pisos (oculto por defecto) -->
+<div class="hidden" id="panel-pisos">
+<div class="px-6 py-10 text-center">
+<p class="text-sm text-on-surface-variant">No hay pisos registrados en esta privada.</p>
+</div>
+<div class="px-6 py-4 bg-surface-container-low/40 border-t border-outline-variant/50 flex flex-wrap items-center justify-between gap-4">
+<span class="text-sm text-on-surface-variant tabular-nums">0 pisos registrados</span>
+<button class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-sm font-medium border border-outline-variant text-on-surface bg-surface-container-lowest hover:bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-colors duration-150" type="button">
+                Registrar piso
+              </button>
+</div>
+</div>
+</section>
+<!-- Columna lateral (derecha) -->
+<aside class="bg-surface-container-lowest border border-outline-variant/60 rounded-lg overflow-hidden">
+<div class="px-6 py-4 border-b border-outline-variant/50">
+<h2 class="text-base font-semibold font-headline text-on-surface">Actividad reciente</h2>
+</div>
+<div class="divide-y divide-outline-variant/40">
+<div class="px-6 py-3.5 flex items-start justify-between gap-4">
+<span class="text-xs text-on-surface leading-relaxed">Se registró la calle Avenida Roble</span>
+<span class="text-xs text-on-surface-variant tabular-nums shrink-0">14 oct, 10:24</span>
+</div>
+<div class="px-6 py-3.5 flex items-start justify-between gap-4">
+<span class="text-xs text-on-surface leading-relaxed">Se actualizó la dirección</span>
+<span class="text-xs text-on-surface-variant tabular-nums shrink-0">12 oct, 16:40</span>
+</div>
+<div class="px-6 py-3.5 flex items-start justify-between gap-4">
+<span class="text-xs text-on-surface leading-relaxed">Se registró la Privada del Roble</span>
+<span class="text-xs text-on-surface-variant tabular-nums shrink-0">10 oct, 09:15</span>
+</div>
+</div>
+</aside>
+</div>
+</main>
+</div>
+<script>
+    function switchTab(tab) {
+      const tabCalles = document.getElementById('tab-calles');
+      const tabPisos = document.getElementById('tab-pisos');
+      const panelCalles = document.getElementById('panel-calles');
+      const panelPisos = document.getElementById('panel-pisos');
+      const cardTitle = document.getElementById('card-title');
+
+      if (tab === 'calles') {
+        tabCalles.className = 'pb-3 text-sm font-semibold text-primary border-b-2 border-primary transition-colors duration-150';
+        tabPisos.className = 'pb-3 text-sm font-medium text-on-surface-variant border-b-2 border-transparent hover:text-on-surface transition-colors duration-150';
+        panelCalles.classList.remove('hidden');
+        panelPisos.classList.add('hidden');
+        cardTitle.textContent = 'Calles de la privada';
+      } else {
+        tabPisos.className = 'pb-3 text-sm font-semibold text-primary border-b-2 border-primary transition-colors duration-150';
+        tabCalles.className = 'pb-3 text-sm font-medium text-on-surface-variant border-b-2 border-transparent hover:text-on-surface transition-colors duration-150';
+        panelPisos.classList.remove('hidden');
+        panelCalles.classList.add('hidden');
+        cardTitle.textContent = 'Pisos de la privada';
+      }
+    }
+  </script>
+</body></html>

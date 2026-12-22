@@ -26,11 +26,13 @@ constitution. This specification, the code, and the identifiers are in English.
 
 The platform operator signs in to Calzada App and registers a private development so
 that it can start operating on the platform. The operator enters the name of the
-private development or apartment building, its postal code, its address, and states
-whether the structure is made of streets (a private development) or of floors (an
-apartment building). On submission, the private development is created, the first
-administrator account is created for the address the operator provides, and that
-administrator is granted the administrator role for that private development.
+private development or apartment building, its postal code, its municipality and its
+state, and states whether the structure is made of streets (a private development) or of
+floors (an apartment building). The street address is not asked for at this step; the
+first administrator completes it later from the private development. On submission, the
+private development is created, the first administrator account is created for the email
+address the operator provides, and that administrator is granted the administrator role
+for that private development.
 
 **Why this priority**: Nothing else in the product can exist without a private
 development. This is the smallest slice that produces real value: one private
@@ -44,23 +46,28 @@ private development, and delivering no other value on its own.
 
 1. **Given** a platform operator is signed in and no private development exists yet,
    **When** the operator registers a private development named Privada del Roble with
-   postal code 06700, address Avenida Roble 120, and structure type Private
-   development, **Then** the private development is created and appears in the list of
-   private developments.
-2. **Given** a registered private development, **When** the operator provides the email
+   postal code 06700, municipality Alvaro Obregon, state Ciudad de Mexico, and structure
+   type Private development, **Then** the private development is created and appears in
+   the list of private developments.
+2. **Given** a platform operator is registering a private development, **When** the
+   operator reaches the form, **Then** the form asks only for the name, the postal code,
+   the municipality, the state, the structure type and the email address of the first
+   administrator, and it does not ask for the street, the number, the interior or the
+   colony.
+3. **Given** a registered private development, **When** the operator provides the email
    address of the first administrator, **Then** an administrator account is created for
    that email address with the administrator role for that private development, and no
    other private development.
-3. **Given** a private development already registered, **When** the operator tries to
+4. **Given** a private development already registered, **When** the operator tries to
    register another one with the same name and postal code, **Then** the system
    refuses it and explains in plain language that a private development with that name
    and postal code already exists.
-4. **Given** the operator is entering a postal code, **When** the postal code does not
+5. **Given** the operator is entering a postal code, **When** the postal code does not
    have exactly five digits, **Then** the system refuses to save and explains that the
    postal code must have five digits.
-5. **Given** the operator is registering a private development, **When** the operator
+6. **Given** the operator is registering a private development, **When** the operator
    confirms the form, **Then** the operator sees the registered private development
-   with its name, address, and structure type.
+   with its name, postal code, municipality, state, and structure type.
 
 ---
 
@@ -126,21 +133,21 @@ and label.
 ### User Story 4 - Review and correct the registered information (Priority: P3)
 
 The administrator of a private development reviews the information that was registered
-and corrects what is wrong, so that the address, the structure, and the contact
-details stay accurate over time.
+and corrects what is wrong, so that the location, the street address, the structure and
+the contact details stay accurate over time.
 
 **Why this priority**: Corrections are needed but the private development is usable
 without them. They are also a natural part of maintenance.
 
-**Independent Test**: Can be fully tested by changing the address of a registered
-private development and confirming that the new address is shown and that the change
-is recorded.
+**Independent Test**: Can be fully tested by adding the street address of a registered
+private development and confirming that the new address is shown and that the change is
+recorded.
 
 **Acceptance Scenarios**:
 
-1. **Given** a registered private development, **When** the administrator changes the
-   address, **Then** the new address is saved and shown, and the change is recorded
-   with the moment it happened and who made it.
+1. **Given** a registered private development that has no street address yet,
+   **When** the administrator adds the street address, **Then** the new address is saved
+   and shown, and the change is recorded with the moment it happened and who made it.
 2. **Given** a private development that already has streets, **When** the administrator
    tries to change the structure type from streets to floors, **Then** the system
    refuses the change and explains that the structure type cannot be changed once the
@@ -172,6 +179,9 @@ is recorded.
 - What happens when the operator submits the registration form twice by accident? Only
   one private development is created, and the operator is taken to that private
   development rather than to a duplicate.
+- What happens when a private development has no street address yet? The system states
+  plainly that the address is pending, and the administrator is offered the option to
+  complete it from Editar datos.
 
 ## Requirements *(mandatory)*
 
@@ -180,7 +190,8 @@ is recorded.
 - **FR-001**: The platform MUST allow an authorized platform operator to register a new
   private development.
 - **FR-002**: The registration MUST capture the name of the private development, its
-  postal code, its address, and its structure type.
+  postal code, its municipality, its state, and its structure type. It MUST NOT request
+  the street, the number, the interior or the colony at this step.
 - **FR-003**: The structure type MUST be exactly one of: private development made of
   streets, or apartment building made of floors.
 - **FR-004**: The postal code MUST be validated as exactly five digits before the
@@ -212,9 +223,9 @@ is recorded.
 - **FR-015**: The system MUST refuse to change the structure type of a private
   development once the private development has been registered, and MUST explain this in
   plain language.
-- **FR-016**: The administrator MUST be able to view and update the address and the
-  name of their private development, and every such change MUST be recorded with the
-  moment it happened and who made it.
+- **FR-016**: The administrator MUST be able to view and update the name, the
+  municipality, the state and the street address of their private development, and every
+  such change MUST be recorded with the moment it happened and who made it.
 - **FR-017**: The administrator MUST be able to see, at any time, whether their private
   development has any streets or floors registered yet, in plain language.
 - **FR-018**: Every change to the information of a private development MUST be recorded

@@ -1,6 +1,6 @@
 # Design workflow
 
-**Version**: 1.0.0 | **Date**: 2026-12-22
+**Version**: 1.1.0 | **Date**: 2026-12-22
 
 This document describes how the visual design of a feature is produced and reviewed in
 Google Stitch, and how it stays synchronized with the design system of the project.
@@ -15,17 +15,35 @@ approved design system and reviewed there, before the tasks are written and befo
 interface code is written. The screens are a design artifact. The code is written by
 hand in React with the components of the repository and the tokens of DESIGN.md.
 
-## Identifiers
+## The canonical project
 
 | What | Identifier |
 |---|---|
-| Stitch project | projects/13127366708622671628 |
-| Link to the project | https://stitch.withgoogle.com/projects/13127366708622671628 |
+| Canonical Stitch project | projects/13127366708622671628 |
+| Link to the project | https://stitch.google.com/projects/13127366708622671628 |
 | Design system derived from DESIGN.md | assets/b369ef3322164e7bae1875cc885b12c6 |
 | Design system, light theme | assets/9754296032740939370 |
 | Design system, dark theme | assets/9882918080460834351 |
 | Design system file for Stitch | docs/design/DESIGN.stitch.md |
 | Source of truth for the tokens | DESIGN.md |
+
+Two earlier projects exist in the same account and are kept as reference only. Their
+design systems are not synchronized with DESIGN.md, so they MUST NOT be used to review
+the screens of a feature:
+
+- projects/17752540001725832779, Calzada — Alta y operación · Etapa 0.
+- projects/8319330784945533170, Calzada App: Administración Condominal.
+
+## The screens of feature 001
+
+| Screen | Device | Theme | Stitch screen | Artifact in the repository |
+|---|---|---|---|---|
+| Administración de la privada — Privada del Roble | Desktop | Light | screens/e9290e7b567c4ef9bb4222ec4040431d | docs/design/screens/02-administracion-de-la-privada |
+| Administración de la privada — Privada del Roble (Móvil) | Mobile | Dark | screens/374f7807382e452bafffdc5623ab1dd0 | docs/design/screens/03-administracion-movil-tema-oscuro |
+| Alta de nueva privada | Desktop | Light | generated against the corrected specification, pending materialization | pending |
+
+Each artifact folder holds the exported HTML and the screenshot, so the screen can be
+reviewed without opening Stitch.
 
 ## The order of work
 
@@ -77,9 +95,10 @@ feature:
    exported HTML.
 3. Download them with download_file.
 
-A practical detail: the screens generated most recently may not appear in list_screens
-until the project has been opened once in the Stitch web interface. When that happens,
-the screen names become available and the files can be downloaded.
+A practical detail that has been observed: a screen generated most recently may not
+appear in list_screens, and its exported file may keep the previous content, until the
+project has been opened once in the Stitch web interface. When that happens, the file
+names and the new content become available.
 
 ## What is never done
 

@@ -112,10 +112,12 @@ turns on the isolation and forces it (`enable row level security` and
 `service_role`, and the role `postgres`, which owns the objects and can bypass the
 policies. The application reaches the data with the client of the platform, which
 presents the token of the session, so that the policies see `auth.uid()` and decide.
-The migrations create the role of the product (`calzada_app`), without the privilege
-`bypassrls`, without membership in any other role and with `noinherit`, and they grant
-it only what it needs. The credentials of `postgres` never reach the application and
-never reach the browser.
+The role that bypasses the policies is `service_role`, and its key lives only in the
+server: the browser never reaches it, and `anon` has no privilege at all over the
+schema of the application. The migrations also create the role of the product
+(`calzada_app`), without the privilege `bypassrls`, without membership in any other
+role and with `noinherit`, for the scripts that connect directly. The credentials of
+`postgres` never reach the application and never reach the browser.
 
 **The key of service**: the two tables of the pending attempt —the registration and
 the counters of the limits— have no policy for a visitor, because a visitor has no
@@ -136,17 +138,17 @@ is therefore made by one function of the database that the server calls: it lock
 pending attempt, creates the private development, creates the role assignment, creates
 the row of the session and writes the entry of the audit. The rules of the flow are
 evaluated by the server, and the function receives the values that the server has
-already validated. The function is `security definer`, and on Supabase a function
-owned by `postgres` runs with the privilege of bypassing the policies; it is therefore
-owned by the role of the product, so that the isolation of the tenant cannot be turned
-off by a function.
+already validated. The function is `security definer`, and it is executable only by
+`service_role`: the browser cannot reach it, and the key that can reach it lives only
+in the server. The function of the tenant is also `security definer`, and it filters by
+`auth.uid()` by itself, so that it can only ever return the tenant of the caller.
 
 **The migrations**: the migrations are plain SQL files in `supabase/migrations/`,
 applied in order with the command line of the platform (`supabase link` and
 `supabase db push`), with the credentials of the owner of the objects. The types of
 the schema are generated with `supabase gen types typescript` and live in
-`lib/db/database.types.ts`. Each migration has its inverse file, because the backup
-of the platform is not a rollback.
+`lib/db/database.types.ts`. Each migration has its inverse in `supabase/rollback/`, because
+the backup of the platform is not a rollback.
 
 **The variables of the environment**: `NEXT_PUBLIC_SUPABASE_URL` and
 `NEXT_PUBLIC_SUPABASE_ANON_KEY` (the client of the page and of the server, with the
@@ -267,8 +269,9 @@ specs/002-public-registration/
 │   ├── globals.css                 # Tailwind v4 theme with the tokens of DESIGN.md
 │   └── print.css                   # The printed version of the page
 ├── supabase/
-│   ├── config.toml                 # The link to the Supabase project and the local configuration
-│   └── migrations/                 # The SQL files: the schema, the role, the tables, the policies and the functions
+│   ├── config.jsonc                # The configuration of the local stack and the link to the project
+│   ├── migrations/                 # The SQL files: the schema, the role, the tables, the policies and the functions
+│   └── rollback/                   # The inverse of every migration, because the backup is not a rollback
 ├── scripts/
 │   └── lighthouse.mjs              # already built
 ├── tests/

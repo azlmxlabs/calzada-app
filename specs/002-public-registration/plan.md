@@ -150,9 +150,10 @@ of the platform is not a rollback.
 
 **The variables of the environment**: `NEXT_PUBLIC_SUPABASE_URL` and
 `NEXT_PUBLIC_SUPABASE_ANON_KEY` (the client of the page and of the server, with the
-token of the session), `SUPABASE_SERVICE_ROLE_KEY` (only in the server), `RESEND_API_KEY`
-and `EMAIL_FROM` (the address that sends the code). None of the secrets is exposed to
-the browser.
+token of the session), `SUPABASE_SERVICE_ROLE_KEY` (only in the server),
+`PASSWORD_CIPHER_KEY` (the key that protects the password while the attempt lives),
+`RESEND_API_KEY`, `EMAIL_FROM` (the address that sends the code) and `CRON_SECRET` (the
+secret of the scheduled route). None of the secrets is exposed to the browser.
 
 **The daily job**: the purge of the expired registrations runs in the schedule of
 Vercel (`vercel.json`), which calls the route of the application. The cron of the
@@ -217,7 +218,7 @@ specs/002-public-registration/
 │   │           └── page.tsx        # The screen of the confirmation of the email
 │   └── api/
 │       └── cron/
-│           └── purgar-registros/
+│           └── purge-registrations/
 │               └── route.ts        # The daily job that deletes the expired attempts
 ├── components/
 │   └── ui/                         # The shadcn primitives owned by the repository

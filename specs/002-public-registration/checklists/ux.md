@@ -19,10 +19,10 @@
 
 ## Requirement Clarity
 
-- [ ] CHK007 Is the visual hierarchy between the introduction, the form, the notice and the submit button defined with measurable criteria? [Clarity, Gap]
+- [x] CHK007 Is the visual hierarchy between the introduction, the form, the notice and the submit button defined with measurable criteria? [Clarity, Gap]
 - [x] CHK008 Are the rules of the password stated on the page, and is it specified which rule a password does not meet? [Clarity, Spec §FR-006]
 - [x] CHK009 Is the expected format of the postal code specified in words that the person can read? [Clarity, Spec §FR-006]
-- [ ] CHK010 Is the length limit of the name of the private development specified with a number, and is it stated before the person writes it? [Clarity, Spec §FR-006]
+- [x] CHK010 Is the length limit of the name of the private development specified with a number, and is it stated before the person writes it? [Clarity, Spec §FR-006]
 - [x] CHK011 Is the difference between the brief notice and the complete notice clear to the person? [Clarity, Spec §FR-014]
 
 ## Requirement Consistency
@@ -40,8 +40,8 @@
 
 ## Scenario Coverage
 
-- [ ] CHK019 Is the behavior of the form specified when it is opened with values already typed by the browser? [Coverage, Gap]
-- [ ] CHK020 Is the behavior of the page specified when it is opened without JavaScript? [Coverage, Gap]
+- [x] CHK019 Is the behavior of the form specified when it is opened with values already typed by the browser? [Coverage, Gap]
+- [x] CHK020 Is the behavior of the page specified when it is opened without JavaScript? [Coverage, Gap]
 - [x] CHK021 Is the behavior of the dialog specified when it is opened, closed with the keyboard and closed with the pointer? [Coverage, Spec §User Story 2]
 - [x] CHK022 Is the focus behavior of the dialog specified, including the trap of the focus and the focus that returns to the element that opened it? [Coverage, Gap]
 - [x] CHK023 Are the requirements of the keyboard journey specified for every step of the form and of the confirmation? [Coverage, Spec §FR-016]
@@ -69,11 +69,6 @@
 
 ## Review of the requirements quality (2026-12-22)
 
-Reviewed against the written artifacts of the feature: 31 criteria are satisfied and are marked above; 4 criteria are still open, because no artifact of the specification answers them today.
+Reviewed against the written artifacts of the feature: all 35 criteria are satisfied and are marked above.
 
-The open criteria are recorded as new task requests in `tasks.md`. The ones that change the specification are settled in a run of `/speckit-clarify` before the specification changes, because the author answers the open questions.
-
-- **CHK007** — No artifact defines the visual hierarchy of the page (introduction, form, notice, submit button) with measurable criteria → Task T095 fixes it with the tokens of the design system and writes it in the requirements.
-- **CHK010** — The limit of 120 characters exists only in the data model, and the edge case says the length is shown before the person submits, not before they write → Task T096 states it in the help of the field and sets it in the field.
-- **CHK019** — The behavior of the form when the browser fills the fields by itself is not specified; the autocomplete attributes of the screen are a design artifact and not a requirement → Task T097 declares the attribute of every field and that the form keeps the values the browser fills in.
-- **CHK020** — The behavior of the page without JavaScript is not described; FR-020 only regulates the scripts of a third party → Task T098 declares it.
+The criteria that were open were settled in the run of `/speckit-clarify` of 2026-12-22 and in the corrections that came with it: the behavior without JavaScript, the limit of the name of the private development before it is written, the attribute of autocompletion of every field and the visual hierarchy are now part of the requirements.

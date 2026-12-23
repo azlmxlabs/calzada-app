@@ -2,6 +2,10 @@
 
 **Phase**: 1 — Design and Contracts
 **Date**: 2026-12-22
+**Interface version**: 1.0 — the first version of this interface, and the one this feature
+introduces. The actions of the server belong to this version, and a change that breaks
+them is a new version of the contract with a plan of migration for the clients that
+already exist.
 **Input**: [spec.md](./spec.md), [research.md](./research.md), [data-model.md](../data-model.md)
 
 This document states the interfaces of the feature: the routes the visitor reaches,
@@ -64,7 +68,7 @@ accept first.
 | --- | --- |
 | **Input** | `privateDevelopmentName`, `kind`, `postalCode`, `personName`, `email`, `password`, `privacyAccepted` |
 | **Output** | `{ ok: true }` and the person is sent to `/registro/confirmar`, or `{ ok: false, error }` with the error of the field or a message of the page |
-| **Errors** | `invalid_field` with the name of the field and the reason, `email_in_use`, `too_many_attempts`, `email_not_sent` |
+| **Errors** | `invalid_field` with the name of the field and the reason, `too_many_attempts`, `email_not_sent`, `registration_failed`. Every refused registration answers with the same message, so no answer says whether an email exists |
 
 What it does, in this order:
 
@@ -74,7 +78,9 @@ What it does, in this order:
    answers `invalid_field` with the name of the field and the reason, in Mexican
    Spanish (FR-015).
 3. It refuses the attempt when the email belongs to a person that already exists, and
-   it answers `email_in_use` without saying anything about that person (FR-007).
+   it answers `registration_failed`, the same answer it gives for any other refused
+   registration, so that the answer never says whether the email exists (FR-007). The
+   reason is written to the log of the server and never to the page.
 4. It refuses the attempt when the privacy notice was not accepted (FR-014).
 5. It creates the pending attempt, with the code hashed, the password encrypted and
    the expiry of 24 hours (FR-026).
@@ -112,7 +118,10 @@ What it does, in one transaction:
    that nothing is left behind and the email is not reserved, and it answers with the
    error of the page.
 7. It deletes the pending attempt, so the email is not reserved anymore (FR-007).
-8. It sets the cookie of the session and answers `{ ok: true }` (FR-013).
+8. It sets the cookie of the session and answers `{ ok: true }` (FR-013). The token of
+   access that the platform puts in that cookie lives fifteen minutes and is rotated on
+   every use, so a stolen cookie is useful for minutes and not for the whole life of the
+   session (FR-028).
 
 ### `resendCode(input)`
 
@@ -141,7 +150,9 @@ attempts whose expiry is older than the moment (FR-026), and the windows of the
 counters of attempts that are over.
 
 It requires the header of the schedule of the hosting, and it answers with the number
-of rows it deleted.
+of rows it deleted. The route is idempotent: a second call of the same day deletes
+nothing and answers the same shape with zero rows deleted, and it never touches the
+counters of the limits.
 
 ---
 
@@ -185,7 +196,11 @@ the renewal of its own session, so the only path that writes a home is the funct
 The client of a request that carries a session presents the token of that session, so
 that the policies see the person with `auth.uid()` —the `sub` of the token— and read
 the tenant from the row of the session of that person, through the function
-`app.current_tenant_id()`, which returns the tenant of the caller and nothing else. A
+`app.current_tenant_id()`, which returns the tenant of the caller and nothing else.
+The tenant of a session is never null: the row is written by the function of the
+confirmation, in the same transaction that creates the home, and the function asks for a
+role that still stands, so a session whose role was revoked resolves no home at all and
+the person is asked to authenticate again (FR-030). A
 request without a session presents the key of service: it writes the two tables of
 the pending attempt, it reads the person to know whether an address already belongs
 to an account, and it renews the row of its own session. It cannot write a home, a
@@ -255,13 +270,58 @@ secret.
 
 | Limit | Value | Counted by | Answers |
 | --- | --- | --- | --- |
-| Attempts of the form by an origin | 5 in 10 minutes | The hash of the origin | `too_many_attempts` |
-| Attempts of the form by an email | 3 in 10 minutes | The hash of the email | `too_many_attempts` |
+| Attempts of the form by an origin | 20 in 60 minutes | The hash of the origin | `too_many_attempts` |
+| Attempts of the form by an email | 5 in 60 minutes | The hash of the email | `too_many_attempts` |
 | Attempts of the code by an email | 5 in 15 minutes | The hash of the email | `invalid_code` |
-| Codes sent to the same email | 3 in 10 minutes | The hash of the email | `too_many_attempts` |
+| Codes sent to the same email | 3 in 60 minutes | The hash of the email | `too_many_attempts` |
+| Accounts confirmed by an origin | 10 in 7 days | The hash of the origin | `too_many_attempts` |
+
+The origin is the address of the client, read from the header that the hosting sets for
+it (`x-real-ip`, and the first address of `x-forwarded-for` when that one is not there),
+normalized before it is hashed with the secret of the environment. The limit of the
+origin is generous, because the mobile networks of the country share the address of many
+people, and the limit of the email is the strict one.
 
 Every answer of the limit is the same for every origin and every email, and none of
 them says whether the email exists (FR-007, FR-021).
+
+### The texts of the errors
+
+The codes of the errors are the ones of this contract, and the text that the person
+reads is the one of the content module, in Mexican Spanish. This is the map between
+them, and the content module is the only place where the text lives:
+
+| Code | The key of the content module | What the person reads |
+| --- | --- | --- |
+| `invalid_field` | `messages.invalidField` | "Revisa el campo marcado y vuelve a intentarlo." |
+| `too_many_attempts` | `messages.tooManyAttempts` | "Hubo demasiados intentos desde este equipo. Espera un poco y vuelve a intentarlo." |
+| `email_not_sent` | `messages.emailNotSent` | "No pudimos enviar el correo con tu código. Inténtalo de nuevo en un momento." |
+| `registration_failed` | `messages.registrationFailed` | "No pudimos completar el registro con ese correo. Revisa los datos e inténtalo de nuevo." |
+| `privacy_not_accepted` | `messages.privacyNotAccepted` | "Acepta el aviso de privacidad para continuar con el registro." |
+| `invalid_code` | `messages.codeInvalid` | "El código no es correcto. Revisa los seis dígitos e inténtalo otra vez." |
+| `code_expired` | `messages.codeExpired` | "El código ya venció. Pide uno nuevo para continuar." |
+| `attempt_not_found` | `messages.attemptNotFound` | "No encontramos un registro pendiente. Vuelve a empezar desde el formulario." |
+
+The answers of the limits and the answers of the refusals are the same for every cause
+that is not a field, so that nothing says whether an email exists (FR-007).
+
+### The limits of what the browser sends
+
+The body of an action of the server is limited: sixteen kilobytes for the registration
+and one kilobyte for the confirmation and for the resend of the code. A request that
+passes the limit answers `payload_too_large` and writes nothing.
+
+---
+
+## 8. The cookies of the feature
+
+| Cookie | What it is for | How it is protected | How long it lives |
+| --- | --- | --- | --- |
+| The cookie of the attempt | It remembers the normalized address of the attempt, so that the confirmation screen can send the code again without asking for it | It is signed with the secret of the environment, so it cannot be changed from the browser; it is unreadable by the scripts of the page; it travels only over a secure connection and only to the routes of the registration | Twenty-four hours, the life of the attempt |
+| The cookie of the session | It carries the tokens of the platform, and only the server reads it | It is unreadable by the scripts of the page; it travels only over a secure connection and only to its own origin; the token of access lives fifteen minutes and is rotated on every use, and the reuse of a token of refresh is detected | The session of the person: thirty days, renewed while they use the product |
+
+Neither of them travels in the address of the page, and the pages of the product load no
+script of a third party, so a cookie is the only thing that can leak.
 
 ---
 

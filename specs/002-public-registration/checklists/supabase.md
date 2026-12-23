@@ -17,7 +17,7 @@
 - [x] CHK005 Is the isolation of the tables specified with the force of the policies, so that the owner of a table cannot read it either? [Completeness, Contract §4]
 - [x] CHK006 Are the policies specified table by table, with the role each one applies to? [Clarity, Contract §4]
 - [x] CHK007 Is the function of the confirmation specified with the transaction it holds and with the writes it makes? [Completeness, Research §Decision 6]
-- [ ] CHK008 Is the ownership of that function specified, with the reason why the owner cannot bypass the isolation? [Completeness, Research §Decision 6]
+- [x] CHK008 Is the ownership of that function specified, with the reason why the owner cannot bypass the isolation? [Completeness, Research §Decision 6]
 - [x] CHK009 Are the migrations specified with their order, their inverse file and the way they are applied? [Completeness, Plan §The platform of the data]
 - [x] CHK010 Are the generated types specified as the source of the types of the data, and is it specified that they are regenerated when the schema changes? [Completeness, Research §Decision 8]
 - [x] CHK011 Are the variables of the environment specified, and is it specified which of them reach the browser and which never do? [Completeness, Plan §The platform of the data]
@@ -37,7 +37,7 @@
 
 ## Scenario Coverage
 
-- [ ] CHK019 Is the behavior of the platform specified for a request without a session, and for a request whose session lost its role? [Coverage, Gap]
+- [x] CHK019 Is the behavior of the platform specified for a request without a session, and for a request whose session lost its role? [Coverage, Gap]
 - [x] CHK020 Is the behavior of the platform specified when the account of the person is created but the write fails? [Coverage, Spec §Clarifications]
 - [x] CHK021 Is the environment of the tests specified with its own database, so that the tests never touch the data of the production? [Dependency, Gap]
 - [x] CHK022 Are the differences between the environment of the tests and the environment of the production documented? [Assumption, Gap]
@@ -56,11 +56,9 @@
 
 ## Review of the requirements quality (2026-12-22)
 
-Reviewed against the written artifacts of the feature: 24 criteria are satisfied and are marked above; 4 criteria are still open, because no artifact of the specification answers them today.
+Reviewed against the written artifacts of the feature: 26 criteria are satisfied and are marked above; 2 criteria are still open, because no artifact of the specification answers them today.
 
-The open criteria are recorded as new task requests in `tasks.md`. The ones that change the specification are settled in a run of `/speckit-clarify` before the specification changes, because the author answers the open questions.
+The open criteria are recorded as new task requests in `tasks.md`. They are not settled in this run because both need a decision that is not technical: the first one is the behavior the person sees when the platform is down, and the second one is the cost of the platform and the limits of the free plan, which belong to the operating company.
 
-- **CHK008** — The ownership of the function of the confirmation is now named in the contract, but its owner is the role of the platform, which can bypass the policies, and the criterion asks for the reason why the owner cannot → Task T099 declares either an owner that cannot bypass the isolation, or the reason why the isolation does not depend on the owner.
-- **CHK019** — The request without a session is specified and the function of the tenant now requires an active role, but the acceptance scenario of a session that lost its role is not in the specification → Task T100 adds it.
-- **CHK024** — The availability of the platform is not addressed for the journey of the registration → Task T101 adds the case of edge and the requirement.
-- **CHK025** — The cost of the platform and the limits of the free plan are not addressed → Task T102 addresses them.
+- **CHK024** — The availability of the platform is not addressed for the journey of the registration → Task T101 adds the case of edge and the requirement, with the decision of the author about what the person sees when the platform is down.
+- **CHK025** — The cost of the platform and the limits of the free plan are not addressed → Task T102 addresses them, with the decision of the operating company.

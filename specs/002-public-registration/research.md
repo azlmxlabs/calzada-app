@@ -76,7 +76,14 @@ that know a secret, and the recovery of the account would depend on ours).
 
 **Decision**: The session is the one of the authentication service of Supabase: a JSON
 Web Token in a cookie that only the server reads, renewed by the platform and revoked
-with it. The product keeps a row of its own —the person, the tenant, the identifier of
+with it. The token of access is short-lived —fifteen minutes— and the token of refresh is
+rotated on every use, so that a stolen cookie is useful for minutes and not for the whole
+life of the session. The session is not closed because the fingerprint of the device
+changed, because the people change phones, clear their cookies and the mobile networks
+of the country change the address; a change of the fingerprint asks the person to
+authenticate again. The cookie is unreadable by the scripts of the page, travels only
+over a secure connection and only to its own origin, and the token never travels in the
+address of the page, so that the leak of a cookie is the only leak possible. The product keeps a row of its own —the person, the tenant, the identifier of
 the session of the platform, the moments of the creation, of the last use and of the
 expiry, and the moment of the revocation— because the tenant of the session is a
 property of the product and not of the platform, and because the constitution asks for a

@@ -27,6 +27,10 @@ describe("the copy of the registration", () => {
     expect(registrationContent.rules.postalCode).toContain("cinco");
   });
 
+  it("says that the browser needs JavaScript", () => {
+    expect(registrationContent.javascriptNotice).toContain("JavaScript");
+  });
+
   it("carries the brief notice, the complete notice and the label of the acceptance", () => {
     expect(registrationContent.privacy.brief.length).toBeGreaterThan(0);
     expect(registrationContent.privacy.complete.length).toBeGreaterThan(0);
@@ -41,7 +45,7 @@ describe("the copy of the registration", () => {
     const messages = registrationContent.messages;
 
     expect(messages.invalidField.length).toBeGreaterThan(0);
-    expect(messages.emailInUse).toContain("correo");
+    expect(messages.registrationFailed).toContain("correo");
     expect(messages.tooManyAttempts).toContain("intentos");
     expect(messages.emailNotSent).toContain("correo");
     expect(messages.privacyNotAccepted).toContain("aviso");

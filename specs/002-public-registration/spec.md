@@ -87,6 +87,28 @@ specification, the code and the identifiers are in English.
   The product remembers the address of the attempt in a protected way, so the person
   does not have to type it again and the address does not travel in the address of the
   page.
+- Q: What does the page answer when the email is already registered? → A: Always the same
+  generic answer it gives for any other refused registration, never saying whether the
+  email exists; the reason stays only in the log of the server.
+- Q: Which address is measured as the origin of the attempts? → A: The address of the
+  client, read from the header that the hosting sets for it and normalized before it is
+  hashed. The limit of an origin is generous, twenty attempts by hour, because the mobile
+  networks of the country share the address of many people, and the limit of an email is
+  the strict one, five attempts by hour.
+- Q: What happens when the browser of the person does not run JavaScript? → A: The page
+  says plainly, before any field is filled in, that the browser needs JavaScript, and the
+  submission has a single path, so that the behaviour of the product does not depend on
+  the way the person sent the form.
+- Q: What can the holder of a stolen session cookie do? → A: The token of access of the
+  platform is short-lived and is rotated on every use, so a stolen cookie is useful for
+  minutes and not for thirty days. The session is not anchored to the device, because the
+  people change phones, clear cookies and the mobile networks change the address; the
+  revocation is immediate when the person signs out or when the account is deactivated.
+- Q: How many private developments can one origin register? → A: Ten confirmed accounts
+  by origin in a week. The limit is generous because the mobile networks of the country
+  share the address of many people and an administration registers several private
+  developments from the same office; the real cost of an attacker is a real mailbox per
+  account.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -223,12 +245,21 @@ themes.
 ### Edge Cases
 
 - What happens when the email is already registered? The registration is refused with
-  a message that says the email is already in use, without saying anything about the
-  private development, the person or the account behind it.
+  the same message it answers for any other refused registration, and the page never
+  says whether the email exists. The reason stays in the log of the server, where it
+  helps the operator, and it never reaches the person.
 - What happens when two people register private developments with the same name? It
   is allowed: the name is not an identifier, and the private developments are told
   apart by the postal code and by their own record. The product never shows one
   private development to another.
+- What happens when two registrations with the same email are confirmed at the same
+  time? Only one of them creates the private development, because the uniqueness of the
+  email is decided inside the transaction of the confirmation. The other one answers with
+  the generic error of the page, and the account it created in the platform is deleted,
+  so that nothing is left behind and the email is not reserved.
+- What happens when the role of a person is revoked while they are signed in? Its
+  session no longer resolves a home, the person sees nothing of the private development,
+  and the product asks them to authenticate again.
 - What happens when the name of the private development is very long, or carries
   characters that are not letters? It is accepted up to a reasonable length, and the
   length and the characters are shown to the person before they submit.
@@ -274,7 +305,9 @@ themes.
 - **FR-003**: The page MUST ask for the name of the private development, whether it is
   a private development or an apartment building, its postal code, the name of the
   person, their email and a password, and nothing else. The remaining configuration of
-  the private development MUST NOT be asked in the registration.
+  the private development MUST NOT be asked in the registration. Every field MUST declare
+  the attribute of autocompletion that belongs to it, and the form MUST NOT discard nor
+  overwrite the values that the browser fills in by itself.
 - **FR-004**: The registration MUST create the private development and the first
   administrator in a single action: it is not possible to have one without the other.
 - **FR-005**: The person who registers MUST obtain the administrator role on that
@@ -283,10 +316,14 @@ themes.
   name of the private development is not empty and is not longer than the platform
   accepts, the postal code has the expected format, the email has the shape of an
   email, and the password has at least 8 characters, with at least one letter, one
-  number and one symbol.
+  number and one symbol. The help of the field of the name of the private development
+  MUST state the limit of 120 characters before the person writes anything, and the
+  field MUST NOT accept more than that limit.
 - **FR-007**: The platform MUST refuse a registration whose email belongs to an account
-  that already exists, and the message MUST NOT reveal anything about the account, the
-  person or the private development behind it. A registration that is still waiting for
+  that already exists, and the answer MUST be the same one it gives for any other refused
+  registration, so that the registration cannot be used to find out whether an email
+  exists. The answer MUST take the same time and MUST do the same work whether the
+  email exists or not. A registration that is still waiting for
   its confirmation MUST NOT reserve the email, so that the person can register again.
 - **FR-008**: The platform MUST confirm the identity of the person with a one-time
   code sent to the email they stated, and the code MUST expire and MUST be invalidated
@@ -326,8 +363,12 @@ themes.
   carries no access and no session.
 - **FR-021**: The platform MUST limit how many registration attempts a single origin
   and a single email can make in a period, and MUST NOT disclose in its answers whether
-  an email exists. The protection against abuse MUST NOT rely on a challenge of a third
-  party in the form, so that the page keeps loading no third-party script.
+  an email exists. The origin is the address of the client, read from the header that the
+  hosting sets for it and normalized before it is hashed, so that every layer counts the
+  same thing. The limit of an origin is generous and the limit of an email is the strict
+  one, because the mobile networks of the country share the address of many people. The
+  protection against abuse MUST NOT rely on a challenge of a third party in the form, so
+  that the page keeps loading no third-party script.
 - **FR-022**: The registration MUST NOT ask for any payment data, MUST NOT create a
   charge, and MUST NOT offer any plan, price or payment.
 - **FR-023**: The action of the landing page that registers a private development
@@ -342,6 +383,32 @@ themes.
   address of the page.
 - **FR-026**: A registration that is not confirmed within 24 hours MUST expire and MUST
   be deleted, and the email it stated MUST NOT stay reserved.
+- **FR-027**: The registration MUST need JavaScript, and the page MUST say so plainly,
+  before any field is filled in, so that a person whose browser does not run it knows
+  why the form does not answer. The submission of the registration MUST have a single
+  path, so that the behaviour of the product does not depend on the way the person sent
+  the form.
+- **FR-029**: The platform MUST limit how many accounts one origin can confirm in a
+  week, so that the creation of accounts in a chain is stopped. The limit MUST be
+  generous, because the mobile networks of the country share the address of many people
+  and an administration registers several private developments from the same office. The
+  answer MUST be the same one it gives for any other refused registration.
+- **FR-030**: The visual hierarchy of the page MUST be the one of the design system,
+  with the introduction, then the fields, then the notice of privacy and then the action
+  of the submission, and the role of every element MUST come from the tokens of
+  `DESIGN.md`. A session whose role was revoked MUST NOT resolve a home anymore, and the
+  person MUST be asked to authenticate again.
+- **FR-028**: The token of access of the session MUST be short-lived —fifteen minutes—
+  and MUST be rotated on every use, so that a stolen session cookie is useful for minutes
+  and not for the whole life of the session. The cookie of the session MUST be unreadable
+  by the scripts of the page, MUST travel only over a secure connection and only to its
+  own origin, and the token of the session MUST NOT travel in the address of the page.
+  The session MUST NOT be closed because the fingerprint of the device changed, because
+  the people change phones, clear their cookies and the mobile networks change the
+  address; a change of the fingerprint MUST instead ask the person to authenticate again.
+  The revocation of the session MUST be immediate when the person signs out or when the
+  account is deactivated, and the use of the session MUST be written to the audit trail
+  with the origin and the agent of the browser.
 
 ### Key Entities
 

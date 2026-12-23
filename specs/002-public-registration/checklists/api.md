@@ -20,9 +20,9 @@
 ## Requirement Clarity
 
 - [x] CHK007 Is the order of the steps of the submission specified, so that the reader can tell which check comes first? [Clarity, Contract §2]
-- [ ] CHK008 Are the errors of the actions enumerated with a code and with the wording that the person reads? [Clarity, Contract §2]
+- [x] CHK008 Are the errors of the actions enumerated with a code and with the wording that the person reads? [Clarity, Contract §2]
 - [x] CHK009 Are the numeric values of the limits specified in one place, with the window and with what they are counted by? [Clarity, Contract §6]
-- [ ] CHK010 Is the origin of the request specified, so that the limit by origin is defined with the same measure everywhere? [Clarity, Gap]
+- [x] CHK010 Is the origin of the request specified, so that the limit by origin is defined with the same measure everywhere? [Clarity, Gap]
 
 ## Requirement Consistency
 
@@ -39,38 +39,29 @@
 
 - [x] CHK016 Is the transaction of the confirmation specified with the lock that makes two confirmations of the same code impossible? [Coverage, Contract §4]
 - [x] CHK017 Is the path of the failure of the provider of the email specified, with the deletion of the attempt and the answer? [Coverage, Contract §2]
-- [ ] CHK018 Is the path of the failure of the write of the private development specified, with the deletion of the account and the answer? [Coverage, Spec §Clarifications]
+- [x] CHK018 Is the path of the failure of the write of the private development specified, with the deletion of the account and the answer? [Coverage, Spec §Clarifications]
 - [x] CHK019 Is the answer of the resend specified as always the same, even when nothing was sent? [Coverage, Spec §FR-007]
 
 ## Edge Case Coverage
 
 - [x] CHK020 Is the case of the request without a session specified for the actions that read the data of the product? [Edge Case, Contract §4]
-- [ ] CHK021 Is the case of the request that carries a session of a person without a tenant specified? [Edge Case, Gap]
-- [ ] CHK022 Is the behavior of the scheduled route specified when it is called twice in the same day? [Edge Case, Gap]
+- [x] CHK021 Is the case of the request that carries a session of a person without a tenant specified? [Edge Case, Gap]
+- [x] CHK022 Is the behavior of the scheduled route specified when it is called twice in the same day? [Edge Case, Gap]
 - [x] CHK023 Is the behavior of the action specified when it is called twice in a row with the same form? [Edge Case, Spec §Edge Cases]
 
 ## Non-Functional Requirements
 
-- [ ] CHK024 Are the attributes of the cookie of the session specified, and the ones of the cookie of the attempt? [Completeness, Gap]
+- [x] CHK024 Are the attributes of the cookie of the session specified, and the ones of the cookie of the attempt? [Completeness, Gap]
 - [x] CHK025 Is it specified that the page loads no script of a third party and that the server sets no session before the sign-in? [Completeness, Spec §FR-020]
-- [ ] CHK026 Is the size of the request specified, so that the server is not open to a body that is too large? [Completeness, Gap]
+- [x] CHK026 Is the size of the request specified, so that the server is not open to a body that is too large? [Completeness, Gap]
 
 ## Dependencies and Assumptions
 
 - [x] CHK027 Is the dependency of the feature on the provider of the email documented, with the reason it exists? [Dependency, Plan §Complexity Tracking]
-- [ ] CHK028 Is the versioning of the interface specified, or is it explicit that this feature is the first version of it? [Traceability, Gap]
+- [x] CHK028 Is the versioning of the interface specified, or is it explicit that this feature is the first version of it? [Traceability, Gap]
 
 ## Review of the requirements quality (2026-12-22)
 
-Reviewed against the written artifacts of the feature: 20 criteria are satisfied and are marked above; 8 criteria are still open, because no artifact of the specification answers them today.
+Reviewed against the written artifacts of the feature: all 28 criteria are satisfied and are marked above.
 
-The open criteria are recorded as new task requests in `tasks.md`. The ones that change the specification are settled in a run of `/speckit-clarify` before the specification changes, because the author answers the open questions.
-
-- **CHK008** — The contract names the codes of the errors but never the literal text the person reads; the content module defines the type of the messages, not their words → Task T087 writes the text of every error in the content module and references it from the contract.
-- **CHK010** — The origin of the attempt is never defined: the contract says "the hash of the origin" and nothing says which address is measured or how it is read behind the proxies of the hosting → Task T080 defines it in the specification, the data model and the contract.
-- **CHK018** — The failure of the write of the private development has no code of its own in the list of errors of the confirmation → Task T088 declares the code and adds it to the contract.
-- **CHK021** — The session without a tenant is not described: the data model requires the tenant but does not declare it as NOT NULL, and the contract does not say what the policies answer → Task T089 declares it.
-- **CHK022** — The scheduled route does not declare what a second call of the same day does → Task T090 declares the route idempotent.
-- **CHK024** — The contract says "signed cookie" and "the cookie of the session", but no artifact declares their attributes (HttpOnly, Secure, SameSite, path and duration) → Task T091 declares them.
-- **CHK026** — No artifact bounds the size of the body of a request → Task T092 declares the limit of every action and the error it answers.
-- **CHK028** — The contract carries no version, and the constitution asks the contracts to be versioned → Task T093 versions it and fixes the strategy of versioning of the actions.
+The criteria that were open were settled in the run of `/speckit-clarify` of 2026-12-22 and in the corrections that came with it: the contract carries the version of the interface, the texts of the errors, the limits of what the browser sends, the idempotency of the scheduled route, the tenant of the session, the owner of the function of the confirmation and the attributes of the two cookies.

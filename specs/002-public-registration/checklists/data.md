@@ -10,54 +10,61 @@
 
 ## Requirement Completeness
 
-- [ ] CHK001 Are the seven tables of the feature specified with their columns, their types and their rules? [Completeness, Data Model §The tables]
-- [ ] CHK002 Is the identifier of the person specified as the one of the account of the platform, so that the policies can compare it with the identifier of the session? [Consistency, Spec §FR-012]
-- [ ] CHK003 Is the row of the session specified with the tenant it scopes, the identifier of the session of the platform, and its moments of creation, use, expiry and revocation? [Completeness, Data Model §`session`]
-- [ ] CHK004 Is the role assignment specified with who assigned it and when, as the constitution requires of every privileged action? [Completeness, Spec §FR-005]
-- [ ] CHK005 Is the pending attempt specified with every value the confirmation needs, and with nothing that it does not need? [Completeness, Data Model §`registration`]
-- [ ] CHK006 Are the counters of the limits specified with the key, the window and the count? [Completeness, Data Model §`rate_limit_counter`]
+- [x] CHK001 Are the seven tables of the feature specified with their columns, their types and their rules? [Completeness, Data Model §The tables]
+- [x] CHK002 Is the identifier of the person specified as the one of the account of the platform, so that the policies can compare it with the identifier of the session? [Consistency, Spec §FR-012]
+- [x] CHK003 Is the row of the session specified with the tenant it scopes, the identifier of the session of the platform, and its moments of creation, use, expiry and revocation? [Completeness, Data Model §`session`]
+- [x] CHK004 Is the role assignment specified with who assigned it and when, as the constitution requires of every privileged action? [Completeness, Spec §FR-005]
+- [x] CHK005 Is the pending attempt specified with every value the confirmation needs, and with nothing that it does not need? [Completeness, Data Model §`registration`]
+- [x] CHK006 Are the counters of the limits specified with the key, the window and the count? [Completeness, Data Model §`rate_limit_counter`]
 
 ## Requirement Clarity
 
-- [ ] CHK007 Is the normalized email specified as trimmed and in lower case, with the uniqueness decided on it? [Clarity, Data Model §`person`]
-- [ ] CHK008 Is the format of the postal code specified as five digits of the Mexican postal code? [Clarity, Data Model §The rules of validation]
+- [x] CHK007 Is the normalized email specified as trimmed and in lower case, with the uniqueness decided on it? [Clarity, Data Model §`person`]
+- [x] CHK008 Is the format of the postal code specified as five digits of the Mexican postal code? [Clarity, Data Model §The rules of validation]
 - [ ] CHK009 Are the expiry times specified in one place and in one unit, for the code, for the attempt and for the session? [Clarity, Gap]
-- [ ] CHK010 Is the state of the private development specified as the only one that exists in this feature, with the states that come later left to the administration core? [Clarity, Data Model §`private_development`]
+- [x] CHK010 Is the state of the private development specified as the only one that exists in this feature, with the states that come later left to the administration core? [Clarity, Data Model §`private_development`]
 
 ## Requirement Consistency
 
-- [ ] CHK011 Do the columns of the pending attempt agree with the rules of the validation and with the contract of the actions? [Consistency]
-- [ ] CHK012 Does the rule that a pending attempt never reserves the email agree with the uniqueness of the account? [Consistency, Spec §FR-007]
-- [ ] CHK013 Does the rule that the person is created only at the confirmation agree with the rule that the audit entry has an actor? [Consistency, Spec §FR-011]
-- [ ] CHK014 Do the rules of validation live in one schema, and is it specified that the form and the server use the same one? [Consistency, Data Model §The rules of validation]
+- [x] CHK011 Do the columns of the pending attempt agree with the rules of the validation and with the contract of the actions? [Consistency]
+- [x] CHK012 Does the rule that a pending attempt never reserves the email agree with the uniqueness of the account? [Consistency, Spec §FR-007]
+- [x] CHK013 Does the rule that the person is created only at the confirmation agree with the rule that the audit entry has an actor? [Consistency, Spec §FR-011]
+- [x] CHK014 Do the rules of validation live in one schema, and is it specified that the form and the server use the same one? [Consistency, Data Model §The rules of validation]
 
 ## Acceptance Criteria Quality
 
-- [ ] CHK015 Can "every private development has exactly one first administrator" be measured with the rows of the feature? [Measurability, Spec §SC-004]
-- [ ] CHK016 Can "nothing is left half-created" be measured with the rows of the feature? [Measurability, Spec §SC-005]
-- [ ] CHK017 Can "no account exists with the same email" be measured with the rows of the feature? [Measurability, Spec §SC-006]
+- [x] CHK015 Can "every private development has exactly one first administrator" be measured with the rows of the feature? [Measurability, Spec §SC-004]
+- [x] CHK016 Can "nothing is left half-created" be measured with the rows of the feature? [Measurability, Spec §SC-005]
+- [x] CHK017 Can "no account exists with the same email" be measured with the rows of the feature? [Measurability, Spec §SC-006]
 
 ## Scenario Coverage
 
-- [ ] CHK018 Are the states of the pending attempt specified, with the only two ways it leaves the table? [Coverage, Data Model §The cycles of life]
-- [ ] CHK019 Is the lifecycle of the session specified, with the renewal and the three ways it ends? [Coverage, Data Model §The cycles of life]
-- [ ] CHK020 Is the record of the role specified as revoked and never deleted, because the audit needs the history? [Coverage, Data Model §`role_assignment`]
+- [x] CHK018 Are the states of the pending attempt specified, with the only two ways it leaves the table? [Coverage, Data Model §The cycles of life]
+- [x] CHK019 Is the lifecycle of the session specified, with the renewal and the three ways it ends? [Coverage, Data Model §The cycles of life]
+- [x] CHK020 Is the record of the role specified as revoked and never deleted, because the audit needs the history? [Coverage, Data Model §`role_assignment`]
 
 ## Edge Case Coverage
 
-- [ ] CHK021 Is the concurrency of two confirmations of the same code specified and resolved with the lock of the row? [Edge Case, Spec §FR-010]
-- [ ] CHK022 Is the deletion of the account when the write of the private development fails specified, with the moment in which it happens? [Edge Case, Spec §Clarifications]
-- [ ] CHK023 Is the protected form of the password in the pending attempt specified, with its lifetime and its deletion? [Edge Case, Spec §Clarifications]
-- [ ] CHK024 Is the state of the data specified for a person who starts a registration, closes the browser and comes back? [Edge Case, Spec §User Story 3]
-- [ ] CHK025 Are the records that the feature must not create specified, so that the scope stays bounded? [Coverage, Spec §FR-024]
+- [x] CHK021 Is the concurrency of two confirmations of the same code specified and resolved with the lock of the row? [Edge Case, Spec §FR-010]
+- [x] CHK022 Is the deletion of the account when the write of the private development fails specified, with the moment in which it happens? [Edge Case, Spec §Clarifications]
+- [x] CHK023 Is the protected form of the password in the pending attempt specified, with its lifetime and its deletion? [Edge Case, Spec §Clarifications]
+- [x] CHK024 Is the state of the data specified for a person who starts a registration, closes the browser and comes back? [Edge Case, Spec §User Story 3]
+- [x] CHK025 Are the records that the feature must not create specified, so that the scope stays bounded? [Coverage, Spec §FR-024]
 
 ## Non-Functional Requirements
 
-- [ ] CHK026 Is the audit log specified to never record the password, the code, the token of the session or the address of the email? [Completeness, Spec §FR-011]
-- [ ] CHK027 Is the retention of the personal data of a pending attempt specified, and is it tied to the expiry of the attempt? [Completeness, Gap]
-- [ ] CHK028 Is the volume of the data specified, with the assumption that the product starts with a handful of homes? [Assumption, Plan §Scale/Scope]
+- [x] CHK026 Is the audit log specified to never record the password, the code, the token of the session or the address of the email? [Completeness, Spec §FR-011]
+- [x] CHK027 Is the retention of the personal data of a pending attempt specified, and is it tied to the expiry of the attempt? [Completeness, Gap]
+- [x] CHK028 Is the volume of the data specified, with the assumption that the product starts with a handful of homes? [Assumption, Plan §Scale/Scope]
 
 ## Dependencies and Assumptions
 
-- [ ] CHK029 Is the assumption that the account of the platform is created at the confirmation documented in the specification? [Assumption, Spec §Assumptions]
-- [ ] CHK030 Is the dependency of the tests on a real database documented, and is the environment of the tests specified? [Dependency, Gap]
+- [x] CHK029 Is the assumption that the account of the platform is created at the confirmation documented in the specification? [Assumption, Spec §Assumptions]
+- [x] CHK030 Is the dependency of the tests on a real database documented, and is the environment of the tests specified? [Dependency, Gap]
+## Review of the requirements quality (2026-12-22)
+
+Reviewed against the written artifacts of the feature: 29 criteria are satisfied and are marked above; 1 criteria are still open, because no artifact of the specification answers them today.
+
+The open criteria are recorded as new task requests in `tasks.md`. The ones that change the specification are settled in a run of `/speckit-clarify` before the specification changes, because the author answers the open questions.
+
+- **CHK009** — No existe un apartado único de caducidades: cada expiración vive en la fila de una tabla distinta y con unidad distinta — code_expires_at "Fifteen minutes after the attempt", registration.expires_at "Twenty-four hours after the attempt" (data-model.md §`registration`), session.expires_at "Thirty days after the creation" (data-model.md §`session`) → Ningún artefacto consolida las tres ni fija una unidad única (minutos/horas/días mezclados), ni declara dónde vive la fuente de verdad de cada duración

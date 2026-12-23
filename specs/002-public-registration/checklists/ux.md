@@ -10,59 +10,69 @@
 
 ## Requirement Completeness
 
-- [ ] CHK001 Are the six fields of the form specified with their labels, their order and their help text? [Completeness, Spec §FR-003]
-- [ ] CHK002 Is the statement that the person will become the first administrator specified to appear before any field is filled in? [Completeness, Spec §FR-002]
-- [ ] CHK003 Is the content of the confirmation screen specified, with the message, the field of the code, the button to send the code again and the button to return to the home? [Completeness, Spec §FR-025]
-- [ ] CHK004 Is the wording that tells the person that the private development was created and that they are its first administrator specified? [Completeness, Spec §User Story 1]
-- [ ] CHK005 Is the state of the form while the submission is in flight specified, including the refusal of a second submission? [Completeness, Edge Case]
-- [ ] CHK006 Are the requirements of the notice of privacy specified with the three things it must state: what is collected, why it is needed and who sees it? [Completeness, Spec §FR-014]
+- [x] CHK001 Are the six fields of the form specified with their labels, their order and their help text? [Completeness, Spec §FR-003]
+- [x] CHK002 Is the statement that the person will become the first administrator specified to appear before any field is filled in? [Completeness, Spec §FR-002]
+- [x] CHK003 Is the content of the confirmation screen specified, with the message, the field of the code, the button to send the code again and the button to return to the home? [Completeness, Spec §FR-025]
+- [x] CHK004 Is the wording that tells the person that the private development was created and that they are its first administrator specified? [Completeness, Spec §User Story 1]
+- [x] CHK005 Is the state of the form while the submission is in flight specified, including the refusal of a second submission? [Completeness, Edge Case]
+- [x] CHK006 Are the requirements of the notice of privacy specified with the three things it must state: what is collected, why it is needed and who sees it? [Completeness, Spec §FR-014]
 
 ## Requirement Clarity
 
 - [ ] CHK007 Is the visual hierarchy between the introduction, the form, the notice and the submit button defined with measurable criteria? [Clarity, Gap]
-- [ ] CHK008 Are the rules of the password stated on the page, and is it specified which rule a password does not meet? [Clarity, Spec §FR-006]
-- [ ] CHK009 Is the expected format of the postal code specified in words that the person can read? [Clarity, Spec §FR-006]
+- [x] CHK008 Are the rules of the password stated on the page, and is it specified which rule a password does not meet? [Clarity, Spec §FR-006]
+- [x] CHK009 Is the expected format of the postal code specified in words that the person can read? [Clarity, Spec §FR-006]
 - [ ] CHK010 Is the length limit of the name of the private development specified with a number, and is it stated before the person writes it? [Clarity, Spec §FR-006]
-- [ ] CHK011 Is the difference between the brief notice and the complete notice clear to the person? [Clarity, Spec §FR-014]
+- [x] CHK011 Is the difference between the brief notice and the complete notice clear to the person? [Clarity, Spec §FR-014]
 
 ## Requirement Consistency
 
-- [ ] CHK012 Are the interaction states of every interactive element (rest, hover, focus, active, disabled, loading) defined in one place and applied the same way to the form, the dialog and the buttons? [Consistency, Gap]
-- [ ] CHK013 Do the requirements of the landing page that leads to the registration agree with the requirements of the registration itself? [Consistency, Spec §FR-023]
-- [ ] CHK014 Do the error messages of the fields follow one style of wording and one style of placement across the whole form? [Consistency, Spec §FR-015]
-- [ ] CHK015 Is it specified that every word of the page comes from the content module, so that the copy can be reviewed in one place? [Consistency, Plan §Structure Decision]
+- [x] CHK012 Are the interaction states of every interactive element (rest, hover, focus, active, disabled, loading) defined in one place and applied the same way to the form, the dialog and the buttons? [Consistency, Gap]
+- [x] CHK013 Do the requirements of the landing page that leads to the registration agree with the requirements of the registration itself? [Consistency, Spec §FR-023]
+- [x] CHK014 Do the error messages of the fields follow one style of wording and one style of placement across the whole form? [Consistency, Spec §FR-015]
+- [x] CHK015 Is it specified that every word of the page comes from the content module, so that the copy can be reviewed in one place? [Consistency, Plan §Structure Decision]
 
 ## Acceptance Criteria Quality
 
-- [ ] CHK016 Can "the person understands what will happen to the information" be measured with the interface alone? [Measurability, Spec §SC-003]
-- [ ] CHK017 Can "the person can say they became the first administrator" be measured with the interface alone? [Measurability, Spec §SC-002]
-- [ ] CHK018 Can the three minutes of the registration be measured with the requirements as they are written? [Measurability, Spec §SC-001]
+- [x] CHK016 Can "the person understands what will happen to the information" be measured with the interface alone? [Measurability, Spec §SC-003]
+- [x] CHK017 Can "the person can say they became the first administrator" be measured with the interface alone? [Measurability, Spec §SC-002]
+- [x] CHK018 Can the three minutes of the registration be measured with the requirements as they are written? [Measurability, Spec §SC-001]
 
 ## Scenario Coverage
 
 - [ ] CHK019 Is the behavior of the form specified when it is opened with values already typed by the browser? [Coverage, Gap]
 - [ ] CHK020 Is the behavior of the page specified when it is opened without JavaScript? [Coverage, Gap]
-- [ ] CHK021 Is the behavior of the dialog specified when it is opened, closed with the keyboard and closed with the pointer? [Coverage, Spec §User Story 2]
-- [ ] CHK022 Is the focus behavior of the dialog specified, including the trap of the focus and the focus that returns to the element that opened it? [Coverage, Gap]
-- [ ] CHK023 Are the requirements of the keyboard journey specified for every step of the form and of the confirmation? [Coverage, Spec §FR-016]
+- [x] CHK021 Is the behavior of the dialog specified when it is opened, closed with the keyboard and closed with the pointer? [Coverage, Spec §User Story 2]
+- [x] CHK022 Is the focus behavior of the dialog specified, including the trap of the focus and the focus that returns to the element that opened it? [Coverage, Gap]
+- [x] CHK023 Are the requirements of the keyboard journey specified for every step of the form and of the confirmation? [Coverage, Spec §FR-016]
 
 ## Edge Case Coverage
 
-- [ ] CHK024 Is it specified that the values the person already typed survive a validation error? [Edge Case, Spec §Acceptance Scenarios 5]
-- [ ] CHK025 Is the behavior of the resend specified when the attempt no longer exists, without revealing whether the email exists? [Edge Case, Spec §FR-007]
-- [ ] CHK026 Is the message of the expired code specified together with the way to ask for a new one? [Edge Case, Spec §Edge Cases]
-- [ ] CHK027 Is the behavior of the page specified when the service that sends the code fails? [Edge Case, Spec §Edge Cases]
-- [ ] CHK028 Is the message of the limit of attempts specified without saying whether the email exists? [Edge Case, Spec §FR-021]
+- [x] CHK024 Is it specified that the values the person already typed survive a validation error? [Edge Case, Spec §Acceptance Scenarios 5]
+- [x] CHK025 Is the behavior of the resend specified when the attempt no longer exists, without revealing whether the email exists? [Edge Case, Spec §FR-007]
+- [x] CHK026 Is the message of the expired code specified together with the way to ask for a new one? [Edge Case, Spec §Edge Cases]
+- [x] CHK027 Is the behavior of the page specified when the service that sends the code fails? [Edge Case, Spec §Edge Cases]
+- [x] CHK028 Is the message of the limit of attempts specified without saying whether the email exists? [Edge Case, Spec §FR-021]
 
 ## Accessibility Requirements
 
-- [ ] CHK029 Are the accessibility requirements specified per component, and not only as a general obligation? [Coverage, Spec §FR-016]
-- [ ] CHK030 Are the requirements of the zoom of 200 percent and of the width of 320 pixels specified for the form, for the dialog and for the confirmation screen? [Coverage, Spec §FR-017]
-- [ ] CHK031 Are the requirements of both themes specified, including the choice of the person and the default that follows the system? [Coverage, Spec §FR-018]
-- [ ] CHK032 Are the requirements of the error message specified as announced to the technology that assists the person? [Coverage, Gap]
+- [x] CHK029 Are the accessibility requirements specified per component, and not only as a general obligation? [Coverage, Spec §FR-016]
+- [x] CHK030 Are the requirements of the zoom of 200 percent and of the width of 320 pixels specified for the form, for the dialog and for the confirmation screen? [Coverage, Spec §FR-017]
+- [x] CHK031 Are the requirements of both themes specified, including the choice of the person and the default that follows the system? [Coverage, Spec §FR-018]
+- [x] CHK032 Are the requirements of the error message specified as announced to the technology that assists the person? [Coverage, Gap]
 
 ## Content and Localization
 
-- [ ] CHK033 Is the vocabulary of the page specified with the terms the constitution fixes (Privada, Edificio departamental, Administrador)? [Consistency, Spec §Context and boundaries]
-- [ ] CHK034 Is it specified that the terms and conditions and the legal pages do not belong to this feature? [Completeness, Spec §Assumptions]
-- [ ] CHK035 Is the provisional text of the complete notice of privacy marked as provisional, so that it is never published as a legal text by accident? [Completeness, Clarifications]
+- [x] CHK033 Is the vocabulary of the page specified with the terms the constitution fixes (Privada, Edificio departamental, Administrador)? [Consistency, Spec §Context and boundaries]
+- [x] CHK034 Is it specified that the terms and conditions and the legal pages do not belong to this feature? [Completeness, Spec §Assumptions]
+- [x] CHK035 Is the provisional text of the complete notice of privacy marked as provisional, so that it is never published as a legal text by accident? [Completeness, Clarifications]
+## Review of the requirements quality (2026-12-22)
+
+Reviewed against the written artifacts of the feature: 31 criteria are satisfied and are marked above; 4 criteria are still open, because no artifact of the specification answers them today.
+
+The open criteria are recorded as new task requests in `tasks.md`. The ones that change the specification are settled in a run of `/speckit-clarify` before the specification changes, because the author answers the open questions.
+
+- **CHK007** — No existe en spec.md, plan.md, research.md, data-model.md ni contracts/interface-contract.md una definición de la jerarquía visual (intro, formulario, aviso, botón) con criterios medibles; el único orden explícito es la lista de "It renders" del contrato §1 → Añadir un requisito de jerarquía visual con valores de token: título de página text-2xl font-bold, título de sección text-sm font-semibold, etiqueta text-sm font-medium, texto de ayuda text-xs, y el orden intro → campos → aviso → botón de envío.
+- **CHK010** — El número existe sólo en data-model.md §"The rules of validation" "Name of the home → Not empty, at most 120 characters"; y spec.md §Edge Cases dice que "the length and the characters are shown to the person before they submit", no antes de escribir; la ayuda del campo en pantalla 05 es "El nombre con el que la conocen en tu colonia", sin límite
+- **CHK019** — Ningún artefacto de la especificación 002 define el comportamiento del formulario cuando el navegador rellena los campos por sí mismo; sólo existen atributos autocomplete en la pantalla 05 ("autocomplete=\"organization\"", "autocomplete=\"postal-code\"", "autocomplete=\"new-password\""), que son artefacto de diseño y no requisito → Añadir a FR-003/FR-006: "cada campo declara su atributo autocomplete (organization, address-line2/postal-code, name, email, new-password) y el formulario no descarta ni sobrescribe los valores autocompletados".
+- **CHK020** — Ningún artefacto describe la página abierta sin JavaScript; spec.md §FR-020 sólo regula scripts de terceros y cookies previas al inicio de sesión ("The page MUST load no third-party script, no tracker and no pixel"), no la degradación sin JS → Añadir un requisito explícito: "el envío del formulario y el envío del código funcionan sin JavaScript (progressive enhancement) o, en su defecto, la página degrada a un mensaje explícito de que el navegador requiere JavaScript".

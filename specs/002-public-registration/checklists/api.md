@@ -10,52 +10,66 @@
 
 ## Requirement Completeness
 
-- [ ] CHK001 Are the public routes specified with what each one renders and with what it must not do? [Completeness, Contract §1]
-- [ ] CHK002 Is the contract of each action of the server specified with its input, its output and its errors? [Completeness, Contract §2]
-- [ ] CHK003 Is the scheduled route specified with its authentication, its effect and its answer? [Completeness, Contract §3]
-- [ ] CHK004 Is the contract of the database specified with the schema, the role, the context of the isolation and the policies? [Completeness, Contract §4]
-- [ ] CHK005 Is the contract of the email specified with the sender, the recipient, the subject, the body and the failure? [Completeness, Contract §5]
-- [ ] CHK006 Is the interface of the provider of the email specified, so that the tests can replace it? [Completeness, Contract §5]
+- [x] CHK001 Are the public routes specified with what each one renders and with what it must not do? [Completeness, Contract §1]
+- [x] CHK002 Is the contract of each action of the server specified with its input, its output and its errors? [Completeness, Contract §2]
+- [x] CHK003 Is the scheduled route specified with its authentication, its effect and its answer? [Completeness, Contract §3]
+- [x] CHK004 Is the contract of the database specified with the schema, the role, the context of the isolation and the policies? [Completeness, Contract §4]
+- [x] CHK005 Is the contract of the email specified with the sender, the recipient, the subject, the body and the failure? [Completeness, Contract §5]
+- [x] CHK006 Is the interface of the provider of the email specified, so that the tests can replace it? [Completeness, Contract §5]
 
 ## Requirement Clarity
 
-- [ ] CHK007 Is the order of the steps of the submission specified, so that the reader can tell which check comes first? [Clarity, Contract §2]
+- [x] CHK007 Is the order of the steps of the submission specified, so that the reader can tell which check comes first? [Clarity, Contract §2]
 - [ ] CHK008 Are the errors of the actions enumerated with a code and with the wording that the person reads? [Clarity, Contract §2]
-- [ ] CHK009 Are the numeric values of the limits specified in one place, with the window and with what they are counted by? [Clarity, Contract §6]
+- [x] CHK009 Are the numeric values of the limits specified in one place, with the window and with what they are counted by? [Clarity, Contract §6]
 - [ ] CHK010 Is the origin of the request specified, so that the limit by origin is defined with the same measure everywhere? [Clarity, Gap]
 
 ## Requirement Consistency
 
-- [ ] CHK011 Is every answer of a limit identical for every origin and every email, in all the actions that can answer it? [Consistency, Spec §FR-021]
-- [ ] CHK012 Does the answer of the resend match the answer of the submission, so that it cannot be used to find out who is registered? [Consistency, Spec §FR-007]
-- [ ] CHK013 Do the routes of the product that a visitor without a session reaches agree with the policies of the database? [Consistency, Contract §7]
+- [x] CHK011 Is every answer of a limit identical for every origin and every email, in all the actions that can answer it? [Consistency, Spec §FR-021]
+- [x] CHK012 Does the answer of the resend match the answer of the submission, so that it cannot be used to find out who is registered? [Consistency, Spec §FR-007]
+- [x] CHK013 Do the routes of the product that a visitor without a session reaches agree with the policies of the database? [Consistency, Contract §7]
 
 ## Acceptance Criteria Quality
 
-- [ ] CHK014 Can the answer of each action be verified without reading the code, only from the contract? [Measurability, Contract §2]
-- [ ] CHK015 Can the rules of validation of the contract be the same ones the page shows to the person? [Measurability, Contract §2]
+- [x] CHK014 Can the answer of each action be verified without reading the code, only from the contract? [Measurability, Contract §2]
+- [x] CHK015 Can the rules of validation of the contract be the same ones the page shows to the person? [Measurability, Contract §2]
 
 ## Scenario Coverage
 
-- [ ] CHK016 Is the transaction of the confirmation specified with the lock that makes two confirmations of the same code impossible? [Coverage, Contract §4]
-- [ ] CHK017 Is the path of the failure of the provider of the email specified, with the deletion of the attempt and the answer? [Coverage, Contract §2]
+- [x] CHK016 Is the transaction of the confirmation specified with the lock that makes two confirmations of the same code impossible? [Coverage, Contract §4]
+- [x] CHK017 Is the path of the failure of the provider of the email specified, with the deletion of the attempt and the answer? [Coverage, Contract §2]
 - [ ] CHK018 Is the path of the failure of the write of the private development specified, with the deletion of the account and the answer? [Coverage, Spec §Clarifications]
-- [ ] CHK019 Is the answer of the resend specified as always the same, even when nothing was sent? [Coverage, Spec §FR-007]
+- [x] CHK019 Is the answer of the resend specified as always the same, even when nothing was sent? [Coverage, Spec §FR-007]
 
 ## Edge Case Coverage
 
-- [ ] CHK020 Is the case of the request without a session specified for the actions that read the data of the product? [Edge Case, Contract §4]
+- [x] CHK020 Is the case of the request without a session specified for the actions that read the data of the product? [Edge Case, Contract §4]
 - [ ] CHK021 Is the case of the request that carries a session of a person without a tenant specified? [Edge Case, Gap]
 - [ ] CHK022 Is the behavior of the scheduled route specified when it is called twice in the same day? [Edge Case, Gap]
-- [ ] CHK023 Is the behavior of the action specified when it is called twice in a row with the same form? [Edge Case, Spec §Edge Cases]
+- [x] CHK023 Is the behavior of the action specified when it is called twice in a row with the same form? [Edge Case, Spec §Edge Cases]
 
 ## Non-Functional Requirements
 
 - [ ] CHK024 Are the attributes of the cookie of the session specified, and the ones of the cookie of the attempt? [Completeness, Gap]
-- [ ] CHK025 Is it specified that the page loads no script of a third party and that the server sets no session before the sign-in? [Completeness, Spec §FR-020]
+- [x] CHK025 Is it specified that the page loads no script of a third party and that the server sets no session before the sign-in? [Completeness, Spec §FR-020]
 - [ ] CHK026 Is the size of the request specified, so that the server is not open to a body that is too large? [Completeness, Gap]
 
 ## Dependencies and Assumptions
 
-- [ ] CHK027 Is the dependency of the feature on the provider of the email documented, with the reason it exists? [Dependency, Plan §Complexity Tracking]
+- [x] CHK027 Is the dependency of the feature on the provider of the email documented, with the reason it exists? [Dependency, Plan §Complexity Tracking]
 - [ ] CHK028 Is the versioning of the interface specified, or is it explicit that this feature is the first version of it? [Traceability, Gap]
+## Review of the requirements quality (2026-12-22)
+
+Reviewed against the written artifacts of the feature: 20 criteria are satisfied and are marked above; 8 criteria are still open, because no artifact of the specification answers them today.
+
+The open criteria are recorded as new task requests in `tasks.md`. The ones that change the specification are settled in a run of `/speckit-clarify` before the specification changes, because the author answers the open questions.
+
+- **CHK008** — contracts/interface-contract.md §2 enumera solo códigos (`invalid_field`, `email_in_use`, `too_many_attempts`, `email_not_sent`, `invalid_code`, `code_expired`, `attempt_not_found`) y dice "answers with the corresponding error"; ningún artefacto da el texto literal que ve la persona (data-model.md §"The content of the page" solo define el tipo `messages` de `content.ts`, sin los textos) → Falta la redacción por código. Propuesta: añadir al contrato §2 una tabla código → mensaje exacto en español de México (o referenciar el módulo de contenido con la ruta de cada clave, p. ej. `content.ts` → `messages.errors.email_in_use`).
+- **CHK010** — contracts/interface-contract.md §6 dice solo "The hash of the origin" y §4 "A request without a session presents the key of service"; no hay definición de qué es el origen (dirección IP del cliente, cabecera `x-forwarded-for`, IP del borde de Vercel); la búsqueda de "forwarded → x-forwarded
+- **CHK018** — spec.md §Clarifications: "What happens when the account of the person is created in the platform but the write of the private development fails? → A: The account is deleted and the page says that the registration could not be completed and asks the person to try again."; contract §2 confirmRegistration paso 6: "When the transaction fails, it deletes the account it created in the platform … and it answers with the error of the page." → El borrado de la cuenta está en §2, pero el contrato NO nombra el código de error que se responde (el §2 lista `invalid_code`, `code_expired`, `too_many_attempts`, `email_not_sent`, `attempt_not_found`: ninguno corresponde al fallo de escritura). Propuesta: añadir un código explícito, p. ej. `registration_failed` / `write_failed`, al bloque **Errors** de `confirmRegistration` y a su paso 6.
+- **CHK021** — Ningún artefacto describe la sesión sin tenant: data-model.md `session` exige `private_development_id` (uuid) pero no declara NOT NULL ni el caso; contract §4 "the tenant … through `app.current_tenant_id()`, which returns the tenant of the caller and nothing else" sin comportamiento ante tenant nulo (la búsqueda de "without a tenant → tenantless" no devuelve coincidencias)
+- **CHK022** — contracts/interface-contract.md §3 no dice nada sobre una segunda invocación el mismo día: solo "It is called once a day by the schedule of the hosting. It deletes the pending attempts whose expiry is older than the moment … and it answers with the number of rows it deleted" (la búsqueda de "idempot → twice the same day
+- **CHK024** — El contrato solo dice "signed cookie" (§2 paso 7: "It sets a signed cookie with the normalized address of the attempt") y "It sets the cookie of the session" (§2 paso 8); no hay atributos (HttpOnly, Secure, SameSite, Path, Max-Age/Expires, Domain) en ningún artefacto (la búsqueda de "httpOnly → SameSite
+- **CHK026** — Ningún artefacto fija un tamaño máximo del cuerpo de la petición (la búsqueda de "body size → payload
+- **CHK028** — contracts/interface-contract.md no lleva versión ni declara ser la primera versión de la interfaz (su encabezado solo tiene Phase, Date e Input); plan.md y tasks.md tampoco; la única regla de versionado es constitucional: constitution.md §"Application Programming Interface and Data Contracts": "Contracts MUST be versioned, and a breaking change MUST either introduce a new version or be accompanied by a migration plan for existing clients" → El artefacto no declara la versión. Propuesta: añadir al encabezado de interface-contract.md una línea "**Interface version**: 1.0 (primera versión de esta interfaz; esta feature es la que la introduce)" y, en §2, fijar el prefijo/estrategia de versionado de las acciones (p. ej. `v1`) para que una ruptura futura sea identificable.

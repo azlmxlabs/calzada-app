@@ -32,11 +32,11 @@ implemented, tested and delivered on its own.
 
 **Purpose**: The platform of the data, its client and its configuration.
 
-- [ ] T001 Add `@supabase/supabase-js` and `@supabase/ssr` as dependencies and the command line of Supabase as a development dependency in package.json
-- [ ] T002 [P] Create the configuration of the local stack of Supabase in supabase/config.toml
-- [ ] T003 [P] Create the folder of the migrations in supabase/migrations/ and the script `db:migrate` in package.json that applies them in order to the local stack
-- [ ] T004 [P] Add the variables of the platform, of the email, of the cipher and of the schedule in .env.example
-- [ ] T005 [P] Extend the validation of the configuration of the application in lib/config.ts with the new variables, so that the application fails at startup when one is missing
+- [x] T001 Add `@supabase/supabase-js` and `@supabase/ssr` as dependencies and the command line of Supabase as a development dependency in package.json
+- [x] T002 [P] Create the configuration of the local stack of Supabase in supabase/config.jsonc, with the schema `app` exposed and the major version of the database
+- [x] T003 [P] Create the folder of the migrations in supabase/migrations/ and the script `db:migrate` in package.json that applies them in order to the local stack
+- [x] T004 [P] Add the variables of the platform, of the email, of the cipher and of the schedule in .env.example
+- [x] T005 [P] Extend the validation of the configuration of the application in lib/config.ts with the new variables, so that the application fails at startup when one is missing
 - [ ] T006 [P] Provision the project of Supabase of the company in the region `us-east-2`, link it with `supabase link`, and set its authentication options in supabase/config.toml
 
 ---
@@ -50,33 +50,33 @@ No story can begin until this phase is complete.
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T007 [P] Write the failing unit test of the validation of the fields in tests/unit/registration/validation.test.ts
-- [ ] T008 [P] Write the failing unit test of the generation and the verification of the code in tests/unit/registration/code.test.ts
-- [ ] T009 [P] Write the failing unit test of the protection of the password in tests/unit/registration/password-cipher.test.ts
-- [ ] T010 [P] Write the failing unit test of the provider of the email and of its templates in tests/unit/registration/email.test.ts
-- [ ] T011 [P] Write the failing unit test of the counting of the attempts in tests/unit/registration/rate-limit.test.ts
-- [ ] T012 [P] Write the failing unit test of the audit trail, with the actor, the moment, the entity and the values, in tests/unit/registration/audit.test.ts
-- [ ] T013 [P] Write the failing unit test of the copy of the registration in Mexican Spanish in tests/unit/registration/language.test.ts
+- [x] T007 [P] Write the failing unit test of the validation of the fields in tests/unit/registration/validation.test.ts
+- [x] T008 [P] Write the failing unit test of the generation and the verification of the code in tests/unit/registration/code.test.ts
+- [x] T009 [P] Write the failing unit test of the protection of the password in tests/unit/registration/password-cipher.test.ts
+- [x] T010 [P] Write the failing unit test of the provider of the email and of its templates in tests/unit/registration/email.test.ts
+- [x] T011 [P] Write the failing unit test of the counting of the attempts in tests/unit/registration/rate-limit.test.ts
+- [x] T012 [P] Write the failing unit test of the audit trail, with the actor, the moment, the entity and the values, in tests/unit/registration/audit.test.ts
+- [x] T013 [P] Write the failing unit test of the copy of the registration in Mexican Spanish in tests/unit/registration/language.test.ts
 
 ### Implementation of the foundation
 
-- [ ] T014 Implement the schema of the validation shared by the form and the server in lib/validation/registration.ts, with the rules of data-model.md for `private_development.name` (not empty, at most 120 characters), `private_development.kind` (`private_development` | `apartment_building`), `private_development.postal_code` (five digits), `person.name` (not empty, at most 120 characters), `person.email_normalized` (trimmed, lower case) and the password (at least 8 characters, with one letter, one number and one symbol)
-- [ ] T015 Implement the generation and the verification of the code in lib/auth/code.ts, with the six digits, the expiry of fifteen minutes and the constant-time comparison
-- [ ] T016 Implement the protection and the unprotection of the password in lib/auth/password-cipher.ts, with the key of the environment, so that `registration.password_ciphertext` never holds a readable password
-- [ ] T017 Implement the interface of the provider of the email and the fake of the tests in lib/email/provider.ts, behind the interface of the contract
-- [ ] T018 Implement the subject and the body of the confirmation in lib/email/templates.ts, in Mexican Spanish, with the name of the private development and the expiry of the code
-- [ ] T019 Implement the client of the request, with the token of the session, in lib/db/client.ts
-- [ ] T020 Implement the client with the key of service, which stays in the server, in lib/db/service.ts
-- [ ] T021 [P] Generate the types of the schema in lib/db/database.types.ts with `supabase gen types typescript`, so that the client is typed with the schema
-- [ ] T022 Implement the resolver of the tenant of the session in lib/db/tenant.ts, reading `session.private_development_id` and `session.person_id`
-- [ ] T023 Implement the writing of the audit log in lib/db/audit.ts, with the fields of data-model.md `audit_log_entry.actor_person_id`, `audit_log_entry.action`, `audit_log_entry.entity_type`, `audit_log_entry.entity_id`, `audit_log_entry.occurred_at`, `audit_log_entry.before` and `audit_log_entry.after`, and never with the password, the code or the token
-- [ ] T024 [P] Write the migration that creates the schema `app`, the role `calzada_app` without `bypassrls` and its grants in supabase/migrations/0001_schema_and_role.sql
-- [ ] T025 [P] Write the migration that creates the seven tables in supabase/migrations/0002_tables.sql, with the columns and their rules of data-model.md: `private_development.name`, `private_development.kind`, `private_development.postal_code`, `private_development.state`, `private_development.created_by`, `private_development.created_at`, `person.id`, `person.name`, `person.email`, `person.email_normalized`, `person.identity_confirmed_at`, `person.created_at`, `role_assignment.person_id`, `role_assignment.private_development_id`, `role_assignment.role_key`, `role_assignment.assigned_at`, `role_assignment.assigned_by`, `role_assignment.revoked_at`, `session.person_id`, `session.private_development_id`, `session.supabase_session_id`, `session.created_at`, `session.last_seen_at`, `session.expires_at`, `session.revoked_at`, `session.ip_hash`, `session.user_agent`, `registration.private_development_name`, `registration.private_development_kind`, `registration.postal_code`, `registration.person_name`, `registration.email`, `registration.email_hash`, `registration.code_hash`, `registration.code_expires_at`, `registration.attempts`, `registration.origin_hash`, `registration.created_at`, `registration.expires_at`, `registration.password_ciphertext`, `rate_limit_counter.key`, `rate_limit_counter.window_start`, `rate_limit_counter.count`, `audit_log_entry.actor_person_id`, `audit_log_entry.action`, `audit_log_entry.entity_type`, `audit_log_entry.entity_id`, `audit_log_entry.occurred_at`, `audit_log_entry.before` and `audit_log_entry.after`
-- [ ] T026 [P] Write the migration that turns on the isolation, forces it and writes the policies of every table in supabase/migrations/0003_rls_policies.sql, with `auth.uid()` for the person and with the function of the tenant for the home
-- [ ] T027 [P] Write the migration that creates the function of the confirmation and the function of the tenant in supabase/migrations/0004_functions.sql, with the lock of the pending attempt and with an owner that cannot bypass the isolation
-- [ ] T028 Implement the creation of the account in Supabase Auth at the confirmation in lib/auth/account.ts, with the administrative interface, from the server only
-- [ ] T029 Implement the creation, the renewal and the revocation of the session in lib/auth/session.ts, with the cookie of the platform and the row of data-model.md `session.person_id`, `session.private_development_id`, `session.supabase_session_id`, `session.expires_at`, `session.revoked_at`, `session.ip_hash` and `session.user_agent`
-- [ ] T030 Implement the counting of the attempts in lib/auth/rate-limit.ts, with one atomic statement over the fields of data-model.md `rate_limit_counter.key`, `rate_limit_counter.window_start` and `rate_limit_counter.count`
+- [x] T014 Implement the schema of the validation shared by the form and the server in lib/validation/registration.ts, with the rules of data-model.md for `private_development.name` (not empty, at most 120 characters), `private_development.kind` (`private_development` | `apartment_building`), `private_development.postal_code` (five digits), `person.name` (not empty, at most 120 characters), `person.email_normalized` (trimmed, lower case) and the password (at least 8 characters, with one letter, one number and one symbol)
+- [x] T015 Implement the generation and the verification of the code in lib/auth/code.ts, with the six digits, the expiry of fifteen minutes and the constant-time comparison
+- [x] T016 Implement the protection and the unprotection of the password in lib/auth/password-cipher.ts, with the key of the environment, so that `registration.password_ciphertext` never holds a readable password
+- [x] T017 Implement the interface of the provider of the email and the fake of the tests in lib/email/provider.ts, behind the interface of the contract
+- [x] T018 Implement the subject and the body of the confirmation in lib/email/templates.ts, in Mexican Spanish, with the name of the private development and the expiry of the code
+- [x] T019 Implement the client of the request, with the token of the session, in lib/db/client.ts
+- [x] T020 Implement the client with the key of service, which stays in the server, in lib/db/service.ts
+- [x] T021 [P] Generate the types of the schema in lib/db/database.types.ts with `supabase gen types typescript`, so that the client is typed with the schema
+- [x] T022 Implement the resolver of the tenant of the session in lib/db/tenant.ts, reading `session.private_development_id` and `session.person_id`
+- [x] T023 Implement the writing of the audit log in lib/db/audit.ts, with the fields of data-model.md `audit_log_entry.actor_person_id`, `audit_log_entry.action`, `audit_log_entry.entity_type`, `audit_log_entry.entity_id`, `audit_log_entry.occurred_at`, `audit_log_entry.before` and `audit_log_entry.after`, and never with the password, the code or the token
+- [x] T024 [P] Write the migration that creates the schema `app`, the role `calzada_app` without `bypassrls` and its grants in supabase/migrations/0001_schema_and_role.sql
+- [x] T025 [P] Write the migration that creates the seven tables in supabase/migrations/0002_tables.sql, with the columns and their rules of data-model.md: `private_development.name`, `private_development.kind`, `private_development.postal_code`, `private_development.state`, `private_development.created_by`, `private_development.created_at`, `person.id`, `person.name`, `person.email`, `person.email_normalized`, `person.identity_confirmed_at`, `person.created_at`, `role_assignment.person_id`, `role_assignment.private_development_id`, `role_assignment.role_key`, `role_assignment.assigned_at`, `role_assignment.assigned_by`, `role_assignment.revoked_at`, `session.person_id`, `session.private_development_id`, `session.supabase_session_id`, `session.created_at`, `session.last_seen_at`, `session.expires_at`, `session.revoked_at`, `session.ip_hash`, `session.user_agent`, `registration.private_development_name`, `registration.private_development_kind`, `registration.postal_code`, `registration.person_name`, `registration.email`, `registration.email_hash`, `registration.code_hash`, `registration.code_expires_at`, `registration.attempts`, `registration.origin_hash`, `registration.created_at`, `registration.expires_at`, `registration.password_ciphertext`, `rate_limit_counter.key`, `rate_limit_counter.window_start`, `rate_limit_counter.count`, `audit_log_entry.actor_person_id`, `audit_log_entry.action`, `audit_log_entry.entity_type`, `audit_log_entry.entity_id`, `audit_log_entry.occurred_at`, `audit_log_entry.before` and `audit_log_entry.after`
+- [x] T026 [P] Write the migration that turns on the isolation, forces it and writes the policies of every table in supabase/migrations/0003_rls_policies.sql, with `auth.uid()` for the person and with the function of the tenant for the home
+- [x] T027 [P] Write the migration that creates the function of the confirmation and the function of the tenant in supabase/migrations/0004_functions.sql, with the lock of the pending attempt and with an owner that cannot bypass the isolation
+- [x] T028 Implement the creation of the account in Supabase Auth at the confirmation in lib/auth/account.ts, with the administrative interface, from the server only
+- [x] T029 Implement the creation, the renewal and the revocation of the session in lib/auth/session.ts, with the cookie of the platform and the row of data-model.md `session.person_id`, `session.private_development_id`, `session.supabase_session_id`, `session.expires_at`, `session.revoked_at`, `session.ip_hash` and `session.user_agent`
+- [x] T030 Implement the counting of the attempts in lib/auth/rate-limit.ts, with one atomic statement over the fields of data-model.md `rate_limit_counter.key`, `rate_limit_counter.window_start` and `rate_limit_counter.count`
 - [ ] T031 Apply the migrations to the local stack with `npm run db:migrate` and confirm that a query without the token of a session returns no row of a private development
 
 **Checkpoint**: The database, the isolation and the validation are ready — the stories can begin.
@@ -105,7 +105,7 @@ development and with the administrator role on it.
 
 ### Implementation for User Story 1
 
-- [ ] T037 [P] [US1] Create the words of the registration in features/registration/content.ts, with the meta, the introduction and the fields
+- [x] T037 [P] [US1] Create the words of the registration in features/registration/content.ts, with the meta, the introduction and the fields
 - [ ] T038 [P] [US1] Create the primitive of the input in components/ui/input.tsx, and update DESIGN.md with the component and its states and synchronize the design system of Stitch in both themes in the same task
 - [ ] T039 [P] [US1] Create the primitive of the label in components/ui/label.tsx, and update DESIGN.md with the component and its states and synchronize the design system of Stitch in both themes in the same task
 - [ ] T040 [P] [US1] Create the primitive of the checkbox in components/ui/checkbox.tsx, and update DESIGN.md with the component and its states and synchronize the design system of Stitch in both themes in the same task
@@ -307,3 +307,41 @@ Task: "Create the words of the registration in features/registration/content.ts"
 - Stop at any checkpoint to validate the story on its own
 - Avoid: vague tasks, conflicts on the same file, and dependencies between stories
   that break their independence
+
+## New task requests from the review of the checklists (2026-12-22)
+
+The review of the requirements quality of the checklists of the feature answered 101
+of the 120 criteria of the four reviewed lists with the artifacts that are already
+written, and it left 19 criteria open, because no artifact of the specification
+answers them today. They are recorded here as tasks, because the constitution asks
+the work that is discovered mid-implementation to be recorded instead of being added
+silently to the work in progress.
+
+The tasks that change the specification (T081, T083, T084, T085, T086 and T087) are
+settled in a run of `/speckit-clarify` before the specification changes: the author
+answers the open questions, and the specification is not changed until the run
+reports that no decision is open.
+
+- [ ] T080 Define the origin of the attempt in spec.md, data-model.md and the contract: which address is measured, how it is read behind the proxies of the hosting and how it is normalized before it is hashed
+- [ ] T081 Settle the contradiction between FR-007 and FR-021 and the edge case of the email in use: no answer of the registration may reveal whether the email exists, so the `email_in_use` path answers the same as the generic one, and spec.md, the contract and quickstart.md are corrected
+- [ ] T082 Write the threat model of the feature in plan.md: the assets, the actors, the threats and the control of each one
+- [ ] T083 Add to the specification the requirement of an answer that takes the same time whether the email exists or not, so that the registration cannot be enumerated by its latency
+- [ ] T084 Add to the specification the limit of the accounts confirmed by one origin in a long window, or declare it out of scope with the reason
+- [ ] T085 Add to the specification the scope of a stolen session token: what the holder of the token can do, what the revocation is for and whether the session is bound to the device
+- [ ] T086 Specify the case of two registrations at the same time with the same email: which one wins, what the loser sees and that the account of the loser is deleted
+- [ ] T087 Write the literal text of every error of the registration in the content module and reference it from the contract, so that the code of the error and the message the person reads are the same thing
+- [ ] T088 Declare the error the confirmation answers when the write of the private development fails, and add it to the list of errors of the contract
+- [ ] T089 Declare that the tenant of the session cannot be null, and what the policies answer for a session without a home
+- [ ] T090 Declare that the scheduled route is idempotent: a second call of the same day deletes nothing and answers the same shape
+- [ ] T091 Declare the attributes of the two cookies: the signed cookie of the attempt and the cookie of the session, with their scope, their duration and their protection
+- [ ] T092 Declare the limit of the body of every action of the server and the error it answers
+- [ ] T093 Version the interface contract and fix the strategy of versioning of the actions
+- [ ] T094 Gather the three expirations of the feature in one place of data-model.md, with the source of truth of each duration
+- [ ] T095 Fix the visual hierarchy of the registration with measurable criteria, and write them in the requirements
+- [ ] T096 State the limit of the name of the private development before the person writes it, and set it in the field
+- [ ] T097 Declare the attribute of autocompletion of every field and that the form keeps the values the browser fills in
+- [ ] T098 Declare the behavior of the registration without JavaScript: the submission works, or the page says plainly that the browser needs JavaScript
+
+### Notes on the tasks that were completed
+
+- T021 was written by hand from the migrations, because the local stack and the project of the company are not available yet. It must be regenerated with `npm run db:types` when the project is linked, and the file must not drift from the migrations.

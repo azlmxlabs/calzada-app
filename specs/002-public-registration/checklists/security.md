@@ -11,48 +11,61 @@
 ## Requirement Completeness
 
 - [ ] CHK001 Is the threat model of the registration documented, with the assets, the actors and the threats it faces? [Traceability, Gap]
-- [ ] CHK002 Are the controls of the categories of OWASP that apply mapped to a requirement of the feature? [Completeness, Spec §SC-010]
-- [ ] CHK003 Is the protection of the password specified in every state of the flow: in the form, in the request, in the pending attempt and in the account? [Completeness, Spec §FR-006]
-- [ ] CHK004 Is the protection of the confirmation code specified, including that it never appears in the logs? [Completeness, Spec §FR-008]
-- [ ] CHK005 Is the protection of the token of the session specified, including that it is not ours to read? [Completeness, Spec §FR-013]
-- [ ] CHK006 Are the secrets of the platform specified as server-side only, and is it specified that none of them reaches the browser? [Completeness, Gap]
+- [x] CHK002 Are the controls of the categories of OWASP that apply mapped to a requirement of the feature? [Completeness, Spec §SC-010]
+- [x] CHK003 Is the protection of the password specified in every state of the flow: in the form, in the request, in the pending attempt and in the account? [Completeness, Spec §FR-006]
+- [x] CHK004 Is the protection of the confirmation code specified, including that it never appears in the logs? [Completeness, Spec §FR-008]
+- [x] CHK005 Is the protection of the token of the session specified, including that it is not ours to read? [Completeness, Spec §FR-013]
+- [x] CHK006 Are the secrets of the platform specified as server-side only, and is it specified that none of them reaches the browser? [Completeness, Gap]
 
 ## Requirement Clarity
 
-- [ ] CHK007 Is the limit of attempts specified with its value, with its window and with what it is counted by? [Clarity, Contract §6]
-- [ ] CHK008 Is the expiry of the code specified as a number of minutes, and the expiry of the attempt as a number of hours? [Clarity, Spec §FR-008, Spec §FR-026]
+- [x] CHK007 Is the limit of attempts specified with its value, with its window and with what it is counted by? [Clarity, Contract §6]
+- [x] CHK008 Is the expiry of the code specified as a number of minutes, and the expiry of the attempt as a number of hours? [Clarity, Spec §FR-008, Spec §FR-026]
 - [ ] CHK009 Is the meaning of the origin of a request specified, so that the limit by origin counts the same thing on every layer? [Clarity, Gap]
-- [ ] CHK010 Is the wording of the privacy notice specified with what is collected, why it is needed and who sees it? [Clarity, Spec §FR-014]
+- [x] CHK010 Is the wording of the privacy notice specified with what is collected, why it is needed and who sees it? [Clarity, Spec §FR-014]
 
 ## Requirement Consistency
 
 - [ ] CHK011 Does every answer of the feature avoid saying whether an email exists, in all the paths and not only in the obvious one? [Consistency, Spec §FR-007]
-- [ ] CHK012 Is the absence of a captcha specified together with the control that replaces it, so that neither of the two is left without a reason? [Consistency, Spec §FR-021]
-- [ ] CHK013 Does the isolation between private developments stay a property of the database and not a promise of the code? [Consistency, Spec §FR-012]
-- [ ] CHK014 Is the session required to be revocable, and is the revocation specified in the same words as the session itself? [Consistency, Spec §FR-013]
+- [x] CHK012 Is the absence of a captcha specified together with the control that replaces it, so that neither of the two is left without a reason? [Consistency, Spec §FR-021]
+- [x] CHK013 Does the isolation between private developments stay a property of the database and not a promise of the code? [Consistency, Spec §FR-012]
+- [x] CHK014 Is the session required to be revocable, and is the revocation specified in the same words as the session itself? [Consistency, Spec §FR-013]
 
 ## Acceptance Criteria Quality
 
-- [ ] CHK015 Can "no data of a private development is visible to another" be measured with the requirements as they are written? [Measurability, Spec §SC-007]
-- [ ] CHK016 Can "no answer reveals whether an email exists" be measured with the requirements as they are written? [Measurability, Spec §SC-006]
-- [ ] CHK017 Can "every registration is recorded in the audit log with the actor, the moment, the entity and the values" be measured? [Measurability, Spec §SC-010]
+- [x] CHK015 Can "no data of a private development is visible to another" be measured with the requirements as they are written? [Measurability, Spec §SC-007]
+- [x] CHK016 Can "no answer reveals whether an email exists" be measured with the requirements as they are written? [Measurability, Spec §SC-006]
+- [x] CHK017 Can "every registration is recorded in the audit log with the actor, the moment, the entity and the values" be measured? [Measurability, Spec §SC-010]
 
 ## Scenario Coverage
 
-- [ ] CHK018 Are the controls specified for the case of a person who never confirms, so that no personal data stays longer than the attempt? [Coverage, Spec §FR-026]
-- [ ] CHK019 Is the abuse of many registrations from one origin covered by the limits, and is it specified that the limits are counted per origin and per email? [Coverage, Spec §FR-021]
+- [x] CHK018 Are the controls specified for the case of a person who never confirms, so that no personal data stays longer than the attempt? [Coverage, Spec §FR-026]
+- [x] CHK019 Is the abuse of many registrations from one origin covered by the limits, and is it specified that the limits are counted per origin and per email? [Coverage, Spec §FR-021]
 - [ ] CHK020 Is the enumeration of accounts through the time that the answers take addressed in the requirements? [Coverage, Gap]
 - [ ] CHK021 Is the abuse of the account creation itself addressed, given that the account is created after the confirmation? [Coverage, Gap]
 - [ ] CHK022 Are the requirements specified for the case of a stolen cookie: what it allows and what it does not? [Coverage, Gap]
 
 ## Edge Case Coverage
 
-- [ ] CHK023 Is the failure of the write of the private development covered with the deletion of the account, so that no orphan account survives? [Edge Case, Spec §Clarifications]
+- [x] CHK023 Is the failure of the write of the private development covered with the deletion of the account, so that no orphan account survives? [Edge Case, Spec §Clarifications]
 - [ ] CHK024 Is the case of two people who try to register with the same email at the same time specified? [Edge Case, Gap]
-- [ ] CHK025 Is the case of a person who asks for the code again and the previous code is still in use specified, with the invalidation of the previous one? [Edge Case, Spec §FR-008]
+- [x] CHK025 Is the case of a person who asks for the code again and the previous code is still in use specified, with the invalidation of the previous one? [Edge Case, Spec §FR-008]
 
 ## Dependencies and Assumptions
 
-- [ ] CHK026 Is the assumption that the account of the platform is created only at the confirmation documented, with the reason the email is not reserved before? [Assumption, Spec §Assumptions]
-- [ ] CHK027 Is the dependency on the service of the email documented, with the consequence of its failure? [Dependency, Plan §Complexity Tracking]
-- [ ] CHK028 Is the legal text of the notice of privacy identified as pending, with the obligation of the company to deliver it? [Dependency, Spec §Clarifications]
+- [x] CHK026 Is the assumption that the account of the platform is created only at the confirmation documented, with the reason the email is not reserved before? [Assumption, Spec §Assumptions]
+- [x] CHK027 Is the dependency on the service of the email documented, with the consequence of its failure? [Dependency, Plan §Complexity Tracking]
+- [x] CHK028 Is the legal text of the notice of privacy identified as pending, with the obligation of the company to deliver it? [Dependency, Spec §Clarifications]
+## Review of the requirements quality (2026-12-22)
+
+Reviewed against the written artifacts of the feature: 21 criteria are satisfied and are marked above; 7 criteria are still open, because no artifact of the specification answers them today.
+
+The open criteria are recorded as new task requests in `tasks.md`. The ones that change the specification are settled in a run of `/speckit-clarify` before the specification changes, because the author answers the open questions.
+
+- **CHK001** — No existe un modelo de amenazas de la registro en ningún artefacto: no hay sección que declare activos, actores y amenazas; `research.md` sólo trae "Decisions" con su razonamiento y `plan.md` §Constitution Check sólo afirma "Pass" sin listar amenazas → Añadir en `spec.md` (o `plan.md`) una sección "Threat model" con activos (persona/cuenta, email, contraseña, código, sesión, privada), actores (visitante anónimo, actor abusivo, persona registrada) y amenazas (enumeración de cuentas, robo de sesión, fuga entre privadas, abuso de altas masivas) y su control/FR asociado
+- **CHK009** — El término "origin" se usa sin definir en `spec.md` FR-021 ("a single origin"), `contracts/interface-contract.md` §6 ("The hash of the origin"), `research.md` Decision 9 y `data-model.md` (`origin_hash`, `ip_hash`); ningún artefacto dice qué es el origen medido (IP remota, `X-Forwarded-For`, subred, navegador) ni cómo se obtiene de forma estable en todas las capas → Definir "origin" en `spec.md` (p. ej. IP del cliente resuelta con una regla única para todos los límites, incluida la confianza en `X-Forwarded-For` y el salto de proxies), y derivar de ella `origin_hash` en `data-model.md`
+- **CHK011** — Los artefactos se contradicen en este punto: `spec.md` FR-021 y `contracts/interface-contract.md` §6 exigen respuestas que no revelen la existencia del email ("none of them says whether the email exists"), pero `spec.md` §Edge Cases dice "The registration is refused with a message that says the email is already in use" y `contracts/interface-contract.md` §2 define un error distinguible `email_in_use`, reproducido en `quickstart.md` paso 10 → Unificar el camino `email_in_use` con la respuesta genérica (o con `too_many_attempts`) de modo que ninguna respuesta distinga si el email existe, y corregir §Edge Cases y `quickstart.md` paso 10 en consecuencia
+- **CHK020** — Ningún artefacto aborda la enumeración por tiempo de respuesta: la búsqueda de "timing"/"enumerat" sólo devuelve `research.md` Decision 5 ("Limiting the attempts against one code is what stops the enumeration of the space of a million combinations"), que trata la fuerza bruta del código y no la fuga temporal por canal; `spec.md` §Edge Cases ("What happens when the email is already registered?") no lo menciona → Añadir a `spec.md` un FR/edge case que exija respuestas con tiempo uniforme (o, si se decide no hacerlo, que el trabajo de cuenta/email use siempre la misma ruta y trabajo) para impedir enumeración por latencia
+- **CHK021** — No hay requisito sobre el abuso de la creación de cuentas: `spec.md` FR-009 y §Assumptions sólo fijan que "the account is created at the moment the code is confirmed", y `contracts/interface-contract.md` §6 limita formularios, códigos y reenvíos, pero nada acota el volumen de cuentas creadas por un origen a lo largo del tiempo (un atacante con muchos correos supera los límites actuales) → Añadir un FR/edge case que limite (o declare explícitamente fuera de alcance, con la razón) el número de cuentas confirmadas por origen en una ventana larga, por ejemplo en `spec.md` junto a FR-021
+- **CHK022** — Ningún artefacto especifica el caso de una cookie de sesión robada: `spec.md` FR-013 y §Assumptions sólo exigen revocabilidad; `data-model.md` `session` define `expires_at` (30 días) y `revoked_at`; `research.md` Decision 3 no dice qué puede hacer un atacante con el token copiado (no hay enlace al dispositivo, rotación, revocación por detección ni alcance del daño) → Añadir en `spec.md` un requisito/edge case que fije el alcance de un token robado (acceso a la privada del titular hasta expirar o revocar), la prioridad de la revocación y si la sesión se enlaza a dispositivo/IP
+- **CHK024** — El caso de dos registros simultáneos con el mismo correo no está especificado: `data-model.md` sólo dice que `email_normalized` es "Unique", pero `spec.md` §Edge Cases cubre "el email is already registered" (secuencial) y no la concurrencia; `contracts/interface-contract.md` §2 crea la cuenta en la plataforma antes de la transacción, sin decir qué respuesta recibe el intento perdedor ni con qué código de error → Especificar en `spec.md` que la unicidad se impone en la confirmación (una sola transacción gana), qué mensaje ve el intento perdedor (`email_in_use` genérico o error de página) y que la cuenta del perdedor se elimina

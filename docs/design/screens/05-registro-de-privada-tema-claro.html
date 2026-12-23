@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+
+<html lang="es-MX"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Registra tu privada — Calzada App</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-error-container": "#93000a",
+            "on-primary": "#ffffff",
+            "surface-container-low": "#f3f3f4",
+            "secondary-fixed-dim": "#accdc8",
+            "secondary": "#466460",
+            "secondary-container": "#c5e6e1",
+            "inverse-primary": "#80d5cb",
+            "on-background": "#1a1c1c",
+            "primary-fixed-dim": "#80d5cb",
+            "on-secondary": "#ffffff",
+            "on-tertiary-fixed-variant": "#72361b",
+            "on-primary-fixed-variant": "#00504a",
+            "primary-fixed": "#9cf2e8",
+            "primary": "#005c55",
+            "outline": "#6e7977",
+            "outline-variant": "#bdc9c6",
+            "inverse-surface": "#2f3131",
+            "surface-container": "#eeeeee",
+            "surface-container-high": "#e8e8e8",
+            "on-tertiary": "#ffffff",
+            "on-surface": "#1a1c1c",
+            "tertiary-fixed-dim": "#ffb598",
+            "primary-container": "#0f766e",
+            "tertiary-container": "#9c573a",
+            "on-surface-variant": "#3e4947",
+            "on-tertiary-container": "#ffe5db",
+            "surface-container-highest": "#e2e2e2",
+            "surface-tint": "#006a63",
+            "error": "#ba1a1a",
+            "tertiary": "#7f4025",
+            "secondary-fixed": "#c8e9e4",
+            "surface-bright": "#f9f9f9",
+            "error-container": "#ffdad6",
+            "surface": "#f9f9f9",
+            "on-tertiary-fixed": "#370e00",
+            "on-secondary-fixed": "#00201d",
+            "on-error": "#ffffff",
+            "on-secondary-fixed-variant": "#2e4c48",
+            "tertiary-fixed": "#ffdbce",
+            "surface-variant": "#e2e2e2",
+            "inverse-on-surface": "#f0f1f1",
+            "surface-dim": "#dadada",
+            "on-primary-container": "#a3faef",
+            "surface-container-lowest": "#ffffff",
+            "background": "#f9f9f9",
+            "on-primary-fixed": "#00201d",
+            "on-secondary-container": "#4a6864"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": ["Inter"],
+            "display": ["Inter"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body antialiased min-h-screen flex flex-col">
+<header class="bg-surface-container-lowest shadow-sm sticky top-0 z-20 w-full">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-4 md:px-8 h-16">
+<a class="text-xl font-bold tracking-tight text-on-surface font-headline focus:outline-none focus:ring-2 focus:ring-primary rounded-lg px-1 -ml-1" href="#">
+        Calzada App
+      </a>
+<button aria-label="Tema oscuro" class="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface rounded-lg transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="dark_mode">dark_mode</span>
+<span>Tema oscuro</span>
+</button>
+</div>
+</header>
+<main class="flex-1 flex items-start justify-center px-4 py-10 md:py-14">
+<div class="w-full max-w-[480px] bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-6 md:p-8 shadow-sm">
+<div class="mb-7">
+<h1 class="text-2xl font-bold tracking-tight text-on-surface font-headline">
+          Registra tu privada
+        </h1>
+<p class="mt-2 text-sm leading-relaxed text-on-surface-variant">
+          Registra tu privada en un minuto. La persona que la registra queda como su primer administrador.
+        </p>
+</div>
+<form action="#" class="space-y-5" method="POST" novalidate="">
+<div>
+<label class="block text-sm font-medium text-on-surface mb-1.5" for="privada-nombre">
+            Nombre de la privada
+          </label>
+<input autocomplete="organization" class="block w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 text-sm text-on-surface placeholder-outline focus:border-primary-container focus:outline-none focus:ring-2 focus:ring-primary-container/20 transition-colors" id="privada-nombre" name="privada_nombre" placeholder="Ej. Privada Los Olivos" required="" type="text"/>
+<p class="mt-1.5 text-xs text-on-surface-variant">
+            El nombre con el que la conocen en tu colonia
+          </p>
+</div>
+<div>
+<span class="block text-sm font-medium text-on-surface mb-2">
+            Tipo de privada
+          </span>
+<div aria-label="Tipo de privada" class="grid grid-cols-2 gap-3" role="radiogroup">
+<label class="relative flex cursor-pointer items-center gap-3 rounded-lg border border-outline-variant bg-surface-container-lowest p-3.5 hover:bg-surface-container-low transition-colors has-[:checked]:border-primary-container has-[:checked]:bg-primary-fixed/20 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary-container">
+<input checked="" class="h-4 w-4 border-outline text-primary-container focus:ring-primary-container" name="tipo_privada" type="radio" value="privada"/>
+<span class="text-sm font-medium text-on-surface">Privada</span>
+</label>
+<label class="relative flex cursor-pointer items-center gap-3 rounded-lg border border-outline-variant bg-surface-container-lowest p-3.5 hover:bg-surface-container-low transition-colors has-[:checked]:border-primary-container has-[:checked]:bg-primary-fixed/20 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary-container">
+<input class="h-4 w-4 border-outline text-primary-container focus:ring-primary-container" name="tipo_privada" type="radio" value="edificio_departamental"/>
+<span class="text-sm font-medium text-on-surface leading-tight">Edificio departamental</span>
+</label>
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-on-surface mb-1.5" for="codigo-postal">
+            Código postal
+          </label>
+<input autocomplete="postal-code" class="block w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 text-sm text-on-surface tabular-nums placeholder-outline focus:border-primary-container focus:outline-none focus:ring-2 focus:ring-primary-container/20 transition-colors" id="codigo-postal" inputmode="numeric" maxlength="5" name="codigo_postal" pattern="[0-9]{5}" placeholder="01000" required="" type="text"/>
+<p class="mt-1.5 text-xs text-on-surface-variant tabular-nums">
+            Cinco dígitos, por ejemplo 01000
+          </p>
+</div>
+<div>
+<label class="block text-sm font-medium text-on-surface mb-1.5" for="admin-nombre">
+            Tu nombre
+          </label>
+<input autocomplete="name" class="block w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 text-sm text-on-surface placeholder-outline focus:border-primary-container focus:outline-none focus:ring-2 focus:ring-primary-container/20 transition-colors" id="admin-nombre" name="admin_nombre" placeholder="Nombre y apellido" required="" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-on-surface mb-1.5" for="admin-email">
+            Tu correo electrónico
+          </label>
+<input autocomplete="email" class="block w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 text-sm text-on-surface placeholder-outline focus:border-primary-container focus:outline-none focus:ring-2 focus:ring-primary-container/20 transition-colors" id="admin-email" name="admin_email" placeholder="correo@ejemplo.com" required="" type="email"/>
+<p class="mt-1.5 text-xs text-on-surface-variant">
+            Te enviaremos un código para confirmar tu correo
+          </p>
+</div>
+<div>
+<label class="block text-sm font-medium text-on-surface mb-1.5" for="admin-password">
+            Contraseña
+          </label>
+<input autocomplete="new-password" class="block w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 text-sm text-on-surface placeholder-outline focus:border-primary-container focus:outline-none focus:ring-2 focus:ring-primary-container/20 transition-colors" id="admin-password" minlength="8" name="admin_password" placeholder="••••••••" required="" type="password"/>
+<p class="mt-1.5 text-xs text-on-surface-variant">
+            Mínimo 8 caracteres, con una letra, un número y un símbolo
+          </p>
+</div>
+<div class="rounded-lg bg-surface-container-low border border-outline-variant/60 p-4 space-y-3">
+<h2 class="text-sm font-semibold text-on-surface font-headline">
+            Aviso de privacidad
+          </h2>
+<p class="text-xs leading-relaxed text-on-surface-variant">
+            Recopilamos el nombre y el código postal de tu privada, tu nombre, tu correo electrónico y una contraseña. Los usamos para crear tu privada y tu cuenta, y solo los ven las personas de tu propia privada.
+          </p>
+<div class="flex items-start gap-2.5 pt-1">
+<input class="mt-0.5 h-4 w-4 rounded border-outline text-primary-container focus:ring-primary-container" id="acepto-privacidad" name="acepto_privacidad" required="" type="checkbox"/>
+<div class="text-xs leading-snug text-on-surface">
+<label class="cursor-pointer font-medium" for="acepto-privacidad">
+                Acepto el aviso de privacidad
+              </label>
+<a class="ml-1.5 text-primary-container font-medium underline underline-offset-2 hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary-container rounded" href="#">
+                Leer el aviso de privacidad completo
+              </a>
+</div>
+</div>
+</div>
+<button class="w-full rounded-lg bg-primary-container px-4 py-3 text-sm font-semibold text-on-primary shadow-sm hover:bg-primary focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2 transition-colors duration-150" type="submit">
+          Registrar mi privada
+        </button>
+</form>
+</div>
+</main>
+</body></html>

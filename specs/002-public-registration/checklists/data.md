@@ -61,10 +61,11 @@
 
 - [x] CHK029 Is the assumption that the account of the platform is created at the confirmation documented in the specification? [Assumption, Spec §Assumptions]
 - [x] CHK030 Is the dependency of the tests on a real database documented, and is the environment of the tests specified? [Dependency, Gap]
+
 ## Review of the requirements quality (2026-12-22)
 
-Reviewed against the written artifacts of the feature: 29 criteria are satisfied and are marked above; 1 criteria are still open, because no artifact of the specification answers them today.
+Reviewed against the written artifacts of the feature: 29 criteria are satisfied and are marked above; 1 criterion is still open, because no artifact of the specification answers it today.
 
 The open criteria are recorded as new task requests in `tasks.md`. The ones that change the specification are settled in a run of `/speckit-clarify` before the specification changes, because the author answers the open questions.
 
-- **CHK009** — No existe un apartado único de caducidades: cada expiración vive en la fila de una tabla distinta y con unidad distinta — code_expires_at "Fifteen minutes after the attempt", registration.expires_at "Twenty-four hours after the attempt" (data-model.md §`registration`), session.expires_at "Thirty days after the creation" (data-model.md §`session`) → Ningún artefacto consolida las tres ni fija una unidad única (minutos/horas/días mezclados), ni declara dónde vive la fuente de verdad de cada duración
+- **CHK009** — The three expirations of the feature live in three different rows, with three different units (15 minutes, 24 hours, 30 days), and no artifact declares the single source of truth of each duration → Task T094 gathers them in one section of `data-model.md` and names the constant of the code that holds each one.

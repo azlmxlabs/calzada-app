@@ -17,7 +17,7 @@ a run guide, not an implementation guide: the code lives in the tasks.
 | npm | 10 or later | `npm --version` |
 | Git | any | `git --version` |
 | Docker | any recent | `docker --version` |
-| PostgreSQL | 16 | Through the container of the steps below, or a project of the platform |
+| Supabase | — | The local stack of the command line (`npx supabase start`), or the project of the company |
 | A transactional email provider | — | Only to send real email. The tests use a fake one, so it is not needed to validate |
 
 The database is the only thing this feature needs that the landing page did not.
@@ -27,20 +27,31 @@ The database is the only thing this feature needs that the landing page did not.
 ## Bring up the database
 
 The tests and the local run use the same SQL files that the production database runs.
-The simplest way is a container:
+The command line of Supabase starts the whole stack locally —PostgreSQL 16 and the
+authentication service— so that the journey can be verified without touching the
+project of the company:
 
 ```bash
-docker run --name calzada-postgres -e POSTGRES_PASSWORD=postgres -p 5432:5432 -d postgres:16
+npx supabase start
 ```
 
 Then apply the migrations, which are the files of `supabase/migrations/` in order:
 
 ```bash
-npx supabase db push --db-url postgresql://postgres:postgres@localhost:5432/postgres
+npx supabase db push                    # the local stack
+npx supabase db push --linked           # the project of the company, once linked
 ```
 
-The migrations create the tables, the policies of the isolation and the role of the
-application, which is the role that cannot bypass them.
+The migrations create the schema, the tables, the policies of the isolation, the role
+of the application —the role that cannot bypass them— and the function of the
+confirmation.
+
+The types of the data are generated from the schema and live in
+`lib/db/database.types.ts`:
+
+```bash
+npx supabase gen types typescript --local > lib/db/database.types.ts
+```
 
 ## The configuration
 
@@ -52,9 +63,11 @@ cp .env.example .env.local
 
 | Variable | What it is |
 | --- | --- |
-| `DATABASE_URL` | The connection of the database, with the role of the application |
-| `EMAIL_PROVIDER_URL` | The address of the REST interface of the transactional provider |
-| `EMAIL_PROVIDER_TOKEN` | The credential of the provider |
+| `NEXT_PUBLIC_SUPABASE_URL` | The address of the project of Supabase |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | The key of the client, which carries the token of the session |
+| `SUPABASE_SERVICE_ROLE_KEY` | The key of service. It stays in the server and never reaches the browser |
+| `PASSWORD_CIPHER_KEY` | The key that protects the password while the attempt lives |
+| `RESEND_API_KEY` | The credential of the provider of the email |
 | `EMAIL_FROM` | The address of the sender, of a domain of the company |
 | `CRON_SECRET` | The secret that the scheduled route checks |
 
@@ -84,6 +97,7 @@ npm run test           # Vitest 4: the validation, the hash, the code, the limit
 npm run test:e2e       # Playwright: the whole journey of the registration
 npm run test:a11y      # the accessibility scan, in both themes
 npm run audit:deps     # the audit of the dependencies, must report no vulnerability
+npm run db:migrate     # applies the migrations of supabase/migrations/ to the local stack
 npm run lighthouse     # the performance budget of the constitution
 ```
 

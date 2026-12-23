@@ -89,40 +89,46 @@ What it does, in this order:
 
 | | |
 | --- | --- |
-| **Input** | `email`, `code` |
+| **Input** | `code`. The address of the attempt comes from the signed cookie, so that it has a single source of truth and it never travels in the address of the page |
 | **Output** | `{ ok: true }` and the session is created, or `{ ok: false, error }` |
-| **Errors** | `invalid_code`, `code_expired`, `too_many_attempts`, `email_not_sent` |
+| **Errors** | `invalid_code`, `code_expired`, `too_many_attempts`, `email_not_sent`, `attempt_not_found` |
 
 What it does, in one transaction:
 
 1. It counts the attempts of the origin and of the email (FR-021).
-2. It finds the pending attempt by the hash of the email and by the code, and it
+2. It reads the address of the attempt from the signed cookie. When the cookie is
+   missing or expired, it answers `attempt_not_found` and it writes nothing.
+3. It finds the pending attempt by the hash of the email and by the code, and it
    locks it. When the attempt is not there, when it is older than 24 hours or when
    the code expired, it answers with the corresponding error and it writes nothing
    (FR-008, FR-009, FR-026).
-3. It creates the account in the authentication service of the platform, from the
+4. It creates the account in the authentication service of the platform, from the
    server, with the identity already confirmed, because the code proved that the
    person controls the email.
-4. It creates the person, the private development, the role assignment and the row of
+5. It creates the person, the private development, the role assignment and the row of
    the session, and it writes the entry of the audit, in one transaction of the
    database (FR-004, FR-005, FR-011).
-5. When the transaction fails, it deletes the account it created in the platform, so
+6. When the transaction fails, it deletes the account it created in the platform, so
    that nothing is left behind and the email is not reserved, and it answers with the
    error of the page.
-6. It deletes the pending attempt, so the email is not reserved anymore (FR-007).
-7. It sets the cookie of the session and answers `{ ok: true }` (FR-013).
+7. It deletes the pending attempt, so the email is not reserved anymore (FR-007).
+8. It sets the cookie of the session and answers `{ ok: true }` (FR-013).
 
 ### `resendCode(input)`
 
 | | |
 | --- | --- |
-| **Input** | `email` |
+| **Input** | none. The address of the attempt comes from the signed cookie |
 | **Output** | `{ ok: true }`, always |
-| **Errors** | `too_many_attempts` |
+| **Errors** | `too_many_attempts`, `attempt_not_found` |
 
 It sends a new code and invalidates the previous one (FR-008). It answers the same
 way whether the email exists or not, so that it cannot be used to find out who is
 registered (FR-007).
+
+When the signed cookie of the attempt is missing or expired, the answer is
+`attempt_not_found`, which says nothing about the address, and the screen offers the
+way to return to the form.
 
 ---
 

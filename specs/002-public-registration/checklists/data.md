@@ -21,7 +21,7 @@
 
 - [x] CHK007 Is the normalized email specified as trimmed and in lower case, with the uniqueness decided on it? [Clarity, Data Model §`person`]
 - [x] CHK008 Is the format of the postal code specified as five digits of the Mexican postal code? [Clarity, Data Model §The rules of validation]
-- [ ] CHK009 Are the expiry times specified in one place and in one unit, for the code, for the attempt and for the session? [Clarity, Gap]
+- [x] CHK009 Are the expiry times specified in one place and in one unit, for the code, for the attempt and for the session? [Clarity, Gap]
 - [x] CHK010 Is the state of the private development specified as the only one that exists in this feature, with the states that come later left to the administration core? [Clarity, Data Model §`private_development`]
 
 ## Requirement Consistency
@@ -64,8 +64,6 @@
 
 ## Review of the requirements quality (2026-12-22)
 
-Reviewed against the written artifacts of the feature: 29 criteria are satisfied and are marked above; 1 criterion is still open, because no artifact of the specification answers it today.
+Reviewed against the written artifacts of the feature: all 30 criteria are satisfied and are marked above.
 
-The open criteria are recorded as new task requests in `tasks.md`. The ones that change the specification are settled in a run of `/speckit-clarify` before the specification changes, because the author answers the open questions.
-
-- **CHK009** — The three expirations of the feature live in three different rows, with three different units (15 minutes, 24 hours, 30 days), and no artifact declares the single source of truth of each duration → Task T094 gathers them in one section of `data-model.md` and names the constant of the code that holds each one.
+The criteria that were open were settled in the run of `/speckit-clarify` of 2026-12-22 and in the corrections that came with it: the three expirations are gathered in one section of `data-model.md`, and the origin of the attempt is defined in the specification, in the data model and in the contract.

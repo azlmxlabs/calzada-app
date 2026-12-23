@@ -75,10 +75,15 @@ roles and can administer more than one home, as the constitution allows.
 | `supabase_session_id` | `text` | The identifier of the session of the platform. The token of the cookie belongs to the platform and never touches this table |
 | `created_at` | `timestamptz` | The moment of the creation |
 | `last_seen_at` | `timestamptz` | The last moment the session was used, for the renewal |
-| `expires_at` | `timestamptz` | Thirty days after the creation, renewed while the person uses the product |
+| `expires_at` | `timestamptz` | Thirty days after the creation, renewed while the person uses the product. It is the horizon of the session; the token of access that the platform issues lives fifteen minutes and is rotated on every use |
 | `revoked_at` | `timestamptz` | Null while the session stands. Signing out revokes the session of the platform and revokes this row |
 | `ip_hash` | `text` | The hash of the origin of the session. The address is personal data and it does not stay in the clear |
 | `user_agent` | `text` | The agent of the browser, for the audit of the session |
+
+The agent and the hash of the origin are also the fingerprint of the device: the
+product compares them with the last use of the session, and a change asks the person
+to authenticate again. It never closes the session by itself, because the people change
+phones, clear their cookies and the mobile networks change the address.
 
 ### `registration` — the pending attempt
 
@@ -95,7 +100,7 @@ roles and can administer more than one home, as the constitution allows.
 | `password_ciphertext` | `text` | The password stated in the form, encrypted with a key of the environment. It lives only while the attempt lives, and it is deleted with the attempt |
 | `code_expires_at` | `timestamptz` | Fifteen minutes after the attempt |
 | `attempts` | `int` | The number of times the code was tried. It is limited |
-| `origin_hash` | `text` | The hash of the origin of the attempt, the key of the other limit |
+| `origin_hash` | `text` | The hash of the origin of the attempt, the key of the other limit. The origin is the address of the client, normalized and hashed with the secret of the environment, so the address never stays in the clear |
 | `created_at` | `timestamptz` | The moment of the attempt |
 | `expires_at` | `timestamptz` | Twenty-four hours after the attempt |
 
@@ -114,7 +119,9 @@ the confirmation, when the platform needs the password in the clear.
 | `count` | `int` | The number of attempts in the window |
 
 The counter is increased with one atomic statement, and the windows that are over are
-deleted by the daily job.
+deleted by the daily job. The window of the counter of the origin is a week, because the
+limit of the accounts confirmed by one origin is a weekly one, and the window of the
+counters of the form is an hour.
 
 ### `audit_log_entry` — the record of the privileged actions
 
@@ -132,6 +139,19 @@ deleted by the daily job.
 The entry of the registration records the name of the home, its kind and its postal
 code. It never records the password, the code, the token of the session or the
 address of the email, as the constitution requires of the audit.
+
+## The expirations
+
+The three moments of the feature that end something are written here, so that no
+artifact carries them in its own words. The source of truth of each duration is the
+constant of the code that holds it.
+
+| What expires | How long | The source of truth |
+| --- | --- | --- |
+| The code of the confirmation | Fifteen minutes | `CODE_EXPIRATION_MINUTES`, in `lib/auth/code.ts` |
+| The pending attempt | Twenty-four hours | The attempt itself, and the cookie that remembers it, in `lib/auth/session.ts` |
+| The session | Thirty days, renewed while the person uses the product | `app.session.expires_at`, written by the function of the confirmation |
+| The token of access of the session | Fifteen minutes, rotated on every use | The configuration of the platform, in `supabase/config.jsonc` and in the dashboard of the project |
 
 ## The rules of validation
 

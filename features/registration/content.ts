@@ -35,7 +35,7 @@ export const registrationContent = {
     {
       name: "privateDevelopmentName",
       label: "Nombre de la privada",
-      help: "El nombre con el que la conoce la gente de tu privada.",
+      help: "El nombre con el que la conoce la gente de tu privada. Máximo 120 caracteres.",
       type: "text",
       placeholder: "Privada Los Nogales"
     },
@@ -77,6 +77,8 @@ export const registrationContent = {
       type: "password"
     }
   ] as FieldContent[],
+  javascriptNotice:
+    "Esta página necesita JavaScript para enviar el registro. Si tu navegador no lo ejecuta, el formulario no podrá enviar tus datos.",
   rules: {
     password: "La contraseña necesita al menos 8 caracteres, una letra, un número y un símbolo.",
     postalCode: "El código postal tiene cinco dígitos, por ejemplo 06700."
@@ -99,7 +101,8 @@ export const registrationContent = {
   },
   messages: {
     invalidField: "Revisa el campo marcado y vuelve a intentarlo.",
-    emailInUse: "Ese correo ya está registrado. Si eres tú, inicia sesión con ese correo.",
+    registrationFailed:
+      "No pudimos completar el registro con ese correo. Revisa los datos e inténtalo de nuevo.",
     tooManyAttempts:
       "Hubo demasiados intentos desde este equipo. Espera un poco y vuelve a intentarlo.",
     emailNotSent: "No pudimos enviar el correo con tu código. Inténtalo de nuevo en un momento.",

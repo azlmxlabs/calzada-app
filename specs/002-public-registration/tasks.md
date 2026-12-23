@@ -33,11 +33,11 @@ implemented, tested and delivered on its own.
 **Purpose**: The platform of the data, its client and its configuration.
 
 - [x] T001 Add `@supabase/supabase-js` and `@supabase/ssr` as dependencies and the command line of Supabase as a development dependency in package.json
-- [x] T002 [P] Create the configuration of the local stack of Supabase in supabase/config.jsonc, with the schema `app` exposed and the major version of the database
-- [x] T003 [P] Create the folder of the migrations in supabase/migrations/ and the script `db:migrate` in package.json that applies them in order to the local stack
+- [x] T002 [P] Create the configuration of the project of Supabase in supabase/config.jsonc, with the schema `app` exposed and the major version of the database
+- [x] T003 [P] Create the folder of the migrations in supabase/migrations/ and the script `db:migrate:linked` in package.json that applies them in order to the hosted project
 - [x] T004 [P] Add the variables of the platform, of the email, of the cipher and of the schedule in .env.example
 - [x] T005 [P] Extend the validation of the configuration of the application in lib/config.ts with the new variables, so that the application fails at startup when one is missing
-- [ ] T006 [P] Provision the project of Supabase of the company in the region `us-east-2`, link it with `supabase link`, and set its authentication options in supabase/config.toml
+- [ ] T006 [P] Link the hosted project of Supabase of the company (`gbpxfxmptxmmvlhkkjcp`) with `supabase link --project-ref`, and set its authentication options in supabase/config.jsonc
 
 ---
 
@@ -77,7 +77,7 @@ No story can begin until this phase is complete.
 - [x] T028 Implement the creation of the account in Supabase Auth at the confirmation in lib/auth/account.ts, with the administrative interface, from the server only
 - [x] T029 Implement the creation, the renewal and the revocation of the session in lib/auth/session.ts, with the cookie of the platform and the row of data-model.md `session.person_id`, `session.private_development_id`, `session.supabase_session_id`, `session.expires_at`, `session.revoked_at`, `session.ip_hash` and `session.user_agent`
 - [x] T030 Implement the counting of the attempts in lib/auth/rate-limit.ts, with one atomic statement over the fields of data-model.md `rate_limit_counter.key`, `rate_limit_counter.window_start` and `rate_limit_counter.count`
-- [ ] T031 Apply the migrations to the local stack with `npm run db:migrate` and confirm that a query without the token of a session returns no row of a private development
+- [ ] T031 Apply the migrations to the hosted project with `npm run db:migrate:linked` and confirm that a query without the token of a session returns no row of a private development
 
 **Checkpoint**: The database, the isolation and the validation are ready — the stories can begin.
 
@@ -301,7 +301,7 @@ Task: "Create the words of the registration in features/registration/content.ts"
 - [Story] label maps the task to a specific user story for the traceability
 - Each user story must be completable and testable on its own
 - Verify that the tests fail before implementing
-- The tests of the end-to-end journey need the local stack of Supabase and the fake
+- The tests of the end-to-end journey need the hosted project of Supabase and the fake
   provider of the email, so that the journey is verified without a secret
 - Commit after each task or group of related tasks
 - Stop at any checkpoint to validate the story on its own
@@ -322,32 +322,36 @@ settled in a run of `/speckit-clarify` before the specification changes: the aut
 answers the open questions, and the specification is not changed until the run
 reports that no decision is open.
 
-- [ ] T080 Define the origin of the attempt in spec.md, data-model.md and the contract: which address is measured, how it is read behind the proxies of the hosting and how it is normalized before it is hashed
-- [ ] T081 Settle the contradiction between FR-007 and FR-021 and the edge case of the email in use: no answer of the registration may reveal whether the email exists, so the `email_in_use` path answers the same as the generic one, and spec.md, the contract and quickstart.md are corrected
-- [ ] T082 Write the threat model of the feature in plan.md: the assets, the actors, the threats and the control of each one
-- [ ] T083 Add to the specification the requirement of an answer that takes the same time whether the email exists or not, so that the registration cannot be enumerated by its latency
-- [ ] T084 Add to the specification the limit of the accounts confirmed by one origin in a long window, or declare it out of scope with the reason
-- [ ] T085 Add to the specification the scope of a stolen session token: what the holder of the token can do, what the revocation is for and whether the session is bound to the device
-- [ ] T086 Specify the case of two registrations at the same time with the same email: which one wins, what the loser sees and that the account of the loser is deleted
-- [ ] T087 Write the literal text of every error of the registration in the content module and reference it from the contract, so that the code of the error and the message the person reads are the same thing
-- [ ] T088 Declare the error the confirmation answers when the write of the private development fails, and add it to the list of errors of the contract
-- [ ] T089 Declare that the tenant of the session cannot be null, and what the policies answer for a session without a home
-- [ ] T090 Declare that the scheduled route is idempotent: a second call of the same day deletes nothing and answers the same shape
-- [ ] T091 Declare the attributes of the two cookies: the signed cookie of the attempt and the cookie of the session, with their scope, their duration and their protection
-- [ ] T092 Declare the limit of the body of every action of the server and the error it answers
-- [ ] T093 Version the interface contract and fix the strategy of versioning of the actions
-- [ ] T094 Gather the three expirations of the feature in one place of data-model.md, with the source of truth of each duration
-- [ ] T095 Fix the visual hierarchy of the registration with measurable criteria, and write them in the requirements
-- [ ] T096 State the limit of the name of the private development before the person writes it, and set it in the field
-- [ ] T097 Declare the attribute of autocompletion of every field and that the form keeps the values the browser fills in
-- [ ] T098 Declare the behavior of the registration without JavaScript: the submission works, or the page says plainly that the browser needs JavaScript
+- [x] T080 Define the origin of the attempt in spec.md, data-model.md and the contract: which address is measured, how it is read behind the proxies of the hosting and how it is normalized before it is hashed
+- [x] T081 Settle the contradiction between FR-007 and FR-021 and the edge case of the email in use: no answer of the registration may reveal whether the email exists, so the `email_in_use` path answers the same as the generic one, and spec.md, the contract and quickstart.md are corrected
+- [x] T082 Write the threat model of the feature in plan.md: the assets, the actors, the threats and the control of each one
+- [x] T083 Add to the specification the requirement of an answer that takes the same time whether the email exists or not, so that the registration cannot be enumerated by its latency
+- [x] T084 Add to the specification the limit of the accounts confirmed by one origin in a long window, or declare it out of scope with the reason
+- [x] T085 Add to the specification the scope of a stolen session token: what the holder of the token can do, what the revocation is for and whether the session is bound to the device
+- [x] T086 Specify the case of two registrations at the same time with the same email: which one wins, what the loser sees and that the account of the loser is deleted
+- [x] T087 Write the literal text of every error of the registration in the content module and reference it from the contract, so that the code of the error and the message the person reads are the same thing
+- [x] T088 Declare the error the confirmation answers when the write of the private development fails, and add it to the list of errors of the contract
+- [x] T089 Declare that the tenant of the session cannot be null, and what the policies answer for a session without a home
+- [x] T090 Declare that the scheduled route is idempotent: a second call of the same day deletes nothing and answers the same shape
+- [x] T091 Declare the attributes of the two cookies: the signed cookie of the attempt and the cookie of the session, with their scope, their duration and their protection
+- [x] T092 Declare the limit of the body of every action of the server and the error it answers
+- [x] T093 Version the interface contract and fix the strategy of versioning of the actions
+- [x] T094 Gather the three expirations of the feature in one place of data-model.md, with the source of truth of each duration
+- [x] T095 Fix the visual hierarchy of the registration with measurable criteria, and write them in the requirements
+- [x] T096 State the limit of the name of the private development before the person writes it, and set it in the field
+- [x] T097 Declare the attribute of autocompletion of every field and that the form keeps the values the browser fills in
+- [x] T098 Declare the behavior of the registration without JavaScript: the submission works, or the page says plainly that the browser needs JavaScript
 
 ### Notes on the tasks that were completed
 
-- T021 was written by hand from the migrations, because the local stack and the project of the company are not available yet. It must be regenerated with `npm run db:types` when the project is linked, and the file must not drift from the migrations.
+- T021 was written by hand from the migrations, because the project of the company was not linked yet. It must be regenerated with `npm run db:types:linked` now that the project is linked, and the file must not drift from the migrations.
 - T099 to T102 come from the review of the checklist of Supabase, and they are settled in the same run of `/speckit-clarify` as the tasks above.
-- [ ] T099 Declare the ownership of the function of the confirmation and the reason why the isolation does not depend on it: either the function is owned by a role that cannot bypass the policies, or the grants of the key of service are the ones that keep the isolation, and the contract says which of the two it is
-- [ ] T100 Add to the specification the acceptance scenario of a session whose role was revoked, and the behavior of the tenant when it happens: the home is not returned and the session is closed
+- [x] T099 Declare the ownership of the function of the confirmation and the reason why the isolation does not depend on it: either the function is owned by a role that cannot bypass the policies, or the grants of the key of service are the ones that keep the isolation, and the contract says which of the two it is
+- [x] T100 Add to the specification the acceptance scenario of a session whose role was revoked, and the behavior of the tenant when it happens: the home is not returned and the session is closed
 - [ ] T101 Add to the specification the behavior of the journey when the database or the identity service of the platform is not available: the message in Mexican Spanish, no partial record, a safe retry and the code of the error
 - [ ] T102 Address the cost of the platform and the limits of the free plan, and what the feature does when they are reached
+- [x] T103 Read the origin of the request in lib/auth/rate-limit.ts, normalize it and hash it, and raise the limit of the origin to twenty attempts by hour, as the decision of the author settled it
+- [ ] T104 Set the life of the token of access of the platform to fifteen minutes and the rotation of the token of refresh in the dashboard of the project (Authentication → Sessions), and the same in supabase/config.jsonc
+- [ ] T105 Compare the fingerprint of the device with the last use of the session, and ask the person to authenticate again when it changes, without closing the session
+- [x] T106 Count the accounts confirmed by one origin in the counter of the database, with a window of a week, and refuse the registration that passes the limit
 

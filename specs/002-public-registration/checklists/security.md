@@ -10,7 +10,7 @@
 
 ## Requirement Completeness
 
-- [ ] CHK001 Is the threat model of the registration documented, with the assets, the actors and the threats it faces? [Traceability, Gap]
+- [x] CHK001 Is the threat model of the registration documented, with the assets, the actors and the threats it faces? [Traceability, Gap]
 - [x] CHK002 Are the controls of the categories of OWASP that apply mapped to a requirement of the feature? [Completeness, Spec §SC-010]
 - [x] CHK003 Is the protection of the password specified in every state of the flow: in the form, in the request, in the pending attempt and in the account? [Completeness, Spec §FR-006]
 - [x] CHK004 Is the protection of the confirmation code specified, including that it never appears in the logs? [Completeness, Spec §FR-008]
@@ -21,12 +21,12 @@
 
 - [x] CHK007 Is the limit of attempts specified with its value, with its window and with what it is counted by? [Clarity, Contract §6]
 - [x] CHK008 Is the expiry of the code specified as a number of minutes, and the expiry of the attempt as a number of hours? [Clarity, Spec §FR-008, Spec §FR-026]
-- [ ] CHK009 Is the meaning of the origin of a request specified, so that the limit by origin counts the same thing on every layer? [Clarity, Gap]
+- [x] CHK009 Is the meaning of the origin of a request specified, so that the limit by origin counts the same thing on every layer? [Clarity, Gap]
 - [x] CHK010 Is the wording of the privacy notice specified with what is collected, why it is needed and who sees it? [Clarity, Spec §FR-014]
 
 ## Requirement Consistency
 
-- [ ] CHK011 Does every answer of the feature avoid saying whether an email exists, in all the paths and not only in the obvious one? [Consistency, Spec §FR-007]
+- [x] CHK011 Does every answer of the feature avoid saying whether an email exists, in all the paths and not only in the obvious one? [Consistency, Spec §FR-007]
 - [x] CHK012 Is the absence of a captcha specified together with the control that replaces it, so that neither of the two is left without a reason? [Consistency, Spec §FR-021]
 - [x] CHK013 Does the isolation between private developments stay a property of the database and not a promise of the code? [Consistency, Spec §FR-012]
 - [x] CHK014 Is the session required to be revocable, and is the revocation specified in the same words as the session itself? [Consistency, Spec §FR-013]
@@ -41,14 +41,14 @@
 
 - [x] CHK018 Are the controls specified for the case of a person who never confirms, so that no personal data stays longer than the attempt? [Coverage, Spec §FR-026]
 - [x] CHK019 Is the abuse of many registrations from one origin covered by the limits, and is it specified that the limits are counted per origin and per email? [Coverage, Spec §FR-021]
-- [ ] CHK020 Is the enumeration of accounts through the time that the answers take addressed in the requirements? [Coverage, Gap]
-- [ ] CHK021 Is the abuse of the account creation itself addressed, given that the account is created after the confirmation? [Coverage, Gap]
-- [ ] CHK022 Are the requirements specified for the case of a stolen cookie: what it allows and what it does not? [Coverage, Gap]
+- [x] CHK020 Is the enumeration of accounts through the time that the answers take addressed in the requirements? [Coverage, Gap]
+- [x] CHK021 Is the abuse of the account creation itself addressed, given that the account is created after the confirmation? [Coverage, Gap]
+- [x] CHK022 Are the requirements specified for the case of a stolen cookie: what it allows and what it does not? [Coverage, Gap]
 
 ## Edge Case Coverage
 
 - [x] CHK023 Is the failure of the write of the private development covered with the deletion of the account, so that no orphan account survives? [Edge Case, Spec §Clarifications]
-- [ ] CHK024 Is the case of two people who try to register with the same email at the same time specified? [Edge Case, Gap]
+- [x] CHK024 Is the case of two people who try to register with the same email at the same time specified? [Edge Case, Gap]
 - [x] CHK025 Is the case of a person who asks for the code again and the previous code is still in use specified, with the invalidation of the previous one? [Edge Case, Spec §FR-008]
 
 ## Dependencies and Assumptions
@@ -59,14 +59,6 @@
 
 ## Review of the requirements quality (2026-12-22)
 
-Reviewed against the written artifacts of the feature: 21 criteria are satisfied and are marked above; 7 criteria are still open, because no artifact of the specification answers them today.
+Reviewed against the written artifacts of the feature: all 28 criteria are satisfied and are marked above.
 
-The open criteria are recorded as new task requests in `tasks.md`. The ones that change the specification are settled in a run of `/speckit-clarify` before the specification changes, because the author answers the open questions.
-
-- **CHK001** — No artifact carries a threat model of the feature: the assets, the actors, the threats and the control of each one → Task T082 writes it.
-- **CHK009** — The term "origin" is used in FR-021, in the contract, in the research and in the data model without ever being defined → Task T080 defines it in one rule for every limit.
-- **CHK011** — The artifacts contradict each other: FR-021 and the contract ask for answers that never say whether an email exists, but the edge case and the code `email_in_use` do say it → Task T081 settles the contradiction with the author and corrects the three artifacts.
-- **CHK020** — The enumeration by the time of the answer is not addressed: the decision five speaks of the brute force of the code and not of the leak of the channel → Task T083 adds the requirement of an answer that takes the same time in both cases.
-- **CHK021** — Nothing bounds the number of accounts confirmed by one origin in a long window, and an attacker with many addresses passes the limits of the moment → Task T084 adds the limit or declares it out of scope with the reason.
-- **CHK022** — The case of a stolen session token is not specified: what the holder of the token can do, what the revocation is for and whether the session is bound to the device → Task T085 declares the scope.
-- **CHK024** — The case of two registrations at the same time with the same email is not specified: the uniqueness is declared, but not what the attempt that loses sees nor that the account of the loser is deleted → Task T086 declares it.
+The criteria that were open were settled in the run of `/speckit-clarify` of 2026-12-22 and in the corrections that came with it: the threat model is in the plan, the answer of the registration never says whether an email exists, that answer takes the same time and does the same work, the origin is the address of the client, the session carries a token of short life that is rotated on every use, the scope of a stolen cookie is written down, the accounts of one origin are limited and the case of two simultaneous registrations with the same email is specified.

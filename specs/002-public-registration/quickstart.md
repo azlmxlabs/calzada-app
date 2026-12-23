@@ -16,8 +16,7 @@ a run guide, not an implementation guide: the code lives in the tasks.
 | Node.js | 22 LTS | `node --version` |
 | npm | 10 or later | `npm --version` |
 | Git | any | `git --version` |
-| Docker | any recent | `docker --version` |
-| Supabase | — | The local stack of the command line (`npx supabase start`), or the project of the company |
+| Supabase | — | The hosted project of the company (`gbpxfxmptxmmvlhkkjcp`). There is no local stack: the database of the tests is the project of the company |
 | A transactional email provider | — | Only to send real email. The tests use a fake one, so it is not needed to validate |
 
 The database is the only thing this feature needs that the landing page did not.
@@ -27,19 +26,14 @@ The database is the only thing this feature needs that the landing page did not.
 ## Bring up the database
 
 The tests and the local run use the same SQL files that the production database runs.
-The command line of Supabase starts the whole stack locally —PostgreSQL 16 and the
-authentication service— so that the journey can be verified without touching the
-project of the company:
+There is no local stack: the hosted project of the company is the only environment,
+and the journey is verified against it, with the fake provider of the email.
+
+Apply the migrations, which are the files of `supabase/migrations/` in order, to the
+linked project:
 
 ```bash
-npx supabase start
-```
-
-Then apply the migrations, which are the files of `supabase/migrations/` in order:
-
-```bash
-npx supabase db push                    # the local stack
-npx supabase db push --linked           # the project of the company, once linked
+npm run db:migrate:linked                # the project of the company
 ```
 
 The migrations create the schema, the tables, the policies of the isolation, the role
@@ -89,15 +83,15 @@ npm run start
 
 ## The environment of the tests and the environment of the production
 
-The journey of the registration is verified against the local stack of the command
-line, with the fake provider of the email, and it is published against the project of
-the company. The two environments are equivalent in what the feature does, and they
-differ in these things:
+The journey of the registration is verified against the hosted project of the
+company, with the fake provider of the email, and it is published with the real
+provider. The two environments are the same database, and they differ in these
+things:
 
 | | The tests | The production |
 | --- | --- | --- |
-| Database | The local stack of the command line (`npx supabase start`), PostgreSQL 16 | The project of the company, PostgreSQL 16 |
-| Who applies the migrations | `npm run db:migrate`, which pushes the files of `supabase/migrations/` to the local stack | `npm run db:migrate:linked`, which pushes them to the linked project |
+| Database | The hosted project of the company, PostgreSQL 16 | The hosted project of the company, PostgreSQL 16 |
+| Who applies the migrations | `npm run db:migrate:linked`, which pushes the files of `supabase/migrations/` to the linked project | The same, before the publication |
 | Provider of the email | The fake of `lib/email/provider.ts`: it keeps the message instead of sending it, so no secret and no message leave the machine | Resend, with the key of the account of the company |
 | Authentication | The accounts are created by the server at the confirmation, in both environments | The same |
 | Session of the browser | The cookie of the platform, in both environments | The same |
@@ -118,7 +112,7 @@ npm run test           # Vitest 4: the validation, the hash, the code, the limit
 npm run test:e2e       # Playwright: the whole journey of the registration
 npm run test:a11y      # the accessibility scan, in both themes
 npm run audit:deps     # the audit of the dependencies, must report no vulnerability
-npm run db:migrate     # applies the migrations of supabase/migrations/ to the local stack
+npm run db:migrate:linked # applies the migrations of supabase/migrations/ to the linked project
 npm run lighthouse     # the performance budget of the constitution
 ```
 
@@ -155,8 +149,9 @@ This is the part that proves the feature from the point of view of the person.
    notice must open and close without losing what was typed.
 9. Open the dialog of the complete privacy notice. It must be the complete text, in
    Mexican Spanish.
-10. Send the form again with the same email. It must be refused with a message that
-    says the email is already in use, and it must not say anything else.
+10. Send the form again with the same email. It must be refused with the generic
+    message, the same one it answers for any other reason, and it must not say
+    whether the email exists.
 11. Fill the form with a password of seven characters and send it. It must say which
     rule of the password is not met, in Mexican Spanish, and it must keep what was
     typed.

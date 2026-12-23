@@ -26,6 +26,28 @@ authentication service of the platform, the account is created at the confirmati
 the hash of the password belongs to the platform, and the transactional email is sent
 from the server through the REST interface of Resend.
 
+## The threat model
+
+The feature handles the first personal data that the product receives, so the threats
+are written down here, with the control that answers each one.
+
+| Asset | Threat | The control |
+| --- | --- | --- |
+| The account of the person | The enumeration of the accounts through the registration | The answer is the same one for every refusal, it takes the same time and it never says whether an email exists (FR-007) |
+| The account of the person | The abuse of the creation of accounts in a chain | The limits of the attempts by origin and by email, and the limit of the accounts confirmed by one origin (FR-021, FR-029) |
+| The password of the person | The reading of the password from the pending attempt | It is encrypted with the key of the environment, it lives only while the attempt lives and it is deleted with it (FR-023) |
+| The code of the confirmation | The guessing of the code | Six digits, a hash in the database, an expiry of fifteen minutes and a limit of the attempts against one code (FR-008) |
+| The session of the person | The theft of the cookie | The cookie is unreadable by the scripts of the page, travels only over a secure connection and only to its own origin; the token lives fifteen minutes and is rotated on every use (FR-028) |
+| The session of the person | The use of a session that lost its role | The function of the tenant asks for a role that still stands, so no home is resolved (FR-030) |
+| The private development | The reading of the data of another private development | The isolation is in the database: the policies read the person with `auth.uid()` and the tenant with `app.current_tenant_id()` (FR-012) |
+| The audit trail | The recording of a secret | The trail never holds the password, the code, the token of the session or the address of the email (FR-011) |
+| The personal data | The keeping of the data of an attempt that nobody confirmed | The attempt expires after twenty-four hours and the daily job deletes it (FR-026) |
+
+The actors are the visitor who registers, the person who is signed in, and the actor
+who abuses the form from the outside. The platform of the database and of the identity
+holds the identity and the isolation; the provider of the email holds the delivery of
+the code and never the content of the product.
+
 ## Technical Context
 
 **Language/Version**: TypeScript 5.9.3 on Node.js 22 LTS
@@ -269,7 +291,7 @@ specs/002-public-registration/
 │   ├── globals.css                 # Tailwind v4 theme with the tokens of DESIGN.md
 │   └── print.css                   # The printed version of the page
 ├── supabase/
-│   ├── config.jsonc                # The configuration of the local stack and the link to the project
+│   ├── config.jsonc                # The configuration of the project and the link to it
 │   ├── migrations/                 # The SQL files: the schema, the role, the tables, the policies and the functions
 │   └── rollback/                   # The inverse of every migration, because the backup is not a rollback
 ├── scripts/

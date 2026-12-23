@@ -70,5 +70,15 @@ grant select on app.role_assignment to authenticated;
 grant select on app.session to authenticated;
 grant select on app.audit_log_entry to authenticated;
 
-grant select, insert, update, delete on all tables in schema app to service_role;
+-- The key of service writes the pending attempt and the counters of the limits,
+-- reads the person to know whether the address already belongs to an account,
+-- renews the row of its own session and writes the entry of an attempt that happens
+-- before the person exists. The home, the role and the audit trail of the privileged
+-- actions are written only by the function of the confirmation, so that no request
+-- can create a home of its own.
+grant select, insert, update, delete on app.registration to service_role;
+grant select, insert, update, delete on app.rate_limit_counter to service_role;
+grant select on app.person to service_role;
+grant select, update on app.session to service_role;
+grant insert on app.audit_log_entry to service_role;
 grant usage, select on all sequences in schema app to service_role;

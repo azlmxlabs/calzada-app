@@ -14,11 +14,18 @@ stable
 security definer
 set search_path = app, public
 as $$
-  select private_development_id
-  from app.session
-  where person_id = auth.uid()
-    and revoked_at is null
-    and expires_at > now()
+  select s.private_development_id
+  from app.session s
+  where s.person_id = auth.uid()
+    and s.revoked_at is null
+    and s.expires_at > now()
+    and exists (
+      select 1
+      from app.role_assignment r
+      where r.person_id = s.person_id
+        and r.private_development_id = s.private_development_id
+        and r.revoked_at is null
+    )
   limit 1
 $$;
 

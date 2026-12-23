@@ -69,6 +69,51 @@ The screens of the previous feature 001, the registration of a private developme
 longer belong to any specification and were removed from the repository. They remain in
 the history of the repository.
 
+## The screens of feature 002
+
+Feature 002 is the public registration of a private development.
+
+| Screen                                     | Device  | Theme | Stitch screen                            | Artifact in the repository                                     |
+| ------------------------------------------ | ------- | ----- | ---------------------------------------- | -------------------------------------------------------------- |
+| Registro de privada — Calzada App          | Desktop | Light | screens/8f4d3d3f99804b7ba60f4f5b6dbbaa79 | docs/design/screens/05-registro-de-privada-tema-claro          |
+| Registro de privada — Calzada App (Móvil)  | Mobile  | Dark  | screens/140ddb198c224182974e895602a1f386 | docs/design/screens/06-registro-de-privada-movil-tema-oscuro   |
+| Aviso de privacidad completo — Calzada App | Desktop | Light | screens/13290fd445a14181b26f244b1a4da2e9 | docs/design/screens/07-aviso-de-privacidad-completo-tema-claro |
+| Confirmación del correo — Calzada App      | Desktop | Light | screens/1d7ceceee10d4a32b55233f4a537d177 | docs/design/screens/08-confirmacion-del-correo-tema-claro      |
+
+Each screen keeps the exported HTML and the screenshot, so it can be reviewed without
+opening Stitch.
+
+### The screens that the review rejected
+
+Two screens were rejected and regenerated, and the reason is recorded here and in the
+task record:
+
+- The confirmation screen carried a footer with the links "Privacidad", "Términos" and
+  "Contacto", and a copyright line. The legal pages are out of the scope of the
+  feature and the company has no way to be contacted, so the screen was regenerated
+  without a footer.
+- The dialog of the complete privacy notice showed that same footer behind the
+  dialog, in the registration page that it covers. It was regenerated for the same
+  reason.
+
+The rejected screens stay in the project of Stitch with the label "Descartada —" and
+hidden, so that they are not reviewed again by mistake.
+
+### The screens that were cleaned from the project
+
+The project also carried the screens of the exploration that never became a
+specification —the old "Alta de nueva privada" and "Administración de la privada —
+Privada del Roble"— and the duplicates of the screens of the feature 001. They were
+hidden and labelled "Descartada —", because the project is the place where the
+review of a feature happens and it must show only what is alive.
+
+### One observation that was not a rejection
+
+The mobile screen of the registration carries a button that shows the password. The
+specification does not ask for it, but it does not ask for any data either, and it is
+a common affordance. The implementation decides whether it is kept, and the decision
+belongs to the task of the field of the password.
+
 ## The order of work
 
 1. The specification is written and closed with /speckit-specify, and the plan, the

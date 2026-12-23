@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+
+<html lang="es-MX"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Confirmación del correo electrónico - Calzada App</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary": "#ffffff",
+            "outline": "#6e7977",
+            "surface-container-highest": "#e2e2e2",
+            "background": "#f9f9f9",
+            "on-primary": "#ffffff",
+            "primary-fixed": "#9cf2e8",
+            "on-tertiary-fixed": "#370e00",
+            "primary": "#005c55",
+            "on-primary-fixed": "#00201d",
+            "tertiary-fixed": "#ffdbce",
+            "inverse-on-surface": "#f0f1f1",
+            "secondary-container": "#c5e6e1",
+            "on-surface": "#1a1c1c",
+            "secondary-fixed-dim": "#accdc8",
+            "on-secondary-container": "#4a6864",
+            "on-secondary-fixed": "#00201d",
+            "on-surface-variant": "#3e4947",
+            "secondary-fixed": "#c8e9e4",
+            "surface-container-low": "#f3f3f4",
+            "error-container": "#ffdad6",
+            "primary-container": "#0f766e",
+            "surface-container-high": "#e8e8e8",
+            "surface-bright": "#f9f9f9",
+            "surface-dim": "#dadada",
+            "secondary": "#466460",
+            "on-primary-fixed-variant": "#00504a",
+            "tertiary-fixed-dim": "#ffb598",
+            "on-background": "#1a1c1c",
+            "on-secondary": "#ffffff",
+            "surface": "#f9f9f9",
+            "on-error": "#ffffff",
+            "surface-variant": "#e2e2e2",
+            "primary-fixed-dim": "#80d5cb",
+            "on-tertiary-fixed-variant": "#72361b",
+            "outline-variant": "#bdc9c6",
+            "on-tertiary-container": "#ffe5db",
+            "surface-tint": "#006a63",
+            "surface-container-lowest": "#ffffff",
+            "inverse-surface": "#2f3131",
+            "error": "#ba1a1a",
+            "surface-container": "#eeeeee",
+            "tertiary": "#7f4025",
+            "on-error-container": "#93000a",
+            "on-secondary-fixed-variant": "#2e4c48",
+            "inverse-primary": "#80d5cb",
+            "tertiary-container": "#9c573a",
+            "on-primary-container": "#a3faef"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Inter"
+            ],
+            "display": [
+              "Inter"
+            ],
+            "body": [
+              "Inter"
+            ],
+            "label": [
+              "Inter"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest dark:bg-inverse-surface text-on-surface dark:text-inverse-on-surface min-h-screen flex flex-col antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<header class="sticky top-0 z-20 w-full bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-4 md:px-8 h-16">
+<a class="text-xl font-bold tracking-tight text-on-surface dark:text-inverse-on-surface font-headline focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-inverse-primary rounded-lg" href="#">
+        Calzada App
+      </a>
+<button class="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface rounded-lg transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-inverse-primary" id="theme-toggle" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="dark_mode">dark_mode</span>
+<span id="theme-toggle-text">Tema oscuro</span>
+</button>
+</div>
+</header>
+<main class="flex-1 flex items-center justify-center px-4 py-12">
+<div class="w-full max-w-[480px] bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant dark:border-outline rounded-lg shadow-sm p-8">
+<div class="space-y-2 mb-6">
+<h1 class="text-2xl font-bold tracking-tight text-on-surface dark:text-inverse-on-surface font-headline">
+          Confirma tu correo electrónico
+        </h1>
+<p class="text-sm leading-relaxed text-on-surface-variant dark:text-surface-variant">
+          Te enviamos un código de 6 dígitos a tu correo electrónico. Confírmalo para poder iniciar sesión.
+        </p>
+</div>
+<form class="space-y-6" id="confirmation-form" novalidate="">
+<div class="space-y-2">
+<label class="block text-sm font-medium text-on-surface dark:text-inverse-on-surface" for="confirmation-code">
+            Código de confirmación
+          </label>
+<input autocomplete="one-time-code" class="block w-full rounded-lg border border-outline-variant dark:border-outline bg-surface-container-lowest dark:bg-inverse-surface px-3.5 py-2.5 text-base text-on-surface dark:text-inverse-on-surface placeholder:text-outline dark:placeholder:text-surface-variant tabular-nums tracking-widest focus:border-primary-container focus:outline-none focus:ring-2 focus:ring-primary-container/20 transition-colors duration-150" id="confirmation-code" inputmode="numeric" maxlength="6" name="confirmation-code" placeholder="000000" type="text"/>
+<p class="text-xs leading-relaxed text-on-surface-variant dark:text-surface-variant">
+            El código vence en 15 minutos. Si pides uno nuevo, el anterior deja de funcionar.
+          </p>
+</div>
+<div class="space-y-3">
+<button class="w-full bg-primary-container hover:bg-primary text-on-primary font-medium text-sm py-2.5 px-4 rounded-lg transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" type="submit">
+            Confirmar código
+          </button>
+<button class="w-full bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant dark:border-outline hover:bg-surface-container-low dark:hover:bg-surface-variant text-on-surface dark:text-inverse-on-surface font-medium text-sm py-2.5 px-4 rounded-lg transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" id="resend-button" type="button">
+            Volver a enviar el código
+          </button>
+</div>
+</form>
+<div class="mt-6 text-center">
+<a class="inline-block text-sm font-medium text-primary-container hover:text-primary transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container rounded" href="#">
+          Volver al inicio
+        </a>
+</div>
+<div class="mt-6 bg-surface-container-low dark:bg-surface-variant/20 border border-outline-variant dark:border-outline rounded-lg px-4 py-3">
+<p class="text-xs leading-relaxed text-on-surface-variant dark:text-surface-variant">
+          Si no recibes el correo, revisa la carpeta de correo no deseado.
+        </p>
+</div>
+</div>
+</main>
+<script>
+    (function () {
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeToggleText = document.getElementById('theme-toggle-text');
+      const htmlEl = document.documentElement;
+
+      themeToggle.addEventListener('click', function () {
+        const isDark = htmlEl.classList.toggle('dark');
+        themeToggleText.textContent = isDark ? 'Tema claro' : 'Tema oscuro';
+      });
+
+      const codeInput = document.getElementById('confirmation-code');
+      codeInput.addEventListener('input', function (e) {
+        e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6);
+      });
+    })();
+  </script>
+</body></html>

@@ -345,3 +345,9 @@ reports that no decision is open.
 ### Notes on the tasks that were completed
 
 - T021 was written by hand from the migrations, because the local stack and the project of the company are not available yet. It must be regenerated with `npm run db:types` when the project is linked, and the file must not drift from the migrations.
+- T099 to T102 come from the review of the checklist of Supabase, and they are settled in the same run of `/speckit-clarify` as the tasks above.
+- [ ] T099 Declare the ownership of the function of the confirmation and the reason why the isolation does not depend on it: either the function is owned by a role that cannot bypass the policies, or the grants of the key of service are the ones that keep the isolation, and the contract says which of the two it is
+- [ ] T100 Add to the specification the acceptance scenario of a session whose role was revoked, and the behavior of the tenant when it happens: the home is not returned and the session is closed
+- [ ] T101 Add to the specification the behavior of the journey when the database or the identity service of the platform is not available: the message in Mexican Spanish, no partial record, a safe retry and the code of the error
+- [ ] T102 Address the cost of the platform and the limits of the free plan, and what the feature does when they are reached
+

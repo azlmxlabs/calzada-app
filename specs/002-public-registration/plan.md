@@ -21,10 +21,10 @@ The technical approach is the one the constitution fixes —TypeScript, Next.js 
 Vercel, Supabase (PostgreSQL 16) with Row Level Security, Tailwind and
 shadcn for the interface, Zod for the validation, Vitest and Playwright for the
 checks— with three decisions that the specification forced and that are written down
-in [research.md](./research.md): the accounts and the sessions are ours and not the
-ones of the platform, the password is hashed with `scrypt` from the standard library
-of Node, and the transactional email is sent from the server through the REST
-interface of Resend.
+in [research.md](./research.md): the identity and the session belong to the
+authentication service of the platform, the account is created at the confirmation and
+the hash of the password belongs to the platform, and the transactional email is sent
+from the server through the REST interface of Resend.
 
 ## Technical Context
 

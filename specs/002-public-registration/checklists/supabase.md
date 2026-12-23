@@ -10,46 +10,57 @@
 
 ## Requirement Completeness
 
-- [ ] CHK001 Is the project of the database specified with its region, with the reason of that region and with the fact that the platform has no region in Mexico? [Completeness, Plan §The platform of the data]
-- [ ] CHK002 Is the schema of the application specified, and is it stated that it is not the default one? [Completeness, Data Model]
-- [ ] CHK003 Is the role of the application specified with the privileges it must not have, and with the reason of each one? [Completeness, Contract §4]
-- [ ] CHK004 Are the roles of the platform that the product must not use documented, with the reason of each one? [Completeness, Gap]
-- [ ] CHK005 Is the isolation of the tables specified with the force of the policies, so that the owner of a table cannot read it either? [Completeness, Contract §4]
-- [ ] CHK006 Are the policies specified table by table, with the role each one applies to? [Clarity, Contract §4]
-- [ ] CHK007 Is the function of the confirmation specified with the transaction it holds and with the writes it makes? [Completeness, Research §Decision 6]
+- [x] CHK001 Is the project of the database specified with its region, with the reason of that region and with the fact that the platform has no region in Mexico? [Completeness, Plan §The platform of the data]
+- [x] CHK002 Is the schema of the application specified, and is it stated that it is not the default one? [Completeness, Data Model]
+- [x] CHK003 Is the role of the application specified with the privileges it must not have, and with the reason of each one? [Completeness, Contract §4]
+- [x] CHK004 Are the roles of the platform that the product must not use documented, with the reason of each one? [Completeness, Gap]
+- [x] CHK005 Is the isolation of the tables specified with the force of the policies, so that the owner of a table cannot read it either? [Completeness, Contract §4]
+- [x] CHK006 Are the policies specified table by table, with the role each one applies to? [Clarity, Contract §4]
+- [x] CHK007 Is the function of the confirmation specified with the transaction it holds and with the writes it makes? [Completeness, Research §Decision 6]
 - [ ] CHK008 Is the ownership of that function specified, with the reason why the owner cannot bypass the isolation? [Completeness, Research §Decision 6]
-- [ ] CHK009 Are the migrations specified with their order, their inverse file and the way they are applied? [Completeness, Plan §The platform of the data]
-- [ ] CHK010 Are the generated types specified as the source of the types of the data, and is it specified that they are regenerated when the schema changes? [Completeness, Research §Decision 8]
-- [ ] CHK011 Are the variables of the environment specified, and is it specified which of them reach the browser and which never do? [Completeness, Plan §The platform of the data]
+- [x] CHK009 Are the migrations specified with their order, their inverse file and the way they are applied? [Completeness, Plan §The platform of the data]
+- [x] CHK010 Are the generated types specified as the source of the types of the data, and is it specified that they are regenerated when the schema changes? [Completeness, Research §Decision 8]
+- [x] CHK011 Are the variables of the environment specified, and is it specified which of them reach the browser and which never do? [Completeness, Plan §The platform of the data]
 
 ## Requirement Clarity
 
-- [ ] CHK012 Is the context of the person specified with the function that reads the token of the session? [Clarity, Research §Decision 7]
-- [ ] CHK013 Is the context of the tenant specified with the function that resolves it, and with the reason the tenant is not part of the token? [Clarity, Research §Decision 7]
-- [ ] CHK014 Is the client that carries the session specified apart from the one that writes the pending attempt? [Clarity, Research §Decision 8]
-- [ ] CHK015 Is the daily job specified with the schedule that calls it and with the tables it touches? [Completeness, Research §Decision 11]
+- [x] CHK012 Is the context of the person specified with the function that reads the token of the session? [Clarity, Research §Decision 7]
+- [x] CHK013 Is the context of the tenant specified with the function that resolves it, and with the reason the tenant is not part of the token? [Clarity, Research §Decision 7]
+- [x] CHK014 Is the client that carries the session specified apart from the one that writes the pending attempt? [Clarity, Research §Decision 8]
+- [x] CHK015 Is the daily job specified with the schedule that calls it and with the tables it touches? [Completeness, Research §Decision 11]
 
 ## Requirement Consistency
 
-- [ ] CHK016 Does the plan agree with the constitution about the platform of the data, without keeping a deviation that no longer exists? [Consistency, Constitution §Technology Stack]
-- [ ] CHK017 Do the requirements of the isolation agree with the requirements of the tenant and with the ones of the roles? [Consistency, Spec §FR-012]
-- [ ] CHK018 Does the contract of the database agree with the contract of the actions, about who writes what and with which key? [Consistency, Contract §2, Contract §4]
+- [x] CHK016 Does the plan agree with the constitution about the platform of the data, without keeping a deviation that no longer exists? [Consistency, Constitution §Technology Stack]
+- [x] CHK017 Do the requirements of the isolation agree with the requirements of the tenant and with the ones of the roles? [Consistency, Spec §FR-012]
+- [x] CHK018 Does the contract of the database agree with the contract of the actions, about who writes what and with which key? [Consistency, Contract §2, Contract §4]
 
 ## Scenario Coverage
 
 - [ ] CHK019 Is the behavior of the platform specified for a request without a session, and for a request whose session lost its role? [Coverage, Gap]
-- [ ] CHK020 Is the behavior of the platform specified when the account of the person is created but the write fails? [Coverage, Spec §Clarifications]
-- [ ] CHK021 Is the environment of the tests specified with its own database, so that the tests never touch the data of the production? [Dependency, Gap]
-- [ ] CHK022 Are the differences between the environment of the tests and the environment of the production documented? [Assumption, Gap]
+- [x] CHK020 Is the behavior of the platform specified when the account of the person is created but the write fails? [Coverage, Spec §Clarifications]
+- [x] CHK021 Is the environment of the tests specified with its own database, so that the tests never touch the data of the production? [Dependency, Gap]
+- [x] CHK022 Are the differences between the environment of the tests and the environment of the production documented? [Assumption, Gap]
 
 ## Non-Functional Requirements
 
-- [ ] CHK023 Is the performance of the database specified with the expectation of the volume of the feature? [Completeness, Plan §Scale/Scope]
+- [x] CHK023 Is the performance of the database specified with the expectation of the volume of the feature? [Completeness, Plan §Scale/Scope]
 - [ ] CHK024 Is the availability of the platform addressed for the journey of the registration, and does the feature degrade in a way the person can understand? [Coverage, Gap]
 - [ ] CHK025 Is the cost of the platform addressed, given the limits of the free plan? [Coverage, Gap]
 
 ## Dependencies and Assumptions
 
-- [ ] CHK026 Is the dependency of the feature on the identity of the platform documented as a decision of the plan, with the alternatives that were rejected? [Dependency, Research §Decision 1]
-- [ ] CHK027 Is the assumption that the account of the platform accepts the password stated by the person documented? [Assumption, Research §Decision 2]
-- [ ] CHK028 Is the assumption that the session of the platform can be revoked documented, with the consequence of a revocation for the row of the product? [Assumption, Research §Decision 3]
+- [x] CHK026 Is the dependency of the feature on the identity of the platform documented as a decision of the plan, with the alternatives that were rejected? [Dependency, Research §Decision 1]
+- [x] CHK027 Is the assumption that the account of the platform accepts the password stated by the person documented? [Assumption, Research §Decision 2]
+- [x] CHK028 Is the assumption that the session of the platform can be revoked documented, with the consequence of a revocation for the row of the product? [Assumption, Research §Decision 3]
+
+## Review of the requirements quality (2026-12-22)
+
+Reviewed against the written artifacts of the feature: 24 criteria are satisfied and are marked above; 4 criteria are still open, because no artifact of the specification answers them today.
+
+The open criteria are recorded as new task requests in `tasks.md`. The ones that change the specification are settled in a run of `/speckit-clarify` before the specification changes, because the author answers the open questions.
+
+- **CHK008** — The ownership of the function of the confirmation is now named in the contract, but its owner is the role of the platform, which can bypass the policies, and the criterion asks for the reason why the owner cannot → Task T099 declares either an owner that cannot bypass the isolation, or the reason why the isolation does not depend on the owner.
+- **CHK019** — The request without a session is specified and the function of the tenant now requires an active role, but the acceptance scenario of a session that lost its role is not in the specification → Task T100 adds it.
+- **CHK024** — The availability of the platform is not addressed for the journey of the registration → Task T101 adds the case of edge and the requirement.
+- **CHK025** — The cost of the platform and the limits of the free plan are not addressed → Task T102 addresses them.

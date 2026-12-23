@@ -162,14 +162,34 @@ without membership in any other role and with `noinherit`, and it is granted onl
 it needs. The credentials of `postgres` and the key of service never reach the
 browser.
 
+### The owner of the function and the key of every write
+
+The function of the confirmation is owned by the role of the platform (`postgres`),
+because that role owns the tables and is the only one that can write the person, the
+home, the role, the session and the audit trail in one transaction. The function is
+`security definer` and it is executable only by the key of service: the browser never
+reaches it, and the rules of the flow are evaluated by the server before it calls it.
+The isolation is not left in the hands of that owner: the key of service has grants
+only over the two tables of the pending attempt, over the read of the person and over
+the renewal of its own session, so the only path that writes a home is the function.
+
+| What | Who writes it | With which key |
+| --- | --- | --- |
+| `registration` | The server | The key of service |
+| `rate_limit_counter` | The server | The key of service |
+| `audit_log_entry` of an attempt that happens before the person exists | The server | The key of service |
+| `person`, `private_development`, `role_assignment`, `session` and the `audit_log_entry` of the registration | The function `app.confirm_registration` | The key of service, calling the function |
+
 ### The context of the isolation
 
 The client of a request that carries a session presents the token of that session, so
 that the policies see the person with `auth.uid()` —the `sub` of the token— and read
 the tenant from the row of the session of that person, through the function
 `app.current_tenant_id()`, which returns the tenant of the caller and nothing else. A
-request without a session presents the key of service, and the only tables it can
-reach are the two of the pending attempt.
+request without a session presents the key of service: it writes the two tables of
+the pending attempt, it reads the person to know whether an address already belongs
+to an account, and it renews the row of its own session. It cannot write a home, a
+role or an audit trail of a privileged action.
 
 ### The policies
 

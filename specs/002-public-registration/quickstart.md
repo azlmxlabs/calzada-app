@@ -87,6 +87,27 @@ npm run start
 
 ---
 
+## The environment of the tests and the environment of the production
+
+The journey of the registration is verified against the local stack of the command
+line, with the fake provider of the email, and it is published against the project of
+the company. The two environments are equivalent in what the feature does, and they
+differ in these things:
+
+| | The tests | The production |
+| --- | --- | --- |
+| Database | The local stack of the command line (`npx supabase start`), PostgreSQL 16 | The project of the company, PostgreSQL 16 |
+| Who applies the migrations | `npm run db:migrate`, which pushes the files of `supabase/migrations/` to the local stack | `npm run db:migrate:linked`, which pushes them to the linked project |
+| Provider of the email | The fake of `lib/email/provider.ts`: it keeps the message instead of sending it, so no secret and no message leave the machine | Resend, with the key of the account of the company |
+| Authentication | The accounts are created by the server at the confirmation, in both environments | The same |
+| Session of the browser | The cookie of the platform, in both environments | The same |
+| The limit of the attempts | The counters of the table of the database, in both environments | The same |
+| Seed of the data | None: the journey creates everything it needs | None |
+
+The difference that matters for the validation is the provider of the email: the
+journey is verified without a secret and without sending a single message, and the
+code that the feature would have sent is read from the fake.
+
 ## The automated checks
 
 ```bash

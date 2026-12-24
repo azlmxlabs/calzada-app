@@ -163,19 +163,19 @@ the product is in a state a person can return to.
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T058 [P] [US3] Write the failing unit test of the action that sends the code again in tests/unit/registration/resend-code.test.ts
-- [ ] T059 [P] [US3] Write the failing unit test of the expiry of the attempt and of the code in tests/unit/registration/expiry.test.ts
+- [x] T058 [P] [US3] Write the failing unit test of the action that sends the code again in tests/unit/registration/resend-code.test.ts
+- [x] T059 [P] [US3] Write the failing unit test of the expiry of the attempt and of the code in tests/unit/registration/expiry.test.ts
 
 ### Implementation for User Story 3
 
-- [ ] T060 [US3] Implement the action that sends the code again and invalidates the previous one in features/registration/actions/resend-code.ts, answering the same way whether the email exists or not
-- [ ] T061 [US3] Show the message of the expired code and the way to ask for a new one in app/(public)/registro/confirmar/page.tsx
-- [ ] T062 [US3] Show the message of the limit of attempts, without saying whether the email exists, in features/registration/content.ts and in features/registration/form/registration-form.tsx
-- [ ] T063 [US3] Remember the address of the attempt in a signed cookie, so that the confirmation screen can send the code again, in features/registration/actions/submit-registration.ts and in lib/auth/session.ts
-- [ ] T064 [US3] Delete the account when the write of the private development fails, so that nothing is left behind, in features/registration/actions/confirm-registration.ts
-- [ ] T065 [US3] Create the scheduled route that purges the expired attempts and the windows of the counters in app/api/cron/purge-registrations/route.ts
-- [ ] T066 [US3] Schedule the daily job of the purge in vercel.json
-- [ ] T067 [US3] Answer with a message that reveals nothing when the cookie of the attempt is missing or expired, and offer the way to return to the form, in features/registration/actions/resend-code.ts and app/(public)/registro/confirmar/page.tsx
+- [x] T060 [US3] Implement the action that sends the code again and invalidates the previous one in features/registration/actions/resend-code.ts, answering the same way whether the email exists or not
+- [x] T061 [US3] Show the message of the expired code and the way to ask for a new one in app/(public)/registro/confirmar/page.tsx
+- [x] T062 [US3] Show the message of the limit of attempts, without saying whether the email exists, in features/registration/content.ts and in features/registration/form/registration-form.tsx
+- [x] T063 [US3] Remember the address of the attempt in a signed cookie, so that the confirmation screen can send the code again, in features/registration/actions/submit-registration.ts and in lib/auth/session.ts
+- [x] T064 [US3] Delete the account when the write of the private development fails, so that nothing is left behind, in features/registration/actions/confirm-registration.ts
+- [x] T065 [US3] Create the scheduled route that purges the expired attempts and the windows of the counters in app/api/cron/purge-registrations/route.ts
+- [x] T066 [US3] Schedule the daily job of the purge in vercel.json
+- [x] T067 [US3] Answer with a message that reveals nothing when the cookie of the attempt is missing or expired, and offer the way to return to the form, in features/registration/actions/resend-code.ts and app/(public)/registro/confirmar/page.tsx
 
 **Checkpoint**: User Stories 1, 2 and 3 work on their own — an interrupted registration is recoverable.
 
@@ -341,6 +341,26 @@ reports that no decision is open.
 - [x] T096 State the limit of the name of the private development before the person writes it, and set it in the field
 - [x] T097 Declare the attribute of autocompletion of every field and that the form keeps the values the browser fills in
 - [x] T098 Declare the behavior of the registration without JavaScript: the submission works, or the page says plainly that the browser needs JavaScript
+
+### Notes on the tasks of the third user story (2026-12-23)
+
+- The action that sends the code again lives in
+  `features/registration/actions/resend-code.ts` and it answers the same way
+  whether the address belongs to a person of the platform or not: the only thing
+  its answer says is whether there is a pending attempt for the browser that
+  asks, and that attempt only exists when the browser itself started the
+  registration.
+- The new code invalidates the previous one: the pending attempt that held the
+  old code is deleted before the new one is written, so that the old code stops
+  working the moment the new code is sent (FR-008).
+- The expiration of the attempt lives with the expiration of the code, in
+  `lib/auth/code.ts`: fifteen minutes for the code and twenty-four hours for the
+  attempt.
+- The purge is `lib/auth/purge.ts` with the route
+  `app/api/cron/purge-registrations/route.ts`, which answers to GET and to POST
+  with the secret of the schedule and deletes the attempts that expired and the
+  windows of the counters that are older than seven days.
+- The route is scheduled every day in `vercel.json` at 03:00 UTC.
 
 ### Notes on the tasks completed (2026-12-23)
 

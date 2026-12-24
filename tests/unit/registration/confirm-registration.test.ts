@@ -34,6 +34,7 @@ function contextOf(
   const attempt: PendingAttempt | null =
     options.attempt === undefined
       ? {
+          id: "attempt-1",
           privateDevelopmentName: "Privada Los Nogales",
           privateDevelopmentKind: "private_development",
           postalCode: "06700",
@@ -67,6 +68,9 @@ function contextOf(
       async findAttempt() {
         return attempt;
       },
+      async findAttemptByEmail() {
+        return attempt;
+      },
       async createConfirmedAccount(email: string, password: string) {
         accounts.push({ email, password });
         return "account-1";
@@ -80,6 +84,12 @@ function contextOf(
         }
         confirmations.push(input);
         return "home-1";
+      },
+      async deleteExpiredAttempts() {
+        return 0;
+      },
+      async deleteOldCounters() {
+        return 0;
       }
     },
     email: { async send() {} },
@@ -188,6 +198,7 @@ describe("the action of the confirmation", () => {
   it("answers that the code expired when it is over", async () => {
     const { context } = contextOf({
       attempt: {
+        id: "attempt-1",
         privateDevelopmentName: "Privada Los Nogales",
         privateDevelopmentKind: "private_development",
         postalCode: "06700",

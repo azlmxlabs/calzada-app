@@ -4,11 +4,17 @@ import { cookies } from "next/headers";
 
 import { Card } from "@/components/ui/card";
 import { PageShell } from "@/features/landing/sections/page-shell";
+import { createSupabaseRegistrationStore } from "@/features/registration/actions/registration-store";
 import { registrationContent } from "@/features/registration/content";
 import { ConfirmationForm } from "@/features/registration/form/confirmation-form";
+import { ResendCodeButton } from "@/features/registration/form/resend-code-button";
+import { isAttemptExpired } from "@/lib/auth/code";
+import { hashForCounter } from "@/lib/auth/rate-limit";
 import { readAttemptCookie, type CookieStore } from "@/lib/auth/session";
 import { getServerEnvironment } from "@/lib/config";
 import { createRequestClient } from "@/lib/db/client";
+import { createServiceClient } from "@/lib/db/service";
+import { normalizeEmail } from "@/lib/validation/registration";
 
 /**
  * The confirmation screen.
@@ -28,6 +34,9 @@ export const metadata: Metadata = {
  */
 export const dynamic = "force-dynamic";
 
+/** The state of the pending attempt of this browser. */
+type AttemptState = "live" | "expired" | "missing";
+
 /**
  * The cookies of the request, with the shape that the session module expects.
  */
@@ -40,16 +49,30 @@ function cookieStoreOf(store: {
 }
 
 /**
- * Whether there is a pending attempt. The answer never says which address it is.
+ * The state of the pending attempt. It never says which address it is, and it
+ * never says whether that address belongs to a person of the platform.
  */
-async function hasPendingAttempt(): Promise<boolean> {
+async function attemptState(): Promise<AttemptState> {
   try {
     const environment = getServerEnvironment();
     const store = cookieStoreOf(await cookies());
+    const email = readAttemptCookie(store, environment.PASSWORD_CIPHER_KEY);
 
-    return readAttemptCookie(store, environment.PASSWORD_CIPHER_KEY) !== null;
+    if (!email) {
+      return "missing";
+    }
+
+    const hash = hashForCounter(normalizeEmail(email), environment.PASSWORD_CIPHER_KEY);
+    const store2 = createSupabaseRegistrationStore(createServiceClient());
+    const attempt = await store2.findAttemptByEmail(hash);
+
+    if (!attempt) {
+      return "missing";
+    }
+
+    return isAttemptExpired(attempt.expiresAt) ? "expired" : "live";
   } catch {
-    return false;
+    return "missing";
   }
 }
 
@@ -68,7 +91,8 @@ async function isSignedIn(): Promise<boolean> {
 }
 
 export default async function ConfirmationPage() {
-  const [attempt, signedIn] = await Promise.all([hasPendingAttempt(), isSignedIn()]);
+  const [state, signedIn] = await Promise.all([attemptState(), isSignedIn()]);
+  const live = state === "live" && !signedIn;
 
   return (
     <PageShell>
@@ -84,14 +108,17 @@ export default async function ConfirmationPage() {
           </p>
         </section>
 
-        {signedIn ? null : attempt ? (
+        {live ? (
           <Card>
             <ConfirmationForm />
+            <ResendCodeButton />
           </Card>
-        ) : (
+        ) : signedIn ? null : (
           <Card>
             <p className="text-body-small text-foreground" role="status">
-              {registrationContent.messages.attemptNotFound}
+              {state === "expired"
+                ? registrationContent.messages.attemptExpired
+                : registrationContent.messages.attemptNotFound}
             </p>
             <div>
               <Link

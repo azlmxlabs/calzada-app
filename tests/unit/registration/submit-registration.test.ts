@@ -5,7 +5,7 @@ import {
   type SubmitRegistrationResult
 } from "@/features/registration/actions/submit-registration";
 import type {
-  PendingAttempt,
+  AttemptData,
   RegistrationContext
 } from "@/features/registration/actions/registration-store";
 import { hashVerificationCode } from "@/lib/auth/code";
@@ -32,7 +32,7 @@ const validInput = {
 };
 
 function contextOf(options: { existingEmails?: string[]; failOnSend?: boolean } = {}) {
-  const attempts: PendingAttempt[] = [];
+  const attempts: AttemptData[] = [];
   const deleted: string[] = [];
   const counts: Record<string, number> = {};
   const accounts: { email: string; password: string }[] = [];
@@ -46,7 +46,7 @@ function contextOf(options: { existingEmails?: string[]; failOnSend?: boolean } 
       async emailExists(email: string) {
         return options.existingEmails?.includes(email) ?? false;
       },
-      async createAttempt(attempt: PendingAttempt) {
+      async createAttempt(attempt: AttemptData) {
         attempts.push(attempt);
         return `attempt-${attempts.length}`;
       },
@@ -60,6 +60,9 @@ function contextOf(options: { existingEmails?: string[]; failOnSend?: boolean } 
       async findAttempt() {
         return null;
       },
+      async findAttemptByEmail() {
+        return null;
+      },
       async createConfirmedAccount(email: string, password: string) {
         accounts.push({ email, password });
         return "account-1";
@@ -70,6 +73,12 @@ function contextOf(options: { existingEmails?: string[]; failOnSend?: boolean } 
       async confirmRegistration(input: unknown) {
         confirmations.push(input);
         return "home-1";
+      },
+      async deleteExpiredAttempts() {
+        return 0;
+      },
+      async deleteOldCounters() {
+        return 0;
       }
     },
     email: options.failOnSend

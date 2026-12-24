@@ -131,11 +131,12 @@ What it does, in one transaction:
 | --- | --- |
 | **Input** | none. The address of the attempt comes from the signed cookie |
 | **Output** | `{ ok: true }`, always |
-| **Errors** | `too_many_attempts`, `attempt_not_found` |
+| **Errors** | `too_many_attempts`, `attempt_not_found`, `email_not_sent` |
 
 It sends a new code and invalidates the previous one (FR-008). It answers the same
 way whether the email exists or not, so that it cannot be used to find out who is
-registered (FR-007).
+registered (FR-007). The new attempt is deleted when the provider of the email
+fails, so that nothing is left behind.
 
 When the signed cookie of the attempt is missing or expired, the answer is
 `attempt_not_found`, which says nothing about the address, and the screen offers the
@@ -145,11 +146,11 @@ way to return to the form.
 
 ## 3. The scheduled route
 
-### `POST /api/cron/purge-registrations`
+### `GET /api/cron/purge-registrations` and `POST /api/cron/purge-registrations`
 
-It is called once a day by the schedule of the hosting. It deletes the pending
-attempts whose expiry is older than the moment (FR-026), and the windows of the
-counters of attempts that are over.
+It is called once a day by the schedule of the hosting, which asks with GET. It
+deletes the pending attempts whose expiry is older than the moment (FR-026), and the
+windows of the counters of attempts that are over.
 
 It requires the header of the schedule of the hosting, and it answers with the number
 of rows it deleted. The route is idempotent: a second call of the same day deletes

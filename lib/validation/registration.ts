@@ -49,7 +49,9 @@ export const registrationSchema = z.object({
     .toLowerCase()
     .pipe(z.email({ error: "Escribe un correo electrónico válido." })),
   password: passwordSchema,
-  privacyAccepted: z.literal(true, { error: "Acepta el aviso de privacidad para continuar." })
+  privacyAccepted: z
+    .boolean()
+    .refine((accepted) => accepted, { message: "Acepta el aviso de privacidad para continuar." })
 });
 
 export type RegistrationInput = z.infer<typeof registrationSchema>;

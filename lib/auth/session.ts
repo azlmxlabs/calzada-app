@@ -45,7 +45,10 @@ export function readAttempt(signed: string | undefined | null, secret: string): 
     return null;
   }
 
-  const expected = Buffer.from(createHmac("sha256", secret).update(payload).digest("base64url"));
+  const expected = Buffer.from(
+    createHmac("sha256", secret).update(payload).digest("base64url"),
+    "base64url"
+  );
   const given = Buffer.from(signature, "base64url");
 
   if (expected.length !== given.length || !timingSafeEqual(expected, given)) {
@@ -90,4 +93,27 @@ export function readAttemptCookie(cookies: CookieStore, secret: string): string 
  */
 export function clearAttemptCookie(cookies: CookieStore): void {
   cookies.delete(ATTEMPT_COOKIE_NAME);
+}
+
+/**
+ * The identifier of the session of the platform. It is a claim of the token of
+ * access, and the row of the session of the product records it, so that the session
+ * can be revoked by the platform.
+ */
+export function sessionIdOf(accessToken: string): string | null {
+  const parts = accessToken.split(".");
+
+  if (parts.length !== 3) {
+    return null;
+  }
+
+  try {
+    const claims = JSON.parse(Buffer.from(parts[1] ?? "", "base64url").toString("utf8")) as {
+      session_id?: string;
+    };
+
+    return claims.session_id ?? null;
+  } catch {
+    return null;
+  }
 }

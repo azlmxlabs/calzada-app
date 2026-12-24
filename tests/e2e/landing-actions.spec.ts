@@ -1,51 +1,58 @@
 import { expect, test } from "@playwright/test";
 
 /**
- * User Story 3: the visitor finds the two actions and pressing them changes nothing.
+ * User Story 1: the action of the landing page that registers a private development
+ * leads to the registration, and the action that signs in still leads nowhere,
+ * because the sign-in belongs to its own specification (FR-023).
  */
 test.describe("the two actions of the page", () => {
-  test("pressing them changes nothing", async ({ page }) => {
+  test("the registration leads to the registration form", async ({ page }) => {
+    await page.goto("/");
+
+    const links = page.getByRole("link", { name: "Registrar mi privada" });
+
+    await expect(links).toHaveCount(2);
+
+    for (const link of await links.all()) {
+      await expect(link).toHaveAttribute("href", "/registro");
+    }
+  });
+
+  test("the sign-in still changes nothing", async ({ page }) => {
     await page.goto("/");
 
     const url = page.url();
-    const headline = await page.getByRole("heading", { level: 1 }).innerText();
-    const features = await page.locator("#funciones").innerText();
-    const closing = await page.locator("section").last().innerText();
+    const action = page.getByRole("button", { name: "Iniciar sesión" }).first();
 
-    for (const name of ["Registrar mi privada", "Iniciar sesión"]) {
-      const action = page.getByRole("button", { name }).first();
-      await action.click();
-      await expect(page).toHaveURL(url);
-      await expect(page.getByRole("dialog")).toHaveCount(0);
-      await expect(page.locator("input")).toHaveCount(0);
-    }
+    await action.click();
 
-    // The clip of the header starts with the first interaction, and that is the only
-    // thing that moves. The content of the page itself does not change.
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(headline);
-    expect(await page.locator("#funciones").innerText()).toBe(features);
-    expect(await page.locator("section").last().innerText()).toBe(closing);
-    await expect(page.getByRole("button", { name: "Registrar mi privada" })).toHaveCount(2);
+    await expect(page).toHaveURL(url);
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(page.locator("input")).toHaveCount(0);
   });
 
-  test("they can be pressed with the keyboard alone", async ({ page }) => {
+  test("the registration can be reached with the keyboard alone", async ({ page }) => {
     await page.goto("/");
 
-    const action = page.getByRole("button", { name: "Registrar mi privada" }).first();
-    await action.focus();
-    await expect(action).toBeFocused();
+    const link = page.getByRole("link", { name: "Registrar mi privada" }).first();
+
+    await link.focus();
+    await expect(link).toBeFocused();
 
     await page.keyboard.press("Enter");
-    await page.keyboard.press(" ");
 
-    await expect(page).toHaveURL(page.url());
-    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(page).toHaveURL(/\/registro$/);
   });
 
-  test("they are in the header and in the closing block", async ({ page }) => {
+  test("the page does not change when the sign-in is pressed", async ({ page }) => {
     await page.goto("/");
 
-    await expect(page.getByRole("button", { name: "Registrar mi privada" })).toHaveCount(2);
-    await expect(page.getByRole("button", { name: "Iniciar sesión" })).toHaveCount(2);
+    const headline = await page.getByRole("heading", { level: 1 }).innerText();
+    const features = await page.locator("#funciones").innerText();
+
+    await page.getByRole("button", { name: "Iniciar sesión" }).first().click();
+
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(headline);
+    expect(await page.locator("#funciones").innerText()).toBe(features);
   });
 });

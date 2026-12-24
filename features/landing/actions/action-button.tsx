@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 import type { Action } from "../content";
@@ -19,10 +19,7 @@ export function ActionButton({ action, className }: { action: Action; className?
     return (
       <a
         href={action.href}
-        className={cn(
-          "inline-flex min-h-11 items-center justify-center rounded-md border border-border bg-card px-6 text-body font-medium text-foreground transition-colors duration-fast ease-standard hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-          className
-        )}
+        className={cn(buttonVariants({ variant: action.kind }), className)}
         data-testid="action-button"
       >
         {action.label}

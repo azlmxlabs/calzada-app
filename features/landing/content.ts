@@ -96,7 +96,7 @@ export const landingContent: LandingPageContent = {
     headline: "Administra tu privada con orden y en un solo lugar",
     supportingText:
       "Calzada App reúne en un solo lugar la administración de cuotas, el comité de vecinos y los residentes de cada privada y cada edificio departamental de México.",
-    primaryAction: { label: "Registrar mi privada", kind: "primary", href: null },
+    primaryAction: { label: "Registrar mi privada", kind: "primary", href: "/registro" },
     secondaryAction: { label: "Iniciar sesión", kind: "secondary", href: null }
   },
   promise: {
@@ -177,7 +177,7 @@ export const landingContent: LandingPageContent = {
   closing: {
     statement:
       "Registra tu privada en un minuto. La persona que la registra queda como su primer administrador.",
-    primaryAction: { label: "Registrar mi privada", kind: "primary", href: null },
+    primaryAction: { label: "Registrar mi privada", kind: "primary", href: "/registro" },
     secondaryAction: { label: "Iniciar sesión", kind: "secondary", href: null }
   },
   clip: {

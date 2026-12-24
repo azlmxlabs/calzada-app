@@ -83,21 +83,31 @@ export const registrationContent = {
     password: "La contraseña necesita al menos 8 caracteres, una letra, un número y un símbolo.",
     postalCode: "El código postal tiene cinco dígitos, por ejemplo 06700."
   },
+  form: {
+    submit: "Registrar mi privada",
+    sending: "Enviando el código…"
+  },
   privacy: {
     brief:
       "Vamos a recoger el nombre de tu privada, su tipo, su código postal, tu nombre, tu correo y tu contraseña. Necesitamos esos datos para crear y administrar tu privada, y solo las personas de tu propia privada pueden verlos.",
     complete:
-      "Aviso de privacidad (texto provisional). Este aviso explica con detalle qué datos '{{name}}' recoge Calzada App, con qué fin se utilizan, cuánto tiempo se conservan y con qué medios se puede ejercer el derecho de acceso, rectificación, cancelación y oposición. El texto definitivo lo entrega la empresa que opera Calzada App y sustituye a este contenido provisional.",
+      "Aviso de privacidad (texto provisional). Este aviso explica con detalle qué datos recoge Calzada App, con qué fin se utilizan, cuánto tiempo se conservan y con qué medios se puede ejercer el derecho de acceso, rectificación, cancelación y oposición. Los datos sirven para administrar la privada '{{name}}' y solo las personas de esa privada pueden verlos. El texto definitivo lo entrega la empresa que opera Calzada App y sustituye a este contenido provisional.",
     acceptanceLabel: "Sí, acepto el aviso de privacidad",
     completeLabel: "Ver el aviso completo",
+    dialogTitle: "Aviso de privacidad",
+    closeLabel: "Cerrar el aviso",
     isProvisional: true
   },
   confirmation: {
+    title: "Confirma tu correo",
     message:
       "Te enviamos un código a tu correo. Confírmalo para poder entrar a Calzada App; tu privada se crea en ese momento.",
     codeLabel: "Código de seis dígitos",
+    submit: "Confirmar el código",
+    sending: "Confirmando…",
     resendLabel: "Enviar el código otra vez",
-    homeLabel: "Volver al inicio"
+    homeLabel: "Volver al inicio",
+    backToFormLabel: "Volver al formulario"
   },
   messages: {
     invalidField: "Revisa el campo marcado y vuelve a intentarlo.",

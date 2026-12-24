@@ -9,8 +9,8 @@ in component code, and a new token is added to this document in the same task th
 uses it.
 
 The tokens are expressed for Tailwind CSS v4 with its CSS-first configuration, in the
-file src/styles/globals.css, using the theme directive. The component inventory is
-built with shadcn/ui, whose source code lives in src/components/ui, so that every
+file styles/globals.css, using the theme directive. The component inventory is
+built with shadcn/ui, whose source code lives in components/ui, so that every
 component can be aligned with these tokens.
 
 ## Principles of the visual language
@@ -192,6 +192,26 @@ tokens of this document. States listed here are mandatory for each of them.
 | Theme switch                 | Moves between the light and the dark theme, and announces the theme it applies                    |
 | Brand icon                   | The mark of the product in the tab of the browser, drawn with the primary colour of this document |
 
+### Primitives of the registration
+
+These four primitives were written for the registration of the private developments
+and they live in the repository, so that every state they declare here is really
+implemented and not only described.
+
+| Primitive | File                       | States it implements                                                                                                                                                                                                                        |
+| --------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Input     | components/ui/input.tsx    | default, hover, focus-visible, filled, invalid, disabled, read-only. The invalid state is carried by `aria-invalid`, so it is also announced. The height is the minimum of 44 pixels.                                                       |
+| Label     | components/ui/label.tsx    | default and the marker of the required field, which is a symbol and not only a colour, so that it is said in words too.                                                                                                                     |
+| Checkbox  | components/ui/checkbox.tsx | default, hover, focus-visible, checked, indeterminate, disabled. It is the native element, so the keyboard, the screen reader and the form work without anything of ours in between. The indeterminate state is carried by `aria-checked`.  |
+| Dialog    | components/ui/dialog.tsx   | opening, open, the trap of the focus and the closing. It is the native dialog element opened with `showModal`, so the escape key and the return of the focus to the element that opened it are the ones of the browser and not of our code. |
+
+The notice of privacy opens in the dialog and the person returns to the form with
+everything they had typed, because the dialog is a child of the form and it never
+remounts it (FR-014). The kind of the private development is chosen with the
+native control of the selection, with the same tokens of the field, so that the
+form keeps the behaviour of the browser and does not lose the value the browser
+fills in by itself (FR-003).
+
 ## Accessibility rules
 
 - Contrast is measured with the tokens of this document; no text below 4.5:1, and no
@@ -209,7 +229,8 @@ tokens of this document. States listed here are mandatory for each of them.
 
 ## Language and formats in the interface
 
-- All interface text is Mexican Spanish, taken from the typed dictionary in src/i18n.
+- All interface text is Mexican Spanish, taken from the content module of the feature
+  that shows it, as in features/registration/content.ts.
 - Amounts are shown in Mexican pesos with two decimals and a period as the decimal
   separator, for example 1,250.50 MXN.
 - Dates are shown as day, month and year, for example 22 de diciembre de 2026.

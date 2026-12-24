@@ -101,7 +101,9 @@ What it does, in this order:
 
 What it does, in one transaction:
 
-1. It counts the attempts of the origin and of the email (FR-021).
+1. It counts the attempts of the origin and of the email, and it counts the accounts
+   confirmed by the origin in the week: when the limit of ten accounts is passed, it
+   answers `too_many_attempts` with the generic message (FR-021, FR-029).
 2. It reads the address of the attempt from the signed cookie. When the cookie is
    missing or expired, it answers `attempt_not_found` and it writes nothing.
 3. It finds the pending attempt by the hash of the email and by the code, and it

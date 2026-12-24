@@ -10,7 +10,7 @@ test.describe("the shared link to a part of the page", () => {
 
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Administrador" })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Registrar mi privada" })).toHaveCount(2);
+    await expect(page.getByRole("link", { name: "Registrar mi privada" })).toHaveCount(2);
     await expect(page.getByRole("button", { name: "Iniciar sesión" })).toHaveCount(2);
   });
 });

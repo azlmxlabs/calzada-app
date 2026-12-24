@@ -98,27 +98,27 @@ development and with the administrator role on it.
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
 - [ ] T032 [P] [US1] Write the failing end-to-end journey of the registration in tests/e2e/registration.spec.ts
-- [ ] T033 [P] [US1] Write the failing unit test of the action of the submission in tests/unit/registration/submit-registration.test.ts
-- [ ] T034 [P] [US1] Write the failing unit test of the action of the confirmation in tests/unit/registration/confirm-registration.test.ts
-- [ ] T035 [P] [US1] Write the failing unit test that the page loads no script of a third party and that no session cookie is set before the sign-in in tests/unit/registration/no-third-party.test.ts
+- [x] T033 [P] [US1] Write the failing unit test of the action of the submission in tests/unit/registration/submit-registration.test.ts
+- [x] T034 [P] [US1] Write the failing unit test of the action of the confirmation in tests/unit/registration/confirm-registration.test.ts
+- [x] T035 [P] [US1] Write the failing unit test that the page loads no script of a third party and that no session cookie is set before the sign-in in tests/unit/registration/no-third-party.test.ts
 - [ ] T036 [P] [US1] Write the failing end-to-end test of the isolation between two private developments, in which the token of one does not return the rows of the other, in tests/e2e/registration-isolation.spec.ts
 
 ### Implementation for User Story 1
 
 - [x] T037 [P] [US1] Create the words of the registration in features/registration/content.ts, with the meta, the introduction and the fields
-- [ ] T038 [P] [US1] Create the primitive of the input in components/ui/input.tsx, and update DESIGN.md with the component and its states and synchronize the design system of Stitch in both themes in the same task
-- [ ] T039 [P] [US1] Create the primitive of the label in components/ui/label.tsx, and update DESIGN.md with the component and its states and synchronize the design system of Stitch in both themes in the same task
-- [ ] T040 [P] [US1] Create the primitive of the checkbox in components/ui/checkbox.tsx, and update DESIGN.md with the component and its states and synchronize the design system of Stitch in both themes in the same task
-- [ ] T041 [US1] Create the field of the form, with its label, its help and its error, in features/registration/form/field.tsx
-- [ ] T042 [US1] Create the form with react-hook-form and Zod in features/registration/form/registration-form.tsx, with the six fields of `private_development.name`, `private_development.kind`, `private_development.postal_code`, `person.name`, `person.email` and the password
-- [ ] T043 [US1] Create the introduction that says the person will register their private development and become its first administrator in features/registration/sections/registration-intro.tsx
-- [ ] T044 [US1] Implement the action of the form in features/registration/actions/submit-registration.ts, in the order of the contract, with the limits, the validation, the pending attempt and the sending of the code
-- [ ] T045 [US1] Implement the action of the confirmation in features/registration/actions/confirm-registration.ts, with the creation of the account, the call of the function of the confirmation and the cookie of the session
-- [ ] T046 [US1] Create the route of the form in app/(public)/registro/page.tsx
-- [ ] T047 [US1] Create the route of the confirmation in app/(public)/registro/confirmar/page.tsx, with the field of the six digits and the button to return to the home
-- [ ] T048 [US1] Show the message that the private development was created and that the person is its first administrator in app/(public)/registro/confirmar/page.tsx
-- [ ] T049 [US1] Point the action of the landing page that registers a private development to `/registro`, and leave the action that signs in leading nowhere, in features/landing/actions/action-button.tsx and features/landing/sections/hero-section.tsx
-- [ ] T050 [US1] Read the address of the attempt from the signed cookie in the actions of the registration, in features/registration/actions/submit-registration.ts, features/registration/actions/confirm-registration.ts and lib/auth/session.ts, so that the address has a single source of truth and it never travels in the address of the page
+- [x] T038 [P] [US1] Create the primitive of the input in components/ui/input.tsx, and update DESIGN.md with the component and its states and synchronize the design system of Stitch in both themes in the same task
+- [x] T039 [P] [US1] Create the primitive of the label in components/ui/label.tsx, and update DESIGN.md with the component and its states and synchronize the design system of Stitch in both themes in the same task
+- [x] T040 [P] [US1] Create the primitive of the checkbox in components/ui/checkbox.tsx, and update DESIGN.md with the component and its states and synchronize the design system of Stitch in both themes in the same task
+- [x] T041 [US1] Create the field of the form, with its label, its help and its error, in features/registration/form/field.tsx
+- [x] T042 [US1] Create the form with react-hook-form and Zod in features/registration/form/registration-form.tsx, with the six fields of `private_development.name`, `private_development.kind`, `private_development.postal_code`, `person.name`, `person.email` and the password
+- [x] T043 [US1] Create the introduction that says the person will register their private development and become its first administrator in features/registration/sections/registration-intro.tsx
+- [x] T044 [US1] Implement the action of the form in features/registration/actions/submit-registration.ts, in the order of the contract, with the limits, the validation, the pending attempt and the sending of the code
+- [x] T045 [US1] Implement the action of the confirmation in features/registration/actions/confirm-registration.ts, with the creation of the account, the call of the function of the confirmation and the cookie of the session
+- [x] T046 [US1] Create the route of the form in app/(public)/registro/page.tsx
+- [x] T047 [US1] Create the route of the confirmation in app/(public)/registro/confirmar/page.tsx, with the field of the six digits and the button to return to the home
+- [x] T048 [US1] Show the message that the private development was created and that the person is its first administrator in app/(public)/registro/confirmar/page.tsx
+- [x] T049 [US1] Point the action of the landing page that registers a private development to `/registro`, and leave the action that signs in leading nowhere, in features/landing/actions/action-button.tsx and features/landing/sections/hero-section.tsx
+- [x] T050 [US1] Read the address of the attempt from the signed cookie in the actions of the registration, in features/registration/actions/submit-registration.ts, features/registration/actions/confirm-registration.ts and lib/auth/session.ts, so that the address has a single source of truth and it never travels in the address of the page
 
 **Checkpoint**: User Story 1 works on its own — the product acquires a private development.
 
@@ -136,16 +136,16 @@ words, what will happen to the information they are about to give.
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T051 [P] [US2] Write the failing unit test of the acceptance of the notice in tests/unit/registration/privacy-notice.test.ts
-- [ ] T052 [P] [US2] Write the failing end-to-end scenario of the dialog of the complete notice in tests/e2e/registration.spec.ts
+- [x] T051 [P] [US2] Write the failing unit test of the acceptance of the notice in tests/unit/registration/privacy-notice.test.ts
+- [x] T052 [P] [US2] Write the failing end-to-end scenario of the dialog of the complete notice in tests/e2e/registration.spec.ts
 
 ### Implementation for User Story 2
 
-- [ ] T053 [P] [US2] Create the primitive of the dialog in components/ui/dialog.tsx, and update DESIGN.md with the component and its states and synchronize the design system of Stitch in both themes in the same task
-- [ ] T054 [US2] Add the brief notice, the complete notice (provisional, marked as such) and the label of the acceptance in features/registration/content.ts
-- [ ] T055 [US2] Create the brief notice, the checkbox of acceptance and the dialog of the complete notice in features/registration/sections/privacy-notice.tsx
-- [ ] T056 [US2] Refuse the submission when the notice was not accepted and say what the person has to do in features/registration/actions/submit-registration.ts
-- [ ] T057 [US2] Return the focus to the element that opened the dialog and keep the values of the form in features/registration/sections/privacy-notice.tsx
+- [x] T053 [P] [US2] Create the primitive of the dialog in components/ui/dialog.tsx, and update DESIGN.md with the component and its states and synchronize the design system of Stitch in both themes in the same task
+- [x] T054 [US2] Add the brief notice, the complete notice (provisional, marked as such) and the label of the acceptance in features/registration/content.ts
+- [x] T055 [US2] Create the brief notice, the checkbox of acceptance and the dialog of the complete notice in features/registration/sections/privacy-notice.tsx
+- [x] T056 [US2] Refuse the submission when the notice was not accepted and say what the person has to do in features/registration/actions/submit-registration.ts
+- [x] T057 [US2] Return the focus to the element that opened the dialog and keep the values of the form in features/registration/sections/privacy-notice.tsx
 
 **Checkpoint**: User Stories 1 and 2 work on their own — the person knows what happens to their data.
 
@@ -341,6 +341,24 @@ reports that no decision is open.
 - [x] T096 State the limit of the name of the private development before the person writes it, and set it in the field
 - [x] T097 Declare the attribute of autocompletion of every field and that the form keeps the values the browser fills in
 - [x] T098 Declare the behavior of the registration without JavaScript: the submission works, or the page says plainly that the browser needs JavaScript
+
+### Notes on the tasks completed (2026-12-23)
+
+- The journey of the registration (T032) and the isolation between two private
+  developments (T036) stay open: both need the hosted project of Supabase, and the
+  project is not linked yet (T006).
+- The four primitives of the registration (T038, T039, T040 and T053) and the
+  DESIGN.md that describes them travel together in the same change. The DESIGN.md
+  was also uploaded to the Stitch project, so the design of the project is the
+  document of the repository. The two themes of Stitch, the clear one
+  (assets/9754296032740939370) and the dark one (assets/9882918080460834351),
+  were updated with the same tokens and the same name.
+- The dialog opens with the native element when the browser knows it and with the
+  attribute of the opening when it does not, so that the notice of privacy is never
+  a dead element in an environment that does not know the dialog.
+- The form and the server share one schema, and the acceptance of the notice of
+  privacy is a boolean that the schema refines, so that the form and the server
+  cannot drift apart.
 
 ### Notes on the tasks that were completed
 

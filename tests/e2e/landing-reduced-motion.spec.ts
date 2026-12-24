@@ -12,7 +12,7 @@ test.describe("the page with the movement turned off", () => {
 
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Administrador" })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Registrar mi privada" })).toHaveCount(2);
+    await expect(page.getByRole("link", { name: "Registrar mi privada" })).toHaveCount(2);
   });
 
   test("the clip does not start", async ({ page }) => {

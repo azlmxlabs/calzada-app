@@ -104,7 +104,7 @@ export type Database = {
           p_postal_code: string;
           p_supabase_session_id: string;
           p_ip_hash: string;
-          p_user_agent: string;
+          p_user_agent: string | null;
         };
         Returns: string;
       };
@@ -207,7 +207,7 @@ export type Database = {
           p_postal_code: string;
           p_supabase_session_id: string;
           p_ip_hash: string;
-          p_user_agent: string;
+          p_user_agent: string | null;
         };
         Returns: string;
       };

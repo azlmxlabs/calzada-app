@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
  * The variants are the ones that DESIGN.md defines and they only use tokens, so that
  * the focus state, the hover state and the pressed state come from the same place.
  */
-const buttonVariants = cva(
+export const buttonVariants = cva(
   "inline-flex min-h-11 items-center justify-center rounded-md px-6 text-body font-medium transition-colors duration-fast ease-standard focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-60",
   {
     variants: {

@@ -20,7 +20,7 @@ test.describe("the visitor understands the product", () => {
       )
     ).toBeVisible();
 
-    await expect(page.getByRole("button", { name: "Registrar mi privada" }).first()).toBeVisible();
+    await expect(page.getByRole("link", { name: "Registrar mi privada" }).first()).toBeVisible();
   });
 
   test("the headline and the supporting text fit without scrolling", async ({ page }) => {

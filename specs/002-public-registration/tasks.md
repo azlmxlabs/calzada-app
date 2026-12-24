@@ -193,14 +193,14 @@ keyboard alone and in both themes.
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T068 [P] [US4] Write the failing accessibility scan of the registration in tests/e2e/accessibility.spec.ts, in both themes and with zero serious and zero critical violations
-- [ ] T069 [P] [US4] Write the failing end-to-end journey with the keyboard alone in tests/e2e/registration-keyboard.spec.ts
+- [x] T068 [P] [US4] Write the failing accessibility scan of the registration in tests/e2e/accessibility.spec.ts, in both themes and with zero serious and zero critical violations
+- [x] T069 [P] [US4] Write the failing end-to-end journey with the keyboard alone in tests/e2e/registration-keyboard.spec.ts
 
 ### Implementation for User Story 4
 
-- [ ] T070 [US4] Make the form and the confirmation usable at 320 pixels wide and at 200 percent zoom, without sideways scrolling, in features/registration/form/registration-form.tsx and features/registration/sections/privacy-notice.tsx
-- [ ] T071 [US4] Offer both themes following the preference of the system and with the tokens of the design system, in app/layout.tsx and styles/globals.css
-- [ ] T072 [US4] Make every interactive element reachable with the keyboard and with a visible focus, in components/ui/input.tsx, components/ui/checkbox.tsx and components/ui/dialog.tsx
+- [x] T070 [US4] Make the form and the confirmation usable at 320 pixels wide and at 200 percent zoom, without sideways scrolling, in features/registration/form/registration-form.tsx and features/registration/sections/privacy-notice.tsx
+- [x] T071 [US4] Offer both themes following the preference of the system and with the tokens of the design system, in app/layout.tsx and styles/globals.css
+- [x] T072 [US4] Make every interactive element reachable with the keyboard and with a visible focus, in components/ui/input.tsx, components/ui/checkbox.tsx and components/ui/dialog.tsx
 
 **Checkpoint**: All four stories work on their own.
 
@@ -341,6 +341,21 @@ reports that no decision is open.
 - [x] T096 State the limit of the name of the private development before the person writes it, and set it in the field
 - [x] T097 Declare the attribute of autocompletion of every field and that the form keeps the values the browser fills in
 - [x] T098 Declare the behavior of the registration without JavaScript: the submission works, or the page says plainly that the browser needs JavaScript
+
+### Notes on the tasks of the fourth user story (2026-12-23)
+
+- The scan of the accessibility now covers the registration in both themes, and the
+  registration does not report a single violation of the scan, not even a minor
+  one.
+- The error of a field travels with the field: the control carries the identifier
+  of the message with `aria-describedby`, so that the technology that assists the
+  person reads the message with the field and not apart from it.
+- The form and the confirmation fit in 320 pixels and at 200 percent zoom without
+  scrolling sideways, and every field is reachable with the keyboard alone, with a
+  visible focus and in the order it appears on the screen.
+- The two themes were already offered by the layout and by the theme file of the
+  application, and the registration follows the preference of the operating system
+  when the visitor has not chosen a theme.
 
 ### Notes on the tasks of the third user story (2026-12-23)
 

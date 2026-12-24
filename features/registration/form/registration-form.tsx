@@ -119,7 +119,6 @@ export function RegistrationForm() {
           autoComplete="organization"
           maxLength={120}
           invalid={Boolean(errors.privateDevelopmentName)}
-          aria-describedby={nameField.help ? "privateDevelopmentName-help" : undefined}
           {...register("privateDevelopmentName")}
         />
       </Field>

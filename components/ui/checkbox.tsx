@@ -25,7 +25,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
       type="checkbox"
       aria-checked={indeterminate ? "mixed" : undefined}
       className={cn(
-        "size-5 shrink-0 cursor-pointer rounded-sm border border-input accent-primary transition-colors duration-fast ease-standard hover:border-border-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-60",
+        "size-6 shrink-0 cursor-pointer rounded-sm border border-input accent-primary transition-colors duration-fast ease-standard hover:border-border-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-60",
         className
       )}
       {...props}

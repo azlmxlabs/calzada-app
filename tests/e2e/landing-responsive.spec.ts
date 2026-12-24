@@ -23,6 +23,6 @@ test.describe("the page on any device", () => {
     });
 
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Registrar mi privada" }).first()).toBeVisible();
+    await expect(page.getByRole("link", { name: "Registrar mi privada" }).first()).toBeVisible();
   });
 });

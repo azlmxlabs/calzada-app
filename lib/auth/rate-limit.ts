@@ -122,6 +122,12 @@ export async function checkAttemptLimits(
 export const ACCOUNT_CREATION_LIMIT = 10;
 export const ACCOUNT_CREATION_WINDOW_DAYS = 7;
 
+/**
+ * How long a window of the counters is kept. The window of the week is the longest
+ * one, so seven days are enough for every counter of the feature.
+ */
+export const COUNTER_RETENTION_DAYS = 7;
+
 /** The key of the counter of the accounts confirmed by an origin. */
 export function accountCreationCounterKey(originHash: string): string {
   return `account:${originHash}`;

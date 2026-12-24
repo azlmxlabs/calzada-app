@@ -12,6 +12,12 @@ export const CODE_LENGTH = 6;
 export const CODE_EXPIRATION_MINUTES = 15;
 
 /**
+ * The life of the pending attempt: twenty-four hours. After that, the attempt is
+ * deleted and the email it stated is not reserved anymore (FR-026).
+ */
+export const ATTEMPT_EXPIRATION_HOURS = 24;
+
+/**
  * A new code. The digits come from a cryptographic source of randomness, and a
  * digit that falls out of range is drawn again.
  */
@@ -61,5 +67,18 @@ export function codeExpiresAt(now: Date = new Date()): Date {
 
 /** Whether the code already expired. */
 export function isCodeExpired(expiresAt: Date, now: Date = new Date()): boolean {
+  return expiresAt.getTime() <= now.getTime();
+}
+
+/** The moment the pending attempt stops working. */
+export function attemptExpiresAt(now: Date = new Date()): Date {
+  return new Date(now.getTime() + ATTEMPT_EXPIRATION_HOURS * 60 * 60 * 1000);
+}
+
+/**
+ * Whether the pending attempt already expired. An expired attempt is not usable:
+ * the person starts again from the form and the email is not reserved.
+ */
+export function isAttemptExpired(expiresAt: Date, now: Date = new Date()): boolean {
   return expiresAt.getTime() <= now.getTime();
 }

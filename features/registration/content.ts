@@ -106,6 +106,7 @@ export const registrationContent = {
     submit: "Confirmar el código",
     sending: "Confirmando…",
     resendLabel: "Enviar el código otra vez",
+    resending: "Enviando…",
     homeLabel: "Volver al inicio",
     backToFormLabel: "Volver al formulario"
   },
@@ -120,6 +121,8 @@ export const registrationContent = {
     codeInvalid: "El código no es correcto. Revisa los seis dígitos e inténtalo otra vez.",
     codeExpired: "El código ya venció. Pide uno nuevo para continuar.",
     attemptNotFound: "No encontramos un registro pendiente. Vuelve a empezar desde el formulario.",
+    attemptExpired: "Tu registro venció. Vuelve a empezar desde el formulario.",
+    resendSent: "Te enviamos un código nuevo a tu correo.",
     success: "Tu privada quedó registrada y eres su primer administrador."
   }
 } as const;

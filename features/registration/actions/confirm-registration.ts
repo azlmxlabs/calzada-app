@@ -8,7 +8,7 @@ import {
 } from "@/features/registration/actions/registration-store";
 import { registrationContent } from "@/features/registration/content";
 import { getServerEnvironment } from "@/lib/config";
-import { hashVerificationCode, isCodeExpired } from "@/lib/auth/code";
+import { hashVerificationCode, isAttemptExpired, isCodeExpired } from "@/lib/auth/code";
 import { decryptPassword } from "@/lib/auth/password-cipher";
 import {
   checkAccountCreationLimits,
@@ -104,6 +104,17 @@ export async function confirmRegistrationWith(
     return {
       ok: false,
       error: { code: "invalid_code", message: registrationContent.messages.codeInvalid }
+    };
+  }
+
+  // 4. The attempt that already expired is not usable: the email is not reserved
+  //    and the person starts again from the form (FR-026).
+  if (isAttemptExpired(attempt.expiresAt, now)) {
+    await context.store.deleteAttempt(attempt.id);
+
+    return {
+      ok: false,
+      error: { code: "attempt_not_found", message: registrationContent.messages.attemptNotFound }
     };
   }
 

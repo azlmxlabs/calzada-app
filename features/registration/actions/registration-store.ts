@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import type { CookieStore } from "@/lib/auth/session";
+import { COUNTER_RETENTION_DAYS } from "@/lib/auth/rate-limit";
 import type { Database } from "@/lib/db/database.types";
 import type { EmailProvider } from "@/lib/email/provider";
 
@@ -13,8 +14,11 @@ import type { EmailProvider } from "@/lib/email/provider";
  * that knows the tables and the keys.
  */
 
-/** The pending attempt, as it is written in the table of the attempt. */
-export interface PendingAttempt {
+/**
+ * The data of a pending attempt. It is what the table of the attempt holds, with
+ * the exception of the identifier, which the database gives.
+ */
+export interface AttemptData {
   privateDevelopmentName: string;
   privateDevelopmentKind: string;
   postalCode: string;
@@ -26,6 +30,12 @@ export interface PendingAttempt {
   originHash: string;
   passwordCiphertext: string;
   expiresAt: Date;
+}
+
+/** The pending attempt, as it is read from the table of the attempt. */
+export interface PendingAttempt extends AttemptData {
+  /** The identifier of the row. */
+  id: string;
 }
 
 /** What the function of the confirmation needs to write the whole registration. */
@@ -48,19 +58,25 @@ export interface RegistrationStore {
   /** Whether the address already belongs to a person of the platform. */
   emailExists(normalizedEmail: string): Promise<boolean>;
   /** Creates the pending attempt and answers its identifier. */
-  createAttempt(attempt: PendingAttempt): Promise<string>;
+  createAttempt(attempt: AttemptData): Promise<string>;
   /** Deletes the pending attempt. */
   deleteAttempt(id: string): Promise<void>;
   /** Increases the counter of a key and answers the count of the window. */
   countAttempt(key: string, windowStart: Date): Promise<number>;
   /** The pending attempt of that address and that code, when it is there. */
   findAttempt(emailHash: string, codeHash: string): Promise<PendingAttempt | null>;
+  /** The pending attempt of that address, when it is there. */
+  findAttemptByEmail(emailHash: string): Promise<PendingAttempt | null>;
   /** Creates the account of the person, with the identity already confirmed. */
   createConfirmedAccount(email: string, password: string): Promise<string>;
   /** Deletes the account of the person. */
   deleteAccount(accountId: string): Promise<void>;
   /** Writes the whole registration in one transaction and answers the home. */
   confirmRegistration(input: ConfirmationInput): Promise<string>;
+  /** Deletes the pending attempts that expired and answers how many it deleted. */
+  deleteExpiredAttempts(now: Date): Promise<number>;
+  /** Deletes the windows of the counters that are old and answers how many it deleted. */
+  deleteOldCounters(now: Date): Promise<number>;
 }
 
 /**
@@ -95,8 +111,16 @@ interface TableAnswer {
 /** The chain of filters of a table of the platform. */
 interface TableFilter {
   eq(column: string, value: string): TableFilter;
+  order(column: string, options: { ascending: boolean }): TableFilter;
   limit(count: number): TableFilter;
   maybeSingle(): PromiseLike<TableAnswer>;
+}
+
+/** The chain of a deletion of the platform. */
+interface TableDelete {
+  eq(column: string, value: string): TableDelete;
+  lt(column: string, value: string): TableDelete;
+  select(columns: string): PromiseLike<TableAnswer>;
 }
 
 /** The table of the platform, with the shape that the store needs. */
@@ -105,7 +129,7 @@ interface Table {
     select(columns: string): { single(): PromiseLike<TableAnswer> };
   };
   select(columns: string): TableFilter;
-  delete(): { eq(column: string, value: string): PromiseLike<TableAnswer> };
+  delete(): TableDelete;
 }
 
 /**
@@ -114,6 +138,40 @@ interface Table {
  */
 function tableOf(client: SupabaseClient<Database>, name: string): Table {
   return client.from(name) as unknown as Table;
+}
+
+/** The row of the table of the attempt, with the shape that the store needs. */
+interface AttemptRow {
+  id: string;
+  private_development_name: string;
+  private_development_kind: string;
+  postal_code: string;
+  person_name: string;
+  email: string;
+  email_hash: string;
+  code_hash: string;
+  code_expires_at: string;
+  origin_hash: string;
+  password_ciphertext: string;
+  expires_at: string;
+}
+
+/** The row of the table of the attempt, with the names of the domain. */
+function attemptOf(row: AttemptRow): PendingAttempt {
+  return {
+    id: row.id,
+    privateDevelopmentName: row.private_development_name,
+    privateDevelopmentKind: row.private_development_kind,
+    postalCode: row.postal_code,
+    personName: row.person_name,
+    email: row.email,
+    emailHash: row.email_hash,
+    codeHash: row.code_hash,
+    codeExpiresAt: new Date(row.code_expires_at),
+    originHash: row.origin_hash,
+    passwordCiphertext: row.password_ciphertext,
+    expiresAt: new Date(row.expires_at)
+  };
 }
 
 /**
@@ -137,7 +195,7 @@ export function createSupabaseRegistrationStore(
       return data !== null;
     },
 
-    async createAttempt(attempt: PendingAttempt): Promise<string> {
+    async createAttempt(attempt: AttemptData): Promise<string> {
       const { data, error } = await tableOf(client, "registration")
         .insert({
           private_development_name: attempt.privateDevelopmentName,
@@ -167,7 +225,7 @@ export function createSupabaseRegistrationStore(
     },
 
     async deleteAttempt(id: string): Promise<void> {
-      const { error } = await tableOf(client, "registration").delete().eq("id", id);
+      const { error } = await tableOf(client, "registration").delete().eq("id", id).select("id");
 
       if (error) {
         throw new Error(`No se pudo borrar el intento pendiente: ${error.message}`);
@@ -202,33 +260,26 @@ export function createSupabaseRegistrationStore(
         return null;
       }
 
-      const row = data as {
-        private_development_name: string;
-        private_development_kind: string;
-        postal_code: string;
-        person_name: string;
-        email: string;
-        email_hash: string;
-        code_hash: string;
-        code_expires_at: string;
-        origin_hash: string;
-        password_ciphertext: string;
-        expires_at: string;
-      };
+      return attemptOf(data as AttemptRow);
+    },
 
-      return {
-        privateDevelopmentName: row.private_development_name,
-        privateDevelopmentKind: row.private_development_kind,
-        postalCode: row.postal_code,
-        personName: row.person_name,
-        email: row.email,
-        emailHash: row.email_hash,
-        codeHash: row.code_hash,
-        codeExpiresAt: new Date(row.code_expires_at),
-        originHash: row.origin_hash,
-        passwordCiphertext: row.password_ciphertext,
-        expiresAt: new Date(row.expires_at)
-      };
+    async findAttemptByEmail(emailHash: string): Promise<PendingAttempt | null> {
+      const { data, error } = await tableOf(client, "registration")
+        .select("*")
+        .eq("email_hash", emailHash)
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+      if (error) {
+        throw new Error(`No se pudo leer el intento pendiente: ${error.message}`);
+      }
+
+      if (!data) {
+        return null;
+      }
+
+      return attemptOf(data as AttemptRow);
     },
 
     async createConfirmedAccount(email: string, password: string): Promise<string> {
@@ -276,6 +327,34 @@ export function createSupabaseRegistrationStore(
       }
 
       return home;
+    },
+
+    async deleteExpiredAttempts(now: Date): Promise<number> {
+      const { data, error } = await tableOf(client, "registration")
+        .delete()
+        .lt("expires_at", now.toISOString())
+        .select("id");
+
+      if (error) {
+        throw new Error(`No se pudieron borrar los intentos vencidos: ${error.message}`);
+      }
+
+      return ((data ?? []) as unknown[]).length;
+    },
+
+    async deleteOldCounters(now: Date): Promise<number> {
+      const cutoff = new Date(now.getTime() - COUNTER_RETENTION_DAYS * 24 * 60 * 60 * 1000);
+
+      const { data, error } = await tableOf(client, "rate_limit_counter")
+        .delete()
+        .lt("window_start", cutoff.toISOString())
+        .select("key");
+
+      if (error) {
+        throw new Error(`No se pudieron borrar los contadores viejos: ${error.message}`);
+      }
+
+      return ((data ?? []) as unknown[]).length;
     }
   };
 }
